@@ -11,31 +11,39 @@ ROMs were already added to the Iconic stock menu and worked.
 
 ## How it would work
 
+Stock behaviour: pressing **Host game** shows a 6-digit code that **expires
+after about 30 seconds**. So a room can't just list a code and wait; the code
+is made only when someone actually joins:
+
+1. Host creates a room in the add-on's lobby. No code exists yet.
+2. A joiner picks the room and taps **Play** or **Spectate**.
+3. The lobby pushes that to the host's cabinet instantly (WebSocket).
+4. The host's add-on presses Iconic's **Host game** (virtual controller),
+   reads the fresh code, and sends it to the lobby.
+5. The joiner's add-on receives the code and enters it into Iconic's join
+   screen. Target: a few seconds end to end, well inside the 30-second window.
+6. If the code expires or entry fails, the host's add-on makes a new one and
+   tries again. Players don't see this.
+
 ```
- host cabinet                    lobby server                     other cabinets
- ------------                    ------------                     --------------
- Iconic makes code 123456  --->  room "KaoticBPR SFA2"  <--- browse rooms
- add-on reads the code           code, game, status,        pick Play / Spectate
-                                 players, spectators  --->  add-on enters the code
-                                                            into Iconic's join screen
- match runs on Iconic's own netcode (peer to peer, unchanged)
+ joiner taps Join --> lobby --> host add-on presses "Host game"
+                                host add-on reads code 123456
+ joiner add-on enters 123456 <-- lobby <--+
+ match runs on Iconic's own netcode (unchanged)
 ```
 
-- **Lobby server:** small web service. Stores rooms (name, game, code, ping
-  region, players, spectators, open/in match). Codes are only handed to
-  cabinets running the add-on, never shown publicly.
-- **Host add-on:** notices when Iconic creates a code (from a log, a file, the
-  process, or its network traffic) and posts the room. Removes the room when
-  the match ends.
-- **Join add-on:** a room list screen. Choosing a room fetches its code and
-  enters it into Iconic's join flow: by calling the join step directly if the
-  front end allows it, otherwise by typing the digits as simulated button
-  presses.
+- **Lobby server:** small web service with instant updates. Stores rooms
+  (name, game, region, players, spectators, waiting/in match). Codes pass
+  through it once and are never shown publicly.
+- **Add-on (both sides):** lobby screen, a virtual controller to drive
+  Iconic's menu, and a way to read the code (log, file, network, or screen).
+  Ideally the code is passed to Arcadia directly instead of typed.
 
 ## What the inspection must answer
 
 Run `tools/inspect-online.sh survey`, then `tools/inspect-online.sh capture`
-while hosting a code match, and again while joining one.
+while hosting a code match, and again while joining one. Do one host run where
+the code is **left to expire** and Host game is pressed again.
 
 | Question | Why it matters |
 |---|---|
@@ -44,7 +52,10 @@ while hosting a code match, and again while joining one.
 | Can the code be read without looking at the screen (log, file, process args)? | Lets the host's room be created automatically. |
 | Can a code be passed in without typing (command line, config, socket)? | One-button join instead of simulated typing. |
 | Peer to peer or through Iconic's relay? | Latency, and whether more than one extra connection is allowed. |
-| Does the netplay accept a third connection as spectator? | **Spectate depends on this.** |
+| Does the netplay accept a third connection as spectator? Does each spectator need its own code? | **Spectate depends on this.** |
+| Is the 30-second timer on the cabinet or on Iconic's server? | Decides where expiry is detected. |
+| Can a new code be made right after one expires, or is there a cooldown? | Decides how fast retries can be. |
+| Does the timer stop once the code is entered? | Decides how much time the joiner side has. |
 | Is it rollback? | A must-have; confirm, don't assume. |
 
 ## Spectate: the open risk
