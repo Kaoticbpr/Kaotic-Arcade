@@ -22,7 +22,7 @@ MODE="${1:-survey}"
 SECS="${2:-120}"
 OUT="$HERE/backups/inspect-$(date +%Y-%m-%d_%H%M%S)"
 mkdir -p "$OUT"
-SSH=(ssh -o ConnectTimeout=10 "$CAB_USER@$CAB_HOST")
+SSH=(ssh -o ConnectTimeout=10 ${CAB_SSH_KEY:+-i "$CAB_SSH_KEY" -o IdentitiesOnly=yes} "$CAB_USER@$CAB_HOST")
 
 # Shared remote helpers. The cabinet may only have busybox sh, so keep it POSIX.
 REMOTE_LIB=$(cat <<'LIB'
@@ -114,7 +114,12 @@ if have tcpdump && [ "\$(id -u)" = 0 ]; then
 fi
 while [ \$(date +%s) -lt \$end ]; do
   hdr "\$(date +%T) connections"; conns | grep -v ":22 "
-  sleep 2
+  # The launcher drives Iconic's lobby API with short-lived curl calls and starts
+  # arcadia with the peer address, so log their command lines every second.
+  for i in 1 2; do
+    pgrep -af "curl|arcadia/arcadia" | grep -v pgrep | sed "s/^/\$(date +%T) proc /"
+    sleep 1
+  done
 done
 wait
 if [ -f /tmp/.iconic-cap.\$\$ ]; then
