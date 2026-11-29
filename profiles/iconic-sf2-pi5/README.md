@@ -1,6 +1,6 @@
 # Iconic SF2 cabinet (Raspberry Pi 5)
 
-Profile for the Iconic Street Fighter II cabinet. See `CLAUDE.md` for device
+Profile for the Iconic Street Fighter Alpha 2 cabinet. See `CLAUDE.md` for device
 details and working rules.
 
 ```
