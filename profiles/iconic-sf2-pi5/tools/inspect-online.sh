@@ -29,6 +29,7 @@ REMOTE_LIB=$(cat <<'LIB'
 redact() { awk '{ l = tolower($0); if (l ~ /(pass(word)?|token|secret|api.?key|auth|cookie|session)[^=:]*[=:]/) sub(/[=:].*/, "=<redacted>"); print }'; }
 have()   { command -v "$1" >/dev/null 2>&1; }
 hdr()    { printf "\n===== %s =====\n" "$1"; }
+fe_dirs() { for d in "$HOME/xt/squashfs-root/usr/lib" /tmp/.mount_capcom*/usr/lib "$HOME/.local/share/DeadSignalLabs" "$HOME/.local/share/launcher"; do [ -d "$d" ] && echo "$d"; done; find / -xdev -type d -iname "*iconic*" 2>/dev/null | head -10; }
 conns()  { if have ss; then ss -tunap 2>/dev/null; elif have netstat; then netstat -tunap 2>/dev/null; else cat /proc/net/tcp /proc/net/udp; fi; }
 LIB
 )
@@ -45,8 +46,21 @@ for t in ss netstat tcpdump strings file python3 curl getprop; do printf "%-8s %
 hdr "running processes"
 ps -eo pid,user,args 2>/dev/null || ps
 
-hdr "Iconic front-end files (names containing iconic)"
-find / -xdev -iname "*iconic*" 2>/dev/null | grep -v -E "^/(proc|sys)" | head -200
+hdr "Iconic front end (capcom-launcher / Arcadia20XX)"
+ls -la \$HOME/capcom-launcher.AppImage 2>/dev/null
+pgrep -af "capcom-launcher|/launcher/launcher|arcadia/arcadia" | cut -c1-200
+echo "front-end dirs:"; fe_dirs
+for d in \$(fe_dirs); do find "\$d" -maxdepth 3 \( -iname "*online*" -o -iname "*netplay*" -o -iname "*lobby*" -o -name "*.rbk" -o -name "*_libretro.so" \) 2>/dev/null; done | sort -u | head -80
+hdr "online.rbk files (type, size, differences from stock)"
+for f in \$(for d in \$(fe_dirs); do find "\$d" -maxdepth 4 -name "online.rbk*" 2>/dev/null; done | sort -u); do
+  printf "%s  %s bytes  %s\n" "\$f" "\$(wc -c < "\$f")" "\$(file -b "\$f" 2>/dev/null | cut -c1-60)"
+done
+for f in \$(for d in \$(fe_dirs); do find "\$d" -maxdepth 4 -name online.rbk 2>/dev/null; done); do
+  [ -f "\$f.stock" ] && { cmp -s "\$f" "\$f.stock" && echo "\$f same as stock" || echo "\$f DIFFERS from stock"; }
+  have strings && strings -n 5 "\$f" | head -40 | redact
+done
+hdr "launcher log (online lines)"
+grep -i -E "online|netplay|lobby|room|code|spectat|relay|connect|peer|rollback" /var/log/capcom-launcher.log 2>/dev/null | tail -60 | redact
 
 hdr "RetroArch / emulators"
 for b in retroarch mame fbneo fbalpha ggpo; do command -v \$b; done
@@ -57,8 +71,8 @@ find / -xdev -name "retroarch*.cfg" 2>/dev/null | while read -r f; do
   echo "--- \$f"; grep -E "^(netplay|network_|mitm|discovery)" "\$f" 2>/dev/null | redact
 done
 
-hdr "config files near the front end"
-for d in \$(find / -xdev -type d -iname "*iconic*" 2>/dev/null | head -20); do
+hdr "config files in the front end"
+for d in \$(fe_dirs); do
   find "\$d" -maxdepth 4 -type f \( -name "*.json" -o -name "*.cfg" -o -name "*.ini" -o -name "*.conf" -o -name "*.xml" -o -name "*.yaml" -o -name "*.yml" -o -name "*.toml" \) 2>/dev/null
 done | head -100 | while read -r f; do
   echo "--- \$f"; grep -i -E "net|online|lobby|room|code|host|server|port|relay|spectat|url|http" "\$f" 2>/dev/null | head -40 | redact
@@ -66,7 +80,7 @@ done
 
 hdr "online-related strings in front-end binaries"
 if have strings; then
-  for d in \$(find / -xdev -type d -iname "*iconic*" 2>/dev/null | head -20); do
+  for d in \$(fe_dirs); do
     find "\$d" -maxdepth 3 -type f -size +50k 2>/dev/null | head -30
   done | while read -r f; do
     echo "--- \$f (\$(file -b "\$f" 2>/dev/null | cut -c1-60))"

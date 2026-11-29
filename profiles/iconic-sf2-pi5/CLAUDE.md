@@ -7,10 +7,12 @@ reach the home LAN).
 
 ## Status
 
-Not inspected yet. The OS under the Iconic front end is unknown: the Batocera
-paths and commands below are **unconfirmed guesses** and may not apply. Known:
-ROMs have been added to the Iconic stock menu and worked. On first connect, run
-`tools/inspect-online.sh survey` and update this file.
+**Not Batocera.** Raspberry Pi OS (labwc Wayland desktop) running Iconic's
+`capcom-launcher.AppImage`. Layout below was seen in an earlier Claude Code
+session (2026-11-03) that added ROMs to the stock menu via a test copy and an
+`LD_PRELOAD` shim ("xtshim"); that work lives on the owner's Windows PC
+(`XT-analysis`), not in this repo. The online system itself has not been
+inspected yet: run `tools/inspect-online.sh survey`.
 
 Current project: a room/lobby system with play + spectate built on Iconic's
 6-digit online code. See `docs/online-lobby.md`.
@@ -18,22 +20,28 @@ Current project: a room/lobby system with play + spectate built on Iconic's
 ## Connection
 
 - Settings live in `host.env` (copied from `host.env.example`; git-ignored).
-- Use key-based SSH: `ssh "$CAB_USER@$CAB_HOST"`. Never store passwords in the repo.
-- Batocera ships with `root` / `linux` — change that password on first login.
+- SSH user `capcom` (uid 1000, in `sudo`). Use key-based SSH:
+  `ssh "$CAB_USER@$CAB_HOST"`. Never store passwords or the IP in the repo.
 
-## Device layout (Batocera)
+## Device layout (Iconic / Arcadia20XX)
 
 | What | Path |
 |---|---|
-| ROMs | `/userdata/roms/<system>/` |
-| Game lists | `/userdata/roms/<system>/gamelist.xml` |
-| BIOS | `/userdata/bios/` |
-| Saves | `/userdata/saves/` |
-| Main config | `/userdata/system/batocera.conf` |
-| RetroArch overrides | `/userdata/system/configs/retroarch/` |
+| Stock front end | `/home/capcom/capcom-launcher.AppImage` (mounts at `/tmp/.mount_capcom*/` while running) |
+| Menu program | `<AppImage>/usr/lib/launcher/launcher` |
+| Emulator | `<AppImage>/usr/lib/arcadia/arcadia` ("Arcadia20XX", DeadSignalLabs; runs libretro cores) |
+| Cores | `<AppImage>/usr/lib/arcadia/cores/<core>_libretro.so` (`capcom`, `mame_additions`, `flycast_additions`) |
+| Online data | `<AppImage>/usr/lib/arcadia/capcom/online.rbk` |
+| ROMs | `<AppImage>/usr/lib/roms/<core>/<rom>.zip` |
+| User data | `~/.local/share/launcher/`, `~/.local/share/DeadSignalLabs/Arcadia20XX/savedata/` |
+| Log | `/var/log/capcom-launcher.log` |
+| Autostart | starts `capcom-launcher.AppImage` from the labwc session |
+| Mod test copy | `~/xt/squashfs-root/` (unpacked AppImage), helper scripts in `~/xt/` (`try-game.sh`, `stop-game.sh`, `restore-stock.sh`) |
 
-If the cabinet runs RetroPie instead: ROMs in `~/RetroPie/roms/<system>/`,
-game lists in `~/.emulationstation/gamelists/<system>/gamelist.xml`.
+Never change the stock AppImage itself; work on the test copy. Bring the
+cabinet back to stock with `~/xt/restore-stock.sh`. Note: shutdown from the
+cabinet's own menu stopped working while the test launcher was running; it is
+fine on the stock launcher.
 
 ## Rules when working on the cabinet
 
@@ -41,10 +49,9 @@ game lists in `~/.emulationstation/gamelists/<system>/gamelist.xml`.
    `backups/<YYYY-MM-DD>/` first (backups are git-ignored).
 2. **Edit locally, then deploy.** Curated files live in this profile
    (`gamelists/`, `emulators/`, `controls/`); push them with `rsync`/`scp`.
-3. **Stop EmulationStation before writing `gamelist.xml`.** It rewrites the file
-   on exit and will clobber changes. On Batocera: `batocera-es-swissknife --emukill`
-   then `/etc/init.d/S31emulationstation stop`; start it again afterwards.
-4. **Ask before** OS upgrades (`batocera-upgrade`), deleting ROMs, or reboots.
+3. **Stop the launcher before swapping files it uses**, then bring it back with
+   `~/xt/restore-stock.sh` (it restarts the stock AppImage in the desktop session).
+4. **Ask before** Iconic system updates, deleting ROMs, or reboots/shutdowns.
 5. Don't commit ROMs, BIOS files, or scraped media — only configs and lists.
 
 ## Goals for this cabinet
@@ -54,13 +61,11 @@ game lists in `~/.emulationstation/gamelists/<system>/gamelist.xml`.
 - 1 frame of run-ahead on CPS/Neo Geo cores to cut input lag.
 - Clean, curated game list (no duplicates, clones hidden, favorites set).
 
-## First connection checklist
+## Online lobby checklist
 
-- [ ] Find the cabinet's IP/hostname; fill in `host.env`
-- [ ] Run `tools/inspect-online.sh survey` (OS, front end, emulators, online system)
-- [ ] Host and join a code match while running `tools/inspect-online.sh capture`
-- [ ] Change default password; install SSH key
-- [ ] Back up `batocera.conf` and all `gamelist.xml` files into `backups/`
-- [ ] Inventory systems and ROM counts (`ls /userdata/roms/*/ | wc -l` per folder)
+- [ ] Fill in `host.env` (cabinet IP, user `capcom`)
+- [ ] Run `tools/inspect-online.sh survey`
+- [ ] Host a code match while running `tools/inspect-online.sh capture`
+- [ ] Join a code match (another cabinet) while running `tools/inspect-online.sh capture`
 - [ ] Record control panel layout / encoder type in `controls/README.md`
-- [ ] Update this file with what was found
+- [ ] Update this file and `docs/online-lobby.md` with what was found
