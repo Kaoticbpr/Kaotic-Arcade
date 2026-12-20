@@ -1,0 +1,5 @@
+{
+  "_about": "Steam games that need a custom Steam Input layout. Publish each layout from the KaoticBPR PC (Steam > game > Controller layout > Share > Community), then list it here. The mapper prints these for the user to apply once.",
+  "_example": {"appid": 422510, "name": "DEMON'S TILT", "layout": "X-Arcade (KaoticBPR)"},
+  "games": []
+}

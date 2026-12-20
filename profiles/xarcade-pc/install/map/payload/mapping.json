@@ -1,0 +1,70 @@
+{
+  "_about": "KaoticBPR X-Arcade button mapping. Read by map_xarcade.py (Linux / SteamOS / Bazzite / macOS) and map-xarcade.ps1 (Windows). Templates use {pad1}/{pad2} for the VPX device ids and {A},{LB},{RY}... for button/axis numbers, which differ per OS (see 'buttons').",
+  "kit_version": "0.1.0",
+  "controller": {
+    "name": "X-Arcade Arcade2TV-XR",
+    "_todo": "Confirm model name (Arcade2TV-XR vs XR MAX) and fill linux_input_names with the exact names from /proc/bus/input/devices.",
+    "linux_input_names": ["X-Arcade", "X-Box 360 pad"],
+    "macos_usb_names": ["X-Arcade", "Xbox 360"],
+    "windows_pnp_names": ["X-Arcade", "Xbox 360"],
+    "vpx_uid_prefixes": {
+      "linux": ["SDLJoy_030081b85e0400008e02"],
+      "macos": [],
+      "windows": []
+    }
+  },
+  "buttons": {
+    "_note": "VPX numbering. linux measured on Bazzite (firmware 3.66). windows: Guide/L3/R3 differ (Win 8/9/10 = L3/R3/Guide); hat and axes assumed same as linux - UNVERIFIED. macos assumed same as linux - UNVERIFIED.",
+    "linux":   {"A": 0, "B": 1, "X": 2, "Y": 3, "LB": 4, "RB": 5, "Back": 6, "Start": 7, "Guide": 8,  "L3": 9, "R3": 10,
+                "DLeft": 256, "DRight": 257, "DUp": 258, "DDown": 259,
+                "LX": 512, "LY": 513, "LT": 514, "RX": 515, "RY": 516, "RT": 517},
+    "windows": {"A": 0, "B": 1, "X": 2, "Y": 3, "LB": 4, "RB": 5, "Back": 6, "Start": 7, "Guide": 10, "L3": 8, "R3": 9,
+                "DLeft": 256, "DRight": 257, "DUp": 258, "DDown": 259,
+                "LX": 512, "LY": 513, "LT": 514, "RX": 515, "RY": 516, "RT": 517},
+    "macos":   {"A": 0, "B": 1, "X": 2, "Y": 3, "LB": 4, "RB": 5, "Back": 6, "Start": 7, "Guide": 8,  "L3": 9, "R3": 10,
+                "DLeft": 256, "DRight": 257, "DUp": 258, "DDown": 259,
+                "LX": 512, "LY": 513, "LT": 514, "RX": 515, "RY": 516, "RT": 517}
+  },
+  "vpx": {
+    "_source": "install/bazzite/vpx/vpx-xarcade.sh (purple / 1-player pinball mode), without the guitar entry.",
+    "section": "Input",
+    "settings": [
+      ["Devices", "Key;{pad1}"],
+      ["Device.{pad1}.Name", "X-Arcade #1"],
+      ["Device.{pad1}.Type", "2"],
+      ["Device.{pad1}.NoAutoLayout", "1"],
+      ["Device.{pad2}.Name", "X-Arcade #2 (idle)"],
+      ["Device.{pad2}.Type", "2"],
+      ["Device.{pad2}.NoAutoLayout", "1"],
+      ["Mapping.LeftFlipper", "Key;225 | {pad1};{LB}"],
+      ["Mapping.LeftStagedFlipper", "Key;225 | {pad1};{LB}"],
+      ["Mapping.RightFlipper", "Key;229 | {pad1};{RB}"],
+      ["Mapping.RightStagedFlipper", "Key;229 | {pad1};{RB}"],
+      ["Mapping.LeftMagna", "Key;224 | {pad1};{X}"],
+      ["Mapping.RightMagna", "Key;228 | {pad1};{L3}"],
+      ["Mapping.Credit1", "Key;34 | {pad1};{Back}"],
+      ["Mapping.Start", "Key;30 | {pad1};{Start}"],
+      ["Mapping.LaunchBall", "Key;40 | {pad1};{R3}"],
+      ["Mapping.ExitGame", "Key;41 | {pad1};{Back} & {pad1};{Start}"],
+      ["Mapping.VolumeUp", "Key;46"],
+      ["Mapping.VolumeDown", "Key;45"],
+      ["Mapping.InGameUI", "Key;69"],
+      ["Mapping.LeftNudge", "Key;29 | {pad1};{DLeft}"],
+      ["Mapping.RightNudge", "Key;56 | {pad1};{DRight}"],
+      ["Mapping.CenterNudge", "Key;44 | {pad1};{DUp} | {pad1};{DDown}"],
+      ["Mapping.UIUp", "Key;224 | {pad1};{DUp}"],
+      ["Mapping.UIDown", "Key;228 | {pad1};{DDown}"],
+      ["Mapping.UILeft", "Key;225 | {pad1};{DLeft}"],
+      ["Mapping.UIRight", "Key;229 | {pad1};{DRight}"],
+      ["PlungerSensorCount", "1"],
+      ["Mapping.Plunger0.Position", "{pad1};{RY};P;0;1;1"],
+      ["NudgeSensorCount", "1"],
+      ["Mapping.Nudge0.Type", "0"],
+      ["Mapping.Nudge0.Strength", "1"],
+      ["Mapping.Nudge0.X", "{pad1};{LX};A;0.05;1;1"],
+      ["Mapping.Nudge0.Y", "{pad1};{LY};A;0.05;1;1"],
+      ["Mapping.Nudge0.AccX", ""],
+      ["Mapping.Nudge0.AccY", ""]
+    ]
+  }
+}

@@ -27,6 +27,7 @@ xarcade-pc/
 |---|---|---|
 | **Bazzite** | `install/bazzite/install.sh` (`--haptics`, `--leveler`, `--all`), then `install/bazzite/add-table.sh <folder> "Title (Maker Year)"` | [docs/BAZZITE.md](docs/BAZZITE.md) |
 | **Windows 11** | double-click `install/windows/Setup.cmd`, then use the Pinball Table Installer | [docs/WINDOWS.md](docs/WINDOWS.md) |
+| **Map your X-Arcade** (any OS, run once) | `install/map/map-xarcade.sh` (Linux/SteamOS/Bazzite), `map-xarcade.command` (Mac), `Map-XArcade.cmd` (Windows) | [install/map/README.md](install/map/README.md) |
 
 The Bazzite installer downloads Visual Pinball X 10.8.1 from its official GitHub release, sets up the folders,
 the table installer, tuned graphics and a black DMD, and adds VPX to ES-DE (install EmuDeck/ES-DE first). It is safe
