@@ -111,7 +111,7 @@ def detect_controller():
         ok(f"controller found: {', '.join(sorted(set(found)))}")
     else:
         warn("no X-Arcade found. Plug it in (USB) and switch it to controller mode; continuing anyway.")
-    info("For pinball (VPX) put it in PURPLE mode (1-player pinball); GREEN mode is 2-player arcade.")
+    info("Rear right knob: 5 (VPX mode) for Visual Pinball, 3 (2-player XInput) for Steam, ES-DE and arcade games.")
 
 def first(paths):
     return next((p for p in paths if p and p.exists()), None)
@@ -133,38 +133,48 @@ def ini_set(lines, section, key, value):
             lines[i] = f"{key} = {value}"; return
     lines.insert(end, f"{key} = {value}")
 
-def vpx_device(ini: Path, override):
+def vpx_device(ini: Path, override, quiet=False):
     if override: return override.removesuffix("_1").removesuffix("_2")
     log = ini.parent / "vpinball.log"
     uids = re.findall(r"VPX UID: (SDLJoy_[0-9a-fA-F]+)_1", log.read_text(errors="replace")) if log.exists() else []
     prefixes = MAP["controller"]["vpx_uid_prefixes"].get(OS, [])
     match = [u for u in uids if any(u.startswith(p) for p in prefixes)]
     if match: return match[-1]
+    if quiet: return None
     if uids:
         warn("VPX has seen these controllers but none is a known X-Arcade id:")
         for u in sorted(set(uids)): info(u)
-        info("Run again with  --vpx-device <the X-Arcade one>  (unplug other pads, start a table, check vpinball.log).")
+        info("Turn the rear right knob to 5, start a table once, quit, and run this again (or use --vpx-device).")
     else:
-        warn("VPX has not seen the X-Arcade yet: plug it in, start any table once, quit, then run this again.")
+        warn("VPX has not seen the MAX in VPX mode yet: rear right knob on 5, start any table once, quit, then run this again.")
     return None
+
+def vpx_inis(args):
+    if args.vpx_ini: return [Path(args.vpx_ini)] if Path(args.vpx_ini).exists() else []
+    base = HOME / (".local/share/VPinballX" if OS == "linux" else "Library/Application Support/VPinballX")
+    cands = [base / v / "VPinballX.ini" for v in ("10.9", "10.8")] + [HOME / ".vpinball/VPinballX.ini"]
+    return [p for p in cands if p.exists()]
 
 def do_vpx(ch, args):
     say("Visual Pinball X")
-    cands = [Path(args.vpx_ini)] if args.vpx_ini else (
-        [HOME / ".local/share/VPinballX/10.8/VPinballX.ini", HOME / ".vpinball/VPinballX.ini"] if OS == "linux" else
-        [HOME / "Library/Application Support/VPinballX/10.8/VPinballX.ini", HOME / ".vpinball/VPinballX.ini"])
-    ini = first(cands)
-    if not ini: warn("VPinballX.ini not found (start VPX once first, or use --vpx-ini) - skipped"); return
-    dev = vpx_device(ini, args.vpx_device)
+    inis = vpx_inis(args)
+    if not inis: warn("VPinballX.ini not found (start VPX once first, or use --vpx-ini) - skipped"); return
+    dev = None
+    for ini in inis:                     # the device id is read from whichever VPX version has seen the MAX
+        dev = vpx_device(ini, args.vpx_device, quiet=True)
+        if dev: break
+    if not dev: dev = vpx_device(inis[0], args.vpx_device)
     if not dev: warn("VPX skipped"); return
     nums = MAP["buttons"][OS]
-    fill = lambda s: re.sub(r"\{(\w+)\}", lambda m: {"pad1": dev + "_1", "pad2": dev + "_2"}.get(m[1], str(nums.get(m[1], m[0]))), s)
-    lines = ini.read_text(encoding="utf-8", errors="replace").split("\n")
+    fill = lambda s: re.sub(r"\{(\w+)\}", lambda m: {"pad1": dev + "_1"}.get(m[1], str(nums.get(m[1], m[0]))), s)
     sec = MAP["vpx"]["section"]
-    for key, val in MAP["vpx"]["settings"]:
-        ini_set(lines, sec, fill(key), fill(val))
-    changed = ch.write(ini, "\n".join(lines))
-    ok(f"{'mapped' if changed else 'already mapped'}: {ini}  (device {dev})")
+    for ini in inis:                     # every VPX version installed (10.8 and 10.9 keep separate settings)
+        lines = ini.read_text(encoding="utf-8", errors="replace").split("\n")
+        for key, val in MAP["vpx"]["settings"]:
+            ini_set(lines, sec, fill(key), fill(val))
+        changed = ch.write(ini, "\n".join(lines))
+        ok(f"{'mapped' if changed else 'already mapped'}: {ini}  (device {dev})")
+    info("Pinball needs the rear right knob on 5 (VPX mode).")
     if OS != "linux": warn(f"button numbers for {OS} are not verified yet - test flippers, plunger and nudge on one table")
 
 

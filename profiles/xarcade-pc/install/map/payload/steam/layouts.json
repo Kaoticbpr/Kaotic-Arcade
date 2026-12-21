@@ -1,5 +1,36 @@
 {
-  "_about": "Steam games that need a custom Steam Input layout. Publish each layout from the KaoticBPR PC (Steam > game > Controller layout > Share > Community), then list it here. The mapper prints these for the user to apply once.",
-  "_example": {"appid": 422510, "name": "DEMON'S TILT", "layout": "X-Arcade (KaoticBPR)"},
-  "games": []
+ "_about": "Steam games that use a custom Steam Input layout on the KaoticBPR PC (MAX rear knob 3 = two Xbox 360 pads). The mapper prints these for the user to apply once per game.",
+ "_todo": "Confirm 'X-Arcade 6-8 Button' is findable under Community layouts for each game; if it was a private layout, publish it from the KaoticBPR PC (Steam > game > Controller layout > Share > Community).",
+ "games": [
+  {
+   "appid": 1364780,
+   "name": "Street Fighter 6",
+   "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": 577940,
+   "name": "Killer Instinct",
+   "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": 1685750,
+   "name": "Capcom Fighting Collection",
+   "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": 2400430,
+   "name": "Capcom Fighting Collection 2",
+   "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": 2634890,
+   "name": "MARVEL vs. CAPCOM Fighting Collection: Arcade Classics",
+   "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": 586200,
+   "name": "Street Fighter 30th Anniversary Collection",
+   "layout": "X-Arcade 6-8 Button"
+  }
+ ]
 }

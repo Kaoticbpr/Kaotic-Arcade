@@ -10,9 +10,10 @@ every file before changing it.
 | macOS | double-click `map-xarcade.command` (needs Python 3.9+: `xcode-select --install`) |
 | Windows 10/11 | double-click `Map-XArcade.cmd` |
 
-Before running: plug in the X-Arcade, **close ES-DE, RetroArch and Visual Pinball**, and start VPX and RetroArch at
-least once so their settings files exist. For VPX, start any table once with the X-Arcade plugged in so VPX learns
-its device id.
+Made for the **X-Arcade Arcade2TV-XR MAX**. Before running: plug it in (wired), **close ES-DE, RetroArch and Visual
+Pinball**, and start VPX and RetroArch at least once so their settings files exist. For VPX, turn the rear right knob
+to **5 (VPX mode)** and start any table once so VPX learns the MAX's device id. Use knob 5 for pinball and knob 3
+(2-player XInput) for Steam, ES-DE and arcade games.
 
 Options: `--dry-run` (show, change nothing) · `--undo` (put back the last run's files) · `--only vpx,retroarch,esde,steam`
 · `--vpx-ini`, `--vpx-device`, `--retroarch-dir`, `--esde-dir` if your folders aren't found
@@ -37,8 +38,14 @@ it follows you to every PC.
 | `payload/esde/` | optional ES-DE input file |
 | `payload/steam/layouts.json` | Steam games that need the KaoticBPR community layout |
 
-## Status (skeleton)
-- **VPX on Bazzite/Linux:** same mapping as the tested `vpx-xarcade.sh`.
-- **VPX on Windows/Mac:** button numbers and the controller id prefix are not measured yet (`mapping.json` → `buttons`, `vpx_uid_prefixes`).
-- **RetroArch, ES-DE, Steam:** the code is ready; the payload still needs filling from the KaoticBPR mini PC (see the README.txt in each folder).
-- `map-xarcade.ps1` has not been run on Windows yet.
+## Status
+- **Linux / Bazzite: tested** on the KaoticBPR mini PC (2026-12-20) in a sandbox copy of its settings: dry run changes
+  nothing, VPX 10.8 + 10.9 get the same layout as the live machine, RetroArch gets the controller profile, 16
+  spinner/trackball remaps and the hotkeys, a second run changes nothing, `--undo` restores every file byte for byte.
+- **VPX on Windows/Mac:** the MAX's button numbers and device id there are not measured yet (`mapping.json` →
+  `buttons`, `vpx_uid_prefixes`); `map-xarcade.ps1` still has the old Arcade2TV-XR wording and has never been run.
+- **RetroArch hotkeys:** Linux only (raw button numbers differ per OS).
+- **Steam:** the listed games use the "X-Arcade 6-8 Button" layout; confirm it shows under Community layouts or
+  publish it from the KaoticBPR PC.
+- **ES-DE in knob 5:** the KaoticBPR PC also navigates ES-DE in VPX mode via an SDL controller mapping in its launch
+  environment; the mapper doesn't set that up, so use knob 3 for ES-DE.

@@ -1,8 +1,8 @@
 # X-Arcade setup (PC host + VPX): the rotating KaoticBPR arcade
 
 A mini PC (Bazzite, Steam Game Mode, ES-DE) drives a 43" TV on a rotating mount: landscape for arcade and Steam
-games, portrait for Visual Pinball X. Controls are an X-Arcade Arcade2TV-XR with side flipper buttons and an analog
-plunger; a WLED LED strip around the TV reacts to every game.
+games, portrait for Visual Pinball X. Controls are an X-Arcade Arcade2TV-XR MAX (side flippers, spring plunger,
+accelerometer nudge, trackball, spinners, shakers); a WLED LED strip around the TV reacts to every game.
 
 ![How it works](docs/how-it-works.png)
 
@@ -59,7 +59,7 @@ Settings you must provide: the lights service takes `--wled-ip` and `--leds`
 |---|---|
 | PC | Mini PC, AMD Ryzen 7 8745H / Radeon 780M, Bazzite |
 | Screen | 43" Hisense Fire TV on a rotating mount (1080p 60 Hz) |
-| Controls | X-Arcade Arcade2TV-XR (purple = 1-player pinball, green = 2-player), side flippers, analog plunger, trackball |
+| Controls | X-Arcade Arcade2TV-XR MAX (rear knob 5 = VPX mode, 3 = 2-player XInput), 3 side buttons per side, spring plunger, accelerometer nudge, trackball + 2 spinners, 4 shakers. Earlier builds used the Arcade2TV-XR (`controls/README.md`) |
 | Lights | QuinLED Dig2Go (WLED) with a 174-LED strip around the TV, in 3D-printed channels |
 | Haptics | bass shaker in the pedestal, fed from the PC's headphone jack ([docs/HAPTICS.md](docs/HAPTICS.md)) |
 | Rhythm games | two CRKD guitars (PlayStation mode on Linux), USB mic; YARG, Clone Hero, Guitar Hero World Tour |

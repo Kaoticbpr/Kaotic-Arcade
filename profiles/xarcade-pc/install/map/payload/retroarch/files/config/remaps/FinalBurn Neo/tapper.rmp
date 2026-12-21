@@ -1,0 +1,6 @@
+input_remap_port_p1 = "0"
+input_remap_port_p2 = "1"
+input_player1_stk_r_x_plus = "0"
+input_player1_stk_r_x_minus = "0"
+input_player1_stk_r_y_plus = "0"
+input_player1_stk_r_y_minus = "0"

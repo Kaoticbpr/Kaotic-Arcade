@@ -1,4 +1,12 @@
-# Controls: X-Arcade Arcade2TV-XR
+# Controls: X-Arcade Arcade2TV-XR (original build)
+
+> **Now an Arcade2TV-XR MAX (December 2026).** The maps below are the older Arcade2TV-XR (purple/green modes). The
+> MAX works differently: rear right knob **5 = VPX mode** (one joystick 32be:20a2 with 24 buttons, plus a
+> trackball/spinner mouse) for pinball, knob **3 = 2-player XInput** (two Xbox 360 pads, same as the old green mode)
+> for Steam, ES-DE and arcade games. Its VPX layout: middle side buttons = flippers, back side buttons = upper
+> flippers, front side buttons = Magna-Save, 1P white = Start, 2P white = coin, both whites held = exit, P2
+> middle-right = launch, spring plunger = analog plunger, accelerometer = nudge (dead zone 0.65). Button numbers are in
+> [`../install/map/payload/mapping.json`](../install/map/payload/mapping.json); `install/map` applies it.
 
 Measured on Linux (Bazzite) with firmware 3.66 (USB version 3.42), one control at a time. The X-Arcade shows up
 as two "Microsoft X-Box 360 pad" controllers plus a trackball (mouse). Each side has 8 buttons in rows of 3 / 3 / 2,
