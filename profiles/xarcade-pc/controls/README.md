@@ -8,6 +8,8 @@
 > middle-right = launch, spring plunger = analog plunger, accelerometer = nudge (dead zone 0.65). Button numbers are in
 > [`../install/map/payload/mapping.json`](../install/map/payload/mapping.json); `install/map` applies it.
 
+![X-Arcade Arcade2TV-XR MAX button map](images/max-button-map.jpg)
+
 Measured on Linux (Bazzite) with firmware 3.66 (USB version 3.42), one control at a time. The X-Arcade shows up
 as two "Microsoft X-Box 360 pad" controllers plus a trackball (mouse). Each side has 8 buttons in rows of 3 / 3 / 2,
 a Start button at the top, and a flipper button on the outer side wall. A wired analog plunger sits under the right side.

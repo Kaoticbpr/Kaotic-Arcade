@@ -15,6 +15,8 @@ Pinball**, and start VPX and RetroArch at least once so their settings files exi
 to **5 (VPX mode)** and start any table once so VPX learns the MAX's device id. Use knob 5 for pinball and knob 3
 (2-player XInput) for Steam, ES-DE and arcade games.
 
+Button map (what every button does on knob 3 and knob 5): [controls/images/max-button-map.jpg](../../controls/images/max-button-map.jpg)
+
 Options: `--dry-run` (show, change nothing) · `--undo` (put back the last run's files) · `--only vpx,retroarch,esde,steam`
 · `--vpx-ini`, `--vpx-device`, `--retroarch-dir`, `--esde-dir` if your folders aren't found
 (Windows spells them `-DryRun`, `-Undo`, `-Only`, `-VpxIni`, `-VpxDevice`, `-RetroArchDir`, `-EsdeDir`).
