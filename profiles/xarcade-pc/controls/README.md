@@ -11,7 +11,7 @@ The rear **right** knob picks the mode. Click a mode for its picture.
 | Mode | For | Stick / buttons |
 |---|---|---|
 | [3: 2-player arcade](../../xarcade-max/images/max-mode-3.jpg) | Steam, ES-DE, RetroArch, MAME | two Xbox pads. Stick = D-pad; rows X Y LB / A B RB / LT RT; white = Start; side front / middle / back = L3 / Select / R3 |
-| [4: 1-player pinball + twin stick](../../xarcade-max/images/max-mode-4.jpg) | one-player games, Steam pinball, twin-stick shooters | one Xbox pad, same layout as the older model's purple mode |
+| [4: 1-player pinball + twin stick](../../xarcade-max/images/max-mode-4.jpg) | one-player games, Steam pinball, twin-stick shooters | one Xbox pad; player 2's buttons differ from the older model's purple mode |
 | [5: Visual Pinball](../../xarcade-max/images/max-mode-5.jpg) | Visual Pinball X | see below |
 
 **Visual Pinball on mode 5**

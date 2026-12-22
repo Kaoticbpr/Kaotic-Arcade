@@ -41,8 +41,9 @@ The **mode** is the knob position: the number on the rear **right** knob. Click 
 ![Mode 3 button map: 2-player arcade](images/max-mode-3.jpg)
 
 ### Mode 4
-Games see one normal Xbox controller (purple mode on the older Arcade2TV-XR). The Steam pinball games above need no
-script. In RetroArch and MAME, Start is the **2P white** button and Select/coin is button **11**.
+Games see one normal Xbox controller. The Steam pinball games above need no script. In RetroArch and MAME, Start is the
+**2P white** button and Select/coin is button **13** (player 2, top row, third button). **To quit an arcade game, hold 13 and
+press 2P white.** This replaces purple mode on the older Arcade2TV-XR, but player 2's buttons send different things now.
 
 ![Mode 4 button map: 1-player pinball and twin stick](images/max-mode-4.jpg)
 
@@ -68,13 +69,13 @@ script. In RetroArch and MAME, Start is the **2P white** button and Select/coin 
 | Program | Settings |
 |---|---|
 | RetroArch | X-Arcade controller profile, 16 trackball/spinner games (Tempest, Tron, Arkanoid, Centipede, Marble Madness...), 14 Dreamcast/Naomi/Atomiswave games (Marvel vs. Capcom 2, Guilty Gear, KOF XI, Power Stone...) |
-| RetroArch shortcuts (Linux) | Hold Select (middle side button) + Start = quit, + X = menu, + RB/LB = save/load |
+| RetroArch shortcuts (Linux) | Hold Select (middle side button; button 13 in mode 4) + Start = quit, + X = menu, + RB/LB = save/load |
 | MAME | Main button layout plus 19 games (Mortal Kombat 4, Tekken 1-3 and Tag, Soul Calibur, NFL Blitz...). Windows/macOS get the ones whose button numbers match there |
 | Steam | A "X-Arcade 6-8 Button" fighting-game layout (Street Fighter 6, Killer Instinct...): top row punches, middle row kicks. The script adds it; you pick it once per game under Controller → Templates |
 | ES-DE | Nothing needed on knob 3 |
 
 ## What has been tested
-The mode 3 and 5 button maps were measured on a MAX. Mode 4 comes from the older model's purple mode, which uses the same layout.
+All three button maps were measured on a MAX, except mode 4's plunger and player 1's X and Y, which are carried over from mode 3.
 
 | System | State |
 |---|---|
