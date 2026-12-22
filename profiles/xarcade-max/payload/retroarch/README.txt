@@ -7,6 +7,7 @@ files/       copied over the user's RetroArch folder (Linux Flatpak ~/.var/app/o
              config/remaps/FinalBurn Neo/*.rmp                  spinner/trackball games (Tempest, Tron, Arkanoid,
                                                                 Centipede, Marble Madness ...): player 1/2 = mouse, so
                                                                 the MAX trackball and spinners work
+             config/remaps/Flycast/*.rmp                        Dreamcast/Naomi/Atomiswave fighters and others
 retroarch.cfg.linux.merge
              hotkeys merged into retroarch.cfg (sdl2 driver): hold Select (side middle button) + Start (1P) = exit,
              Select + X = menu, Select + RB/LB = save/load state. Raw button numbers are per OS, so there is no

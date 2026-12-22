@@ -2,13 +2,14 @@
 """KaoticBPR X-Arcade mapper - Linux / SteamOS / Bazzite / macOS.  (Windows: Map-XArcade.cmd)
 
 Gives your X-Arcade the KaoticBPR button layout in Visual Pinball X, RetroArch (ES-DE arcade/console games),
-ES-DE itself, and points you to the Steam layouts. Run it once; it is safe to run again.
+MAME, ES-DE itself, and adds the Steam layout. Run it once; it is safe to run again.
 
   ./map-xarcade.sh                 map everything that is installed
   ./map-xarcade.sh --dry-run       show what would change, change nothing
-  ./map-xarcade.sh --only vpx,retroarch,esde,steam
+  ./map-xarcade.sh --only vpx,retroarch,mame,esde,steam
   ./map-xarcade.sh --undo          put back the files from the last run (repeat to step further back)
-  Overrides if your folders are not found: --vpx-ini PATH  --vpx-device UID  --retroarch-dir PATH  --esde-dir PATH
+  Overrides if your folders are not found: --vpx-ini PATH  --vpx-device UID  --retroarch-dir PATH  --mame-dir PATH
+                                       --esde-dir PATH  --steam-dir PATH
 
 Run it again only after: an X-Arcade firmware update (VPX sees a new device id), reinstalling/resetting VPX or
 RetroArch, or downloading a newer version of this kit.
@@ -21,7 +22,7 @@ PAYLOAD = KIT / "payload"
 HOME = Path.home()
 OS = "macos" if platform.system() == "Darwin" else "linux"
 BACKUPS = HOME / "xarcade-map-backup"
-PARTS = ("vpx", "retroarch", "esde", "steam")
+PARTS = ("vpx", "retroarch", "mame", "esde", "steam")
 
 def say(m):  print(f"\n\033[1;36m== {m}\033[0m")
 def ok(m):   print(f"   \033[32m✔\033[0m {m}")
@@ -91,10 +92,10 @@ def running(pattern):
 
 def refuse_if_open():
     # These rewrite their settings when they exit, which would undo the mapping. Steam may stay open.
-    busy = [name for name, pat in (("ES-DE", "^es-de"), ("RetroArch", "^retroarch"), ("Visual Pinball", "^vpinballx"))
+    busy = [name for name, pat in (("ES-DE", "^es-de"), ("RetroArch", "^retroarch"), ("Visual Pinball", "^vpinballx"), ("MAME", "^mame"))
             if running(pat)]
     if busy: sys.exit(f"Close {', '.join(busy)} first (they rewrite their settings when they exit), then run this again.")
-    ok("ES-DE, RetroArch and Visual Pinball are closed")
+    ok("ES-DE, RetroArch, MAME and Visual Pinball are closed")
 
 def detect_controller():
     names = MAP["controller"]
@@ -109,6 +110,8 @@ def detect_controller():
                  if any(k.lower() in l.lower() for k in names["macos_usb_names"])]
     if found:
         ok(f"controller found: {', '.join(sorted(set(found)))}")
+        if not any("MAX" in n for n in found):
+            warn("this looks like the older Arcade2TV-XR. This kit is made for the Arcade2TV-XR MAX.")
     else:
         warn("no X-Arcade found. Plug it in (USB) and switch it to controller mode; continuing anyway.")
     info("Rear right knob: 5 (VPX mode) for Visual Pinball, 3 (2-player XInput) for Steam, ES-DE and arcade games.")
@@ -137,8 +140,8 @@ def vpx_device(ini: Path, override, quiet=False):
     if override: return override.removesuffix("_1").removesuffix("_2")
     log = ini.parent / "vpinball.log"
     uids = re.findall(r"VPX UID: (SDLJoy_[0-9a-fA-F]+)_1", log.read_text(errors="replace")) if log.exists() else []
-    prefixes = MAP["controller"]["vpx_uid_prefixes"].get(OS, [])
-    match = [u for u in uids if any(u.startswith(p) for p in prefixes)]
+    known = re.compile(MAP["controller"]["vpx_uid_regex"])   # USB id 32be:20a2 inside SDL's id, any firmware, any OS
+    match = [u for u in uids if known.match(u)]
     if match: return match[-1]
     if quiet: return None
     if uids:
@@ -210,6 +213,32 @@ def do_retroarch(ch, args):
     ok(f"{n} file(s) updated in {ra} ({len(files)} remaps/configs, {len(hot)} hotkey settings)")
 
 
+# ------------------------------------------------------------------ MAME
+def do_mame(ch, args):
+    say("MAME")
+    cands = [Path(args.mame_dir)] if args.mame_dir else [
+        HOME / ".mame", HOME / ".var/app/org.mamedev.MAME/.mame", HOME / "Library/Application Support/mame"]
+    root = first(cands)
+    if not root: warn("MAME not found (start it once first, or use --mame-dir) - skipped"); return
+    n = skipped = 0
+    files = sorted((PAYLOAD / "mame/cfg").glob("*.cfg"))
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        # Only buttons 1-6 are numbered the same everywhere; the rest was measured on Linux.
+        if OS != "linux" and re.search(r"JOYCODE_\d_(?!BUTTON[1-6]\b)", text): skipped += 1; continue
+        block = re.search(r"<input>.*?</input>", text, re.S).group(0)
+        dst = root / "cfg" / f.name
+        if dst.exists():                 # keep the user's other settings, replace only the button map
+            old = dst.read_text(encoding="utf-8-sig", errors="replace")
+            if re.search(r"<input>.*?</input>", old, re.S):
+                text = re.sub(r"<input>.*?</input>", lambda m: block, old, count=1, flags=re.S)
+            elif "</system>" in old:
+                text = old.replace("</system>", "    " + block + "\n    </system>", 1)
+        n += ch.write(dst, text)
+    ok(f"{n} button map(s) updated in {root / 'cfg'} ({len(files) - skipped} in the kit for this system)")
+    if skipped: info(f"{skipped} map(s) left out: their button numbers are only known on Linux.")
+
+
 # ------------------------------------------------------------------ ES-DE
 def do_esde(ch, args):
     say("ES-DE menus")
@@ -229,8 +258,16 @@ def do_steam(ch, args):
     games = json.loads(lay.read_text()).get("games", []) if lay.exists() else []
     info("Most Steam games read the X-Arcade as an Xbox 360 pad with no setup.")
     if not games: info("(No custom Steam layouts are in this kit yet.)"); return
-    info("These games need the KaoticBPR community layout. Steam keeps layouts per account, so pick it once per game:")
-    info("Steam > the game > Controller icon > current layout > Community > search the name below > Apply.")
+    roots = [Path(args.steam_dir)] if args.steam_dir else (
+        [HOME / ".local/share/Steam", HOME / ".steam/steam", HOME / ".var/app/com.valvesoftware.Steam/.local/share/Steam"]
+        if OS == "linux" else [HOME / "Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS"])
+    base = first([r / "controller_base" for r in roots])
+    if base:
+        n = sum(ch.copy(f, base / "templates" / f.name) for f in sorted((PAYLOAD / "steam/templates").glob("*.vdf")))
+        ok(f"{n} layout template(s) added to {base / 'templates'}  (restart Steam to see them)")
+    else: warn("Steam not found (or use --steam-dir): layout template not added")
+    info("These games need the KaoticBPR layout. Pick it once per game (your current layouts are not touched):")
+    info("Steam > the game > Controller icon > current layout > Templates > the name below > Apply.")
     for g in games:
         info(f"  - {g['name']}  (app {g['appid']}):  \"{g['layout']}\"")
 
@@ -241,7 +278,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--undo", action="store_true")
     ap.add_argument("--only", default=",".join(PARTS))
-    for o in ("--vpx-ini", "--vpx-device", "--retroarch-dir", "--esde-dir"): ap.add_argument(o)
+    for o in ("--vpx-ini", "--vpx-device", "--retroarch-dir", "--mame-dir", "--esde-dir", "--steam-dir"): ap.add_argument(o)
     args = ap.parse_args()
     MAP = json.loads((PAYLOAD / "mapping.json").read_text())
     print(f"KaoticBPR X-Arcade mapper {MAP.get('kit_version', '')} ({OS}){'  -- DRY RUN, nothing will change' if args.dry_run else ''}")

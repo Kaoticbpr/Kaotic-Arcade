@@ -1,6 +1,6 @@
 {
  "_about": "Steam games that use a custom Steam Input layout on the KaoticBPR PC (MAX rear knob 3 = two Xbox 360 pads). The mapper prints these for the user to apply once per game.",
- "_todo": "Confirm 'X-Arcade 6-8 Button' is findable under Community layouts for each game; if it was a private layout, publish it from the KaoticBPR PC (Steam > game > Controller layout > Share > Community).",
+ "_todo": "The layout itself is templates/controller_xbox360_xarcade_6-8_button.vdf; the mapper copies it into Steam's controller_base/templates folder.",
  "games": [
   {
    "appid": 1364780,

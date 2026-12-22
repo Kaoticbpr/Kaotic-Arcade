@@ -6,9 +6,9 @@
 > for Steam, ES-DE and arcade games. Its VPX layout: middle side buttons = flippers, back side buttons = upper
 > flippers, front side buttons = Magna-Save, 1P white = Start, 2P white = coin, both whites held = exit, P2
 > middle-right = launch, spring plunger = analog plunger, accelerometer = nudge (dead zone 0.65). Button numbers are in
-> [`../install/map/payload/mapping.json`](../install/map/payload/mapping.json); `install/map` applies it.
+> [`mapping.json`](../../xarcade-max/payload/mapping.json); the [XR MAX section](../../xarcade-max/) applies it.
 
-![X-Arcade Arcade2TV-XR MAX button map](images/max-button-map.jpg)
+![X-Arcade Arcade2TV-XR MAX button map](../../xarcade-max/images/max-button-map.jpg)
 
 Measured on Linux (Bazzite) with firmware 3.66 (USB version 3.42), one control at a time. The X-Arcade shows up
 as two "Microsoft X-Box 360 pad" controllers plus a trackball (mouse). Each side has 8 buttons in rows of 3 / 3 / 2,

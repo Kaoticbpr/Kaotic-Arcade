@@ -1,0 +1,8 @@
+input_player1_btn_up = "16"
+input_player1_btn_down = "17"
+input_player1_btn_left = "18"
+input_player1_btn_right = "19"
+input_player2_btn_up = "16"
+input_player2_btn_down = "17"
+input_player2_btn_left = "18"
+input_player2_btn_right = "19"
