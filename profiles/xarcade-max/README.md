@@ -13,8 +13,6 @@ That zip has everything you need from this page and nothing else. You don't need
 | Older **Arcade2TV-XR**: purple/green modes, one flipper button on each side | No. Its button maps are in [xarcade-pc/controls](https://github.com/Kaoticbpr/Kaotic-Arcade/tree/main/profiles/xarcade-pc/controls) |
 | Tankstick, Dual Joystick, Solo, other brands | No |
 
-![X-Arcade Arcade2TV-XR MAX button map](images/max-button-map.jpg)
-
 ## Run it once
 1. Plug the MAX in by USB. Rear **left** knob on **2 (wired)**.
 2. Open each program you use (Visual Pinball, RetroArch, MAME, ES-DE) at least once so its settings exist.
@@ -30,11 +28,25 @@ That zip has everything you need from this page and nothing else. You don't need
 It changes only the programs you have installed and **backs up every file first**. To put everything back, run it with
 `--undo` (Windows: `Map-XArcade.cmd -Undo`). To look without changing anything: `--dry-run` (Windows: `-DryRun`).
 
-## Which knob position?
-| Rear right knob | Use it for |
+## Button maps: pick your mode
+The **mode** is the number on the rear **right** knob. Click a picture to enlarge it.
+
+| Mode | Use it for |
 |---|---|
-| **5** (VPX mode) | Visual Pinball |
-| **3** (2-player XInput) | Steam games, ES-DE, RetroArch, MAME |
+| [**3**: 2-player arcade](#mode-3) | Steam games, ES-DE, RetroArch, MAME |
+| [**4**: 1-player pinball + twin stick](#mode-4) | Steam pinball games and twin-stick shooters (purple mode on the older model) |
+| [**5**: Visual Pinball](#mode-5) | Visual Pinball X |
+
+### Mode 3
+![Mode 3 button map: 2-player arcade](images/max-mode-3.jpg)
+
+### Mode 4
+Mode 4 needs no script: games see one normal Xbox controller.
+
+![Mode 4 button map: 1-player pinball and twin stick](images/max-mode-4.jpg)
+
+### Mode 5
+![Mode 5 button map: Visual Pinball](images/max-mode-5.jpg)
 
 ## What you get
 **Pinball (Visual Pinball X, knob 5)**
@@ -61,6 +73,8 @@ It changes only the programs you have installed and **backs up every file first*
 | ES-DE | Nothing needed on knob 3 |
 
 ## What has been tested
+The mode 3 and 5 button maps were measured on a MAX. Mode 4 comes from the older model's purple mode, which uses the same layout.
+
 | System | State |
 |---|---|
 | **Bazzite** | These are the settings the KaoticBPR arcade runs. The script was tested on a copy of them |

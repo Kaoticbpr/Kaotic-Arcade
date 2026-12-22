@@ -6,6 +6,7 @@ Copy the KaoticBPR button layout to your own Windows, Mac, Linux, Bazzite or Ste
 
 - **[⬇ Download the XR MAX controls (zip)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/XArcade-XR-MAX-Kaotic-Controls.zip)**: only the control settings and the script that applies them
 - **[Read what it does and how to run it](profiles/xarcade-max/)**
+- **[See the button maps for modes 3, 4 and 5](profiles/xarcade-max/#button-maps-pick-your-mode)**
 
 It is for the **MAX** only (3 buttons on each side, trackball, spinners, plunger), not the older Arcade2TV-XR.
 The green **Code → Download ZIP** button gets the whole repo, which you don't need for this.
