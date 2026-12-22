@@ -37,8 +37,10 @@ You bring the games: no tables, ROMs or backglasses are included.
 1. Downloads Visual Pinball X 10.9 (Beta 2, the build this arcade runs) from its official GitHub page.
 2. Makes the folders for tables, ROMs, music and colors.
 3. Sets the graphics, black score display, and backglass position the arcade uses.
-4. Puts pinball in the ES-DE game menu. On Windows it also installs ES-DE and puts three shortcuts on the desktop.
-   On Bazzite, install EmuDeck/ES-DE first.
+4. Installs the ES-DE game menu if you don't have it, and adds pinball to it. An ES-DE you already have (for example from
+   EmuDeck) is kept as it is.
+5. Windows: puts three shortcuts on the desktop. Bazzite: puts ES-DE in the app menu; right-click it there and pick
+   **Add to Steam** to open it from Game Mode.
 
 It never deletes tables or ROMs, and you can run it again to update. If you already had Visual Pinball from this kit, the old
 version is kept in a folder next to the new one and your settings are copied over.

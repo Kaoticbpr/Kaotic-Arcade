@@ -6,7 +6,8 @@ Tested on: Bazzite 44 (Fedora Kinoite, Game Mode), AMD Ryzen 7 8745H / Radeon 78
 Visual Pinball X 10.9 Beta 2 (build 7328). Any Bazzite / SteamOS-style PC should work; weaker GPUs may need lower settings.
 
 ## 0. Before you start
-- **EmuDeck** installed (it sets up ES-DE, the game menu, and the `~/Emulation` folders). Start ES-DE once.
+- **EmuDeck** is optional. If you use it for other systems, install it and start ES-DE once before this. Without it, the installer
+  gets the ES-DE game menu for you.
 - Switch to **Desktop Mode** for the setup (Steam menu > Power > Switch to Desktop), open a terminal (Konsole).
 
 ## 1. Install
@@ -22,7 +23,7 @@ What it does (safe to run again – it never deletes tables, ROMs or your own se
 | Visual Pinball X | official Linux build from GitHub → `~/Applications/VPinballX` (previous one kept as `.old-…`) |
 | Folders | `~/Emulation/roms/vpinball` (tables), `…/pinmame/roms` (ROMs), `altcolor`, `altsound`, `nvram`, `music`, `pupvideos` |
 | Settings | SMAA anti-aliasing, screen-space reflections, no supersampling, FPS counter off, black DMD, PinMAME and color paths |
-| ES-DE | registers `~/.local/bin/vpx-launch.sh` as the Visual Pinball launcher |
+| ES-DE | installed from es-de.org if you don't have it (an existing one is kept); registers `~/.local/bin/vpx-launch.sh` as the Visual Pinball launcher |
 | Tools | table installer + helpers in `~/Emulation/tools/scripts` |
 | `--haptics` | "Pinball Playfield" audio output (TV + haptic kit) – see [HAPTICS.md](HAPTICS.md) |
 | `--leveler` | loudness leveler for ES-DE games (+ one manual step: Steam launch options, the installer tells you) |

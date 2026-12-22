@@ -1,14 +1,14 @@
 #!/bin/bash
 # KaoticBPR Arcade Kit - Bazzite (SteamOS-style Game Mode) installer.
 #
-#   ./install.sh                 Visual Pinball X + folders + tuned settings + table tools   (always)
+#   ./install.sh                 Visual Pinball X + ES-DE game menu (if missing) + tuned settings + table tools
 #   ./install.sh --haptics       ...plus the haptic-kit audio routing (shaker / bass transducer on the headphone jack)
 #   ./install.sh --leveler       ...plus the loudness leveler (evens out volume between games while ES-DE is open)
 #   ./install.sh --all           everything above
 #   ./install.sh --latest        use the newest VPX release instead of the tested one
 #
 # Safe to run again: it repairs/updates and never deletes tables, ROMs or your own settings.
-# It does NOT install ES-DE or EmuDeck (install EmuDeck first - see docs/BAZZITE.md) and never touches table cameras.
+# An ES-DE that is already there (from EmuDeck or your own) is left alone. Table cameras are never touched.
 set -euo pipefail
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -103,11 +103,36 @@ if [ -d "$L" ]; then
 fi
 
 # ---------------------------------------------------------------- ES-DE
-say "ES-DE (Visual Pinball system)"
+say "ES-DE (game menu)"
+ESDE_NEW=0
+ESDE_APP=$(ls "$HOME"/Applications/ES-DE*.AppImage 2>/dev/null | head -1 || true)
+if [ -n "$ESDE_APP" ] || [ -d "$HOME/ES-DE" ] || command -v es-de >/dev/null 2>&1; then
+  ok "ES-DE is already here - keeping it and its settings"
+else
+  KIND=x64; grep -q '^ID=steamos' /etc/os-release 2>/dev/null && KIND=x64_SteamDeck
+  U=$(curl -fsSL https://es-de.org/ 2>/dev/null | grep -oE "https://packages\.es-de\.org/release/[0-9.]+/ES-DE_$KIND\.AppImage" | head -1 || true)
+  U=${U:-https://packages.es-de.org/release/3.5.0/ES-DE_$KIND.AppImage}
+  ESDE_APP="$HOME/Applications/ES-DE.AppImage"; mkdir -p "$HOME/Applications"
+  echo "   downloading $(basename "$U") (about 120 MB) ..."
+  if curl -fL --progress-bar -o "$ESDE_APP.part" "$U"; then
+    mv "$ESDE_APP.part" "$ESDE_APP"; chmod +x "$ESDE_APP"; ESDE_NEW=1
+    mkdir -p "$HOME/ES-DE/settings" "$HOME/ES-DE/gamelists/vpinball" "$HOME/.local/share/applications"
+    cat > "$HOME/ES-DE/settings/es_settings.xml" <<XML
+<?xml version="1.0"?>
+<string name="MediaDirectory" value="$TOOLS/downloaded_media" />
+<string name="ROMDirectory" value="$HOME/Emulation/roms" />
+XML
+    printf '[Desktop Entry]\nType=Application\nName=ES-DE\nComment=Game menu\nExec="%s"\nIcon=applications-games\nTerminal=false\nCategories=Game;\n' \
+      "$ESDE_APP" > "$HOME/.local/share/applications/es-de.desktop"
+    ok "installed ES-DE: $ESDE_APP (also in the app menu under Games)"
+  else
+    rm -f "$ESDE_APP.part"; warn "could not download ES-DE - get it from https://es-de.org, then run this installer again"
+  fi
+fi
 mkdir -p "$HOME/.local/bin"; cp "$KIT/esde/vpx-launch.sh" "$HOME/.local/bin/"; chmod +x "$HOME/.local/bin/vpx-launch.sh"
 FR="$HOME/ES-DE/custom_systems/es_find_rules.xml"
 if [ ! -d "$HOME/ES-DE" ]; then
-  warn "ES-DE not found (~/ES-DE) - install EmuDeck/ES-DE first, then run this again"
+  warn "ES-DE has no settings yet (~/ES-DE) - start it once, then run this installer again"
 elif [ -f "$FR" ] && grep -q 'emulator name="VISUAL-PINBALL"' "$FR"; then
   ok "ES-DE already has a Visual Pinball launcher rule (left as is: $FR)"
 else
@@ -173,4 +198,9 @@ cat <<EOF
                     other controllers: start a table and press F12 > Input
    3. Steam games:  esde/add-steam-game.sh <app id> "Name"   (optional)
    Full guide: docs/BAZZITE.md
+EOF
+[ $ESDE_NEW = 0 ] || cat <<EOF
+
+   To open ES-DE from Game Mode: in Desktop Mode find ES-DE in the app menu, right-click it and pick "Add to Steam".
+   Other systems (arcade, consoles) need their own emulators; EmuDeck can add those later and works with this setup.
 EOF
