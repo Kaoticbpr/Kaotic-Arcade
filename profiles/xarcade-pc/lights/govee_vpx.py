@@ -153,7 +153,7 @@ def steam_game():
 
 
 RHYTHM = (("YARG Installs", "YARG"), ("clonehero", "Clone Hero"), ("CloneHero", "Clone Hero"),
-          ("GHWT", "Guitar Hero World Tour"))
+          ("GHWT", "Guitar Hero World Tour"), ("STAGE TOUR/StageTour", "Stage Tour"))
 FRET_COLORS = ["#00d000", "#ff1010", "#ffd000", "#1060ff", "#ff7000"]      # green red yellow blue orange
 PS_FRETS = {304: 0, 305: 1, 307: 2, 308: 3, 310: 4}      # PlayStation-mode guitar (hid-sony): X O triangle square L1
 XBOX_FRETS = {304: 0, 305: 1, 308: 2, 307: 3, 310: 4}    # Xbox 360 guitar (xpad): A B Y X LB
@@ -308,16 +308,25 @@ def ambi_pixels(frame, n, pts, rot):
     return out * (v > 12)
 
 
-def wants_ambi(steam=None, console=None):
+NO_SCREEN_CAPTURE = {"310950"}
+
+
+def wants_ambi(steam=None, console=None, arcade=None):
+    # Screen capture (gamescope's PipeWire stream) crashed gamescope - and with it Steam + ES-DE - when Steam games
+    # started and when arcade games exited (2026-10-24/26/28). Never capture the screen; games use MusicShow instead.
+    return False
     """Hand-picked colors win; everything else follows the screen."""
     if console:
         return True
     if steam:
-        try:
-            ov = json.load(open(os.path.expanduser("~/govee/table_colors.json"), encoding="utf-8"))
-        except Exception:
-            ov = {}
-        return f"steam/{steam[0]}" not in ov and steam[1] not in ov
+        # Street Fighter V: screen capture crashes gamescope when the game changes display mode (2026-10-24)
+        # gamescope's screen-capture stream crashed the whole session (gamescope SIGABRT/SIGSEGV, Steam + ES-DE
+        # restart) with SFV and Guilty Gear as Proton games switched display mode (2026-10-24/26), so Steam games
+        # use their colour palette + sound pulses instead of the screen
+        return False
+    if arcade:
+        # arcade games follow the screen too (2026-10-25); a rom listed here keeps its hand-picked colours
+        return str(arcade[1]) not in NO_SCREEN_CAPTURE
     return False
 
 
@@ -332,7 +341,7 @@ def rhythm_game():
                 args = f.read()
         except OSError:
             continue
-        if b"SteamLaunch" in args or b"fretcap" in args:
+        if b"SteamLaunch" in args or b"fretcap" in args or b"GHWTDEInput" in args:   # controls-guard checks GH's input ini at ES-DE start
             continue
         for key, name in RHYTHM:
             if key.encode() in args:
@@ -356,6 +365,9 @@ class Buttons(threading.Thread):
         self.fds = {}
         self.only = only
         self.frets = {}
+        self.tilted = {}
+        self.paths = set()
+        self.last_scan = time.time()
         for h in sorted(os.listdir("/sys/class/input"), key=lambda s: int(s[5:]) if s[5:].isdigit() else 0):
             if not h.startswith("event"):
                 continue
@@ -372,6 +384,7 @@ class Buttons(threading.Thread):
                 fd = os.open(f"/dev/input/{h}", os.O_RDONLY | os.O_NONBLOCK)
             except OSError:
                 continue
+            self.paths.add(h)
             # X-Arcade shows up as two X-Box 360 pads: those are P1/P2 in order;
             # anything else (trackball, encoder) counts as P1
             pads = sum(1 for p, n in self.fds.values() if "x-box 360 pad" in n.lower())
@@ -383,21 +396,62 @@ class Buttons(threading.Thread):
         if self.fds:
             log("buttons:", ", ".join(f"P{p + 1}={n}" for p, n in self.fds.values()))
 
+    def rescan(self):
+        """Guitar mode: pick up guitars that appear after start (e.g. the crkd-fix virtual guitar)."""
+        for h in os.listdir("/sys/class/input"):
+            if not h.startswith("event") or h in self.paths:
+                continue
+            try:
+                with open(f"/sys/class/input/{h}/device/name") as f:
+                    name = f.read().strip()
+                if not any(k in name.lower() for k in (self.only, "crkd")):
+                    continue
+                fd = os.open(f"/dev/input/{h}", os.O_RDONLY | os.O_NONBLOCK)
+            except OSError:
+                continue
+            self.paths.add(h)
+            self.frets[fd] = PS_FRETS if "sony" in name.lower() or "playstation" in name.lower() else XBOX_FRETS
+            with self.lock:
+                self.fds[fd] = (len(self.fds), name)
+            log("buttons: added", name)
+
     def run(self):
-        while self.alive and self.fds:
+        while self.alive and (self.fds or self.only):
+            if self.only and time.time() - self.last_scan > 2:
+                self.last_scan = time.time()
+                self.rescan()
+            if not self.fds:
+                time.sleep(0.5)
+                continue
             r, _, _ = select.select(list(self.fds), [], [], 0.5)
             for fd in r:
                 try:
                     data = os.read(fd, self.SIZE * 32)
-                except OSError:
+                except OSError:                    # device gone (unplugged / virtual guitar removed)
+                    if self.only:
+                        name = self.fds.pop(fd, (0, ""))[1]
+                        self.frets.pop(fd, None)
+                        try:
+                            os.close(fd)
+                        except OSError:
+                            pass
+                        self.paths = {h for h in self.paths if os.path.exists(f"/dev/input/{h}")}
                     continue
                 for i in range(0, len(data) - self.SIZE + 1, self.SIZE):
                     _, _, typ, code, value = struct.unpack_from(self.FMT, data, i)
                     if typ == self.EV_KEY and value == 1:
                         if fd in self.frets:
+                            if code == 314:        # Back/Select = star power (CRKD Stage Power via crkd-fix)
+                                code = 318
                             code = 1000 + self.frets[fd][code] if code in self.frets[fd] else code
                         with self.lock:
                             self.pending.append((self.fds[fd][0], code))
+                    elif typ == 3 and code == 4 and fd in self.frets:                     # tilt (right stick Y)
+                        up = value <= -16000 or value >= 16000
+                        if up and not self.tilted.get(fd):
+                            with self.lock:
+                                self.pending.append((self.fds[fd][0], 318))
+                        self.tilted[fd] = up
                     elif typ == 3 and code == 17 and value != 0 and fd in self.frets:      # strum bar (hat Y)
                         with self.lock:
                             self.pending.append((self.fds[fd][0], 2000))
@@ -527,6 +581,7 @@ class Onset:
 
 # Per-system attract colors for ES-DE browsing (any system not listed gets a stable color from its name).
 SYSTEM_COLORS = {
+    "gtee": ["#f7b500", "#ff3ec8", "#21e8ff"],   # Incredible Technologies (Clubhouse)
     "nes": ["#e60012", "#b0b0b0", "#202020"], "famicom": ["#e60012", "#f0f0f0", "#b0b0b0"],
     "snes": ["#7a3fff", "#c8c8ff", "#e60012", "#3dbb3d"], "sfc": ["#7a3fff", "#c8c8ff", "#e60012", "#3dbb3d"],
     "n64": ["#e60012", "#00a040", "#2a6bff", "#ffd23f"], "gc": ["#6a4dff", "#b9a8ff", "#ffffff"],
@@ -848,6 +903,63 @@ class PinballLights:
         return out
 
 
+class MusicShow:
+    """Steam games (no screen capture): a full-strip animation in the game's colours that runs all the time and
+    dances to the game sound. Louder = brighter and faster; bass hits fire a flash plus a ripple racing around
+    the strip, mid hits smaller ripples, highs white sparkles. The look changes every 20 s."""
+    STYLES = (6, 7, 9, 8)                          # meteors, plasma, rain, fire
+
+    def __init__(self, pal, n, seed=0):
+        self.pal, self.n = pal, n
+        self.t, self.k, self.next_switch = 0.0, seed % len(self.STYLES), 20.0
+        self.big, self.mid, self.high = Onset(3.0, 0.25), Onset(2.0, 0.1), Onset(2.4, 0.07)
+        self.peak, self.level = 1e-6, 0.0
+        self.ripples = []                          # (start, position, colour, strength)
+        self.flash, self.flash_col = 0.0, np.array(pal[0], float)
+        self.spark = np.zeros(n)
+
+    def feed(self, e, now):
+        self.peak = max(e["rms"], self.peak * 0.9995)
+        lv = min(1.0, e["rms"] / self.peak) if e["rms"] > 1e-4 else 0.0
+        self.level = self.level * 0.85 + lv * 0.15
+        b = self.big(e["rms"], now)
+        if b > 0.5:
+            self.flash = max(self.flash, min(1.0, b))
+            self.flash_col = np.array(random.choice(self.pal), float)
+            self.ripples.append((now, random.random() * self.n, self.flash_col, 1.0))
+        h = self.mid(e["low"] + e["mid"], now)
+        if h:
+            self.ripples.append((now, random.random() * self.n, np.array(random.choice(self.pal), float), 0.6 * min(1.0, h)))
+        sp = self.high(e["high"], now)
+        if sp:
+            idx = np.random.randint(0, self.n, 2 + int(sp * 4))
+            self.spark[idx] = np.maximum(self.spark[idx], min(1.0, sp))
+
+    def frame(self, now, dt):
+        n = self.n
+        i = np.arange(n, dtype=float)
+        self.t += dt * (0.5 + 1.8 * self.level)
+        if now > self.next_switch:
+            self.k, self.next_switch = (self.k + 1) % len(self.STYLES), now + 20.0
+        out = fullres_show(self.pal, self.STYLES[self.k], self.t, n) * (0.3 + 0.7 * self.level)
+        keep = []
+        for t0, pos, col, st in self.ripples:
+            age = now - t0
+            if age > 1.2:
+                continue
+            keep.append((t0, pos, col, st))
+            dist = np.abs(((i - pos + n / 2) % n) - n / 2)
+            ring = np.exp(-(((dist - age * 90) / 5) ** 2)) * (1 - age / 1.2) * st
+            out = np.maximum(out, col[None, :] * ring[:, None])
+        self.ripples = keep[-12:]
+        if self.flash > 0.02:
+            out = out + (self.flash_col - out) * self.flash * 0.55
+        out = out + (np.array([255, 240, 200]) - out) * np.minimum(1, self.spark)[:, None] * 0.9
+        self.flash *= 0.8
+        self.spark *= 0.75
+        return np.clip(out, 0, 255)
+
+
 EMBER_PAL = [(170, 18, 0), (255, 85, 0), (255, 165, 40)]
 
 
@@ -928,7 +1040,8 @@ class Controller:
     def play(self, table=None, arcade=None, steam=None, rhythm=None, console=None):
         """VPX table (DOF + playfield + HDMI audio), or an ES-DE arcade game / Steam game
         (HDMI audio + buttons)."""
-        ambi = wants_ambi(steam, console)
+        ambi = wants_ambi(steam, console, arcade)
+        fast = bool(steam or arcade)                   # Steam/arcade: quick colour follow, big pulse
         if console:
             palette = system_palette(console[0])
             label = "CONSOLE " + "/".join(console)
@@ -964,6 +1077,10 @@ class Controller:
             rot = portrait_dir()
             ambi_px = np.zeros((self.args.leds, 3))
             log("ambilight on" + (f" (portrait {rot})" if rot else ""))
+        music = None
+        if arcade and not rhythm and screen is None and hasattr(self.g, "send_pixels"):   # Steam, arcade and console games
+            music = MusicShow(palette, self.args.leds, zlib.crc32(label.encode()))
+            log("music show on")
         stage = None
         if rhythm:
             try:
@@ -984,16 +1101,25 @@ class Controller:
                     lights.feed_mech(e, now)
                 for e in game.take():
                     lights.feed_game(e, now)
+                    if music is not None:
+                        music.feed(e, now)
                 for player, code in (buttons.take() if buttons else []):
                     lights.feed_button(player, code, now)
                 self.arm()
                 segs = lights.frame(now, dt)
                 if screen is not None and screen.live():
                     tgt = ambi_pixels(screen.frame, self.args.leds, pts, rot)
-                    ambi_px += (tgt - ambi_px) * min(1.0, dt * 8)
-                    px = ambi_px * (0.75 + 0.45 * lights.glow)
-                    px = px + (lights.strobe_col - px) * min(1, lights.strobe) * 0.6
+                    if fast:                           # Steam/arcade games: faster colour follow, bigger pulse with the sound
+                        ambi_px += (tgt - ambi_px) * min(1.0, dt * 16)
+                        px = ambi_px * (0.55 + 0.95 * lights.glow)
+                        px = px + (lights.strobe_col - px) * min(1, lights.strobe) * 0.85
+                    else:
+                        ambi_px += (tgt - ambi_px) * min(1.0, dt * 8)
+                        px = ambi_px * (0.75 + 0.45 * lights.glow)
+                        px = px + (lights.strobe_col - px) * min(1, lights.strobe) * 0.6
                     self.g.send_pixels(np.clip(px * self.args.dim, 0, 255))
+                elif music is not None:
+                    self.g.send_pixels(np.clip(music.frame(now, dt) * self.args.dim, 0, 255))
                 elif lights.style >= 6 and lights.quiet > 0.01 and hasattr(self.g, "send_pixels"):
                     base = self.g.pixels(segs)
                     show = fullres_show(lights.pal, lights.style, now, self.args.leds) * lights.quiet * self.args.dim
@@ -1065,7 +1191,10 @@ class Controller:
                 self.mode = None
                 continue
             system, game, age, saver = es_selection()
-            want_attract = bool(system) and age < ATTRACT_TIMEOUT and not saver and not playing
+            # pinball/Steam launches are tracked by their own process checks above, so a leftover "playing" marker
+            # from them (ES-DE sometimes misses game-end for Steam launchers) must not block the menu lights
+            busy = playing and playing[0] not in ("vpinball", "steam", "desktop", "ports")
+            want_attract = bool(system) and age < ATTRACT_TIMEOUT and not saver and not busy
             if want_attract:
                 if self.mode != ("attract", system, game):
                     log("ATTRACT", f"{system}/{game}")

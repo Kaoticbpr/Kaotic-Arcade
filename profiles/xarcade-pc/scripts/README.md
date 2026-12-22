@@ -1,5 +1,8 @@
 # Scripts (Bazzite)
 
+The installer does not set these up. They run the KaoticBPR arcade's rotating TV and expect to live in `~/Emulation/tools/scripts`.
+Read [docs/BAZZITE.md, Portrait mode](../docs/BAZZITE.md#6-portrait-mode-rotating-tv) before using the rotate scripts.
+
 | Script | What it does |
 |---|---|
 | `arcade-rotate.sh` | switch the whole arcade between landscape and portrait (`portrait left|right`, `landscape`, `status`) |

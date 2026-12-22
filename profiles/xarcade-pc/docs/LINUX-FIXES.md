@@ -2,7 +2,7 @@
 
 VPX on Linux runs table scripts with its own VBScript engine and PinMAME as a plugin. Almost every table works, but a few
 Windows habits break. These are the problems we hit building the KaoticBPR Arcade and how they were fixed.
-`bazzite/add-table.sh` applies the first one automatically; the rest are per table.
+`install/bazzite/add-table.sh` applies the first one automatically; the rest are per table.
 
 > **Script fixes go in a side file.** To change a table's script, extract it once
 > (`~/Applications/VPinballX/VPinballX_BGFX -extractvbs "<table>.vpx"`). That writes `<table>.vbs` next to the table,
@@ -26,10 +26,10 @@ Dim capBall5 : Set capBall5 = CapKicker1.CreateSizedBallWithMass(Ballsize/2,Ball
 How to find it: `~/.local/share/VPinballX/10.9/vpinball.log` → `Runtime error on line N, col C`.
 
 ## 3. Colour DMD (Serum) not loading – ROM name upper case
-Linux file names are case-sensitive. **Scared Stiff** asks for ROM `SS_15`; the colour file sits in `altcolor/ss_15/ss_15.cRZ`.
+Linux file names are case-sensitive. **Scared Stiff** asks for ROM `SS_15`; the colour file sits in `altcolor/ss_15/ss_15.cROMc`.
 Fix: symlinks with the script's spelling:
 ```bash
-cd ~/Emulation/roms/vpinball/pinmame/altcolor && ln -s ss_15 SS_15 && ln -s ss_15.cRZ ss_15/SS_15.cRZ
+cd ~/Emulation/roms/vpinball/pinmame/altcolor && ln -s ss_15 SS_15 && ln -s ss_15.cROMc ss_15/SS_15.cROMc
 ```
 
 ## 4. A table has no music / voices (only mechanical sounds)

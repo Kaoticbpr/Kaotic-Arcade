@@ -21,8 +21,8 @@ Pinball Wicked / Zaccaria ──► "Pinball Game (haptic)" ──► TV (full s
 - **Other pinball games** mix everything into one stream, so the haptic kit gets a filtered copy: 80 Hz steep low-pass
   (voices are cut), +12 dB boost, then a saturating limiter (CAPS *CompressX2*) so loud tables don't clip.
 - A small service moves those games' sound to the haptic output within ~2 s of starting.
-  Add games in `~/.config/arcade-haptic-games` – one regular expression matched against the game's PipeWire
-  name (see it while the game runs: `pactl list sink-inputs | grep application.name`). Default:
+  Add games in `~/.config/arcade-haptic-games` – one regular expression on the first line, matched against the game's PipeWire
+  name (see it while the game runs: `pactl list sink-inputs | grep application.name`). Default when the file is missing:
   ```
   (?i)^Pinball Wicked$|zaccaria
   ```

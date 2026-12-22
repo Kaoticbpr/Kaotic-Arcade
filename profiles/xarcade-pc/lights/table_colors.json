@@ -5,7 +5,7 @@
   "#00c8ff",
   "#8a3fff"
  ],
- "Street Fighter™ 6": [
+ "Street Fighter\u2122 6": [
   "#ffe000",
   "#ff2a6e",
   "#00c8ff",
@@ -127,11 +127,6 @@
   "#ff2a2a",
   "#3f6bff"
  ],
- "Metallica Remastered - Pro (Stern 2024)": [
-  "#ff2a00",
-  "#ffb000",
-  "#ffffff"
- ],
  "Monster Bash (Williams 1998)": [
   "#8a1aff",
   "#3dff3d",
@@ -182,11 +177,6 @@
   "#3dff3d",
   "#ff3a1a",
   "#ffd23f"
- ],
- "Tales of the Arabian Nights (Williams 1996)": [
-  "#ffc23f",
-  "#1aa7ff",
-  "#ff3a8a"
  ],
  "Tee'd Off (Gottlieb 1993)": [
   "#3dff6a",
@@ -348,5 +338,131 @@
   "#2a6bff",
   "#ffd23f",
   "#8a3fff"
+ ],
+ "Black Hole (Gottlieb 1981)": [
+  "#1e3cff",
+  "#7a2cff",
+  "#00d0ff",
+  "#ffffff"
+ ],
+ "Black Knight 2000 (Williams 1989)": [
+  "#ff1a1a",
+  "#ffb400",
+  "#ff6a00",
+  "#c0c0ff"
+ ],
+ "Bram Stoker's Dracula (Williams 1993)": [
+  "#c4001a",
+  "#6a0dad",
+  "#ff5a00",
+  "#30ff60"
+ ],
+ "Congo (Williams 1995)": [
+  "#1fae3a",
+  "#ffd400",
+  "#ff7a00",
+  "#00a0ff"
+ ],
+ "Fish Tales (Williams 1992)": [
+  "#0078ff",
+  "#ff2a2a",
+  "#ffd200",
+  "#20e070"
+ ],
+ "Haunted House (Gottlieb 1982)": [
+  "#30ff30",
+  "#ff7a00",
+  "#8a2be2",
+  "#ff2020"
+ ],
+ "Hurricane (Williams 1991)": [
+  "#ff7a00",
+  "#ff1e3c",
+  "#1e78ff",
+  "#ffe000"
+ ],
+ "Popeye Saves the Earth (Bally 1994)": [
+  "#1e64ff",
+  "#ff2a2a",
+  "#ffe000",
+  "#2ad46a"
+ ],
+ "The Flintstones (Williams 1994)": [
+  "#ff7a00",
+  "#ffd400",
+  "#1e90ff",
+  "#3cc83c"
+ ],
+ "The Simpsons Pinball Party (Stern 2003)": [
+  "#ffd90f",
+  "#1e90ff",
+  "#ff4fa3",
+  "#ff7a00"
+ ],
+ "Mystery Castle (Alvin G 1993)": [
+  "#8a3fff",
+  "#2050ff",
+  "#ffc020",
+  "#40ff60"
+ ],
+ "JP's Deadpool v700 (PAD)": [
+  "#ff1f23",
+  "#ffe33f",
+  "#ff1560",
+  "#d43fff"
+ ],
+ "JP's Foo Fighters LE(PAD)": [
+  "#ff2a1a",
+  "#ffb000",
+  "#40ff40",
+  "#a020ff"
+ ],
+ "Black Knight Sword Of Rage LE (Stern 2019) (PAD)": [
+  "#ff1a1a",
+  "#ff6a00",
+  "#ffc000",
+  "#8020ff"
+ ],
+ "Star Wars LE (Stern 2017)": [
+  "#2a6bff",
+  "#ffe81f",
+  "#ff2020",
+  "#c8dcff"
+ ],
+ "Godzilla Pro (Stern 2021)": [
+  "#ff6f1a",
+  "#ffbd23",
+  "#3ff9ff",
+  "#3fff4e"
+ ],
+ "King Kong Premium (Stern 2023)": [
+  "#08b0ff",
+  "#ffc13f",
+  "#ff3f57"
+ ],
+ "Metallica Remastered (Stern 2024)": [
+  "#ff1a1a",
+  "#f5f5ff",
+  "#ff8a00"
+ ],
+ "JAWS 50th Anniversary LE (Stern 2024)": [
+  "#0aa0ff",
+  "#ff1a1a",
+  "#f0f8ff"
+ ],
+ "Stranger Things LE (Stern 2019)": [
+  "#ff1a1a",
+  "#2a6bff",
+  "#ffd000"
+ ],
+ "Uncanny X-Men Pro (Stern 2024)": [
+  "#ffe000",
+  "#1e4bff",
+  "#ff1a1a"
+ ],
+ "Tales of the Arabian Nights Remake (Pedretti 2026)": [
+  "#ffb000",
+  "#8a3fff",
+  "#00c8c8"
  ]
 }

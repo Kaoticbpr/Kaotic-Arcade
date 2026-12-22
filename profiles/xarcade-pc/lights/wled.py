@@ -114,7 +114,10 @@ class Wled:
             chunk = data[start:start + MAX_PIXELS_PER_PACKET].tobytes()
             last = start + MAX_PIXELS_PER_PACKET >= len(data)
             hdr = bytes([0x40 | (0x01 if last else 0), self.seq & 0x0F, 0x01, 0x01]) + (start * 3).to_bytes(4, "big") + len(chunk).to_bytes(2, "big")
-            self.sock.sendto(hdr + chunk, self.addr)
+            try:
+                self.sock.sendto(hdr + chunk, self.addr)
+            except OSError:      # network not up yet (boot) or a Wi-Fi blip: drop this frame, keep running
+                return
         self.seq = (self.seq + 1) % 15 + 1
 
     # ----------------------------------------------------------- one-time setup helper

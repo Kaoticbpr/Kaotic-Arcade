@@ -24,7 +24,7 @@ SSH details in `machine.env` (git-ignored) and use key-based login.
 | ROMs | `~/ROMs/<system>/` | `%USERPROFILE%\ROMs\<system>\` |
 | Game lists | `~/ES-DE/gamelists/<system>/gamelist.xml` | same, under `ES-DE\` |
 | VPX tables | set in `machine.env` | set in `machine.env` |
-| VPX config | `~/.vpinball/VPinballX.ini` | next to the VPX executable or in `%APPDATA%` (varies by version) |
+| VPX config | `~/.local/share/VPinballX/10.9/VPinballX.ini` | `%APPDATA%\VPinballX\10.9\VPinballX.ini` |
 
 If a different frontend or layout is in use, replace this table.
 
@@ -43,10 +43,8 @@ If a different frontend or layout is in use, replace this table.
 
 ## Controls
 
-The X-Arcade has a mode switch; its default mode acts as a **keyboard**, so
-every button arrives as a key press. Record the active mode and the full key
-map in `controls/README.md` before configuring emulators or VPX — every config
-in this profile depends on it.
+The mode knob decides what the PC sees (MAX: 3 = two Xbox pads, 4 = one Xbox pad, 5 = Visual Pinball joystick).
+The maps are in `controls/README.md` and `../xarcade-max/`; every config in this profile depends on them.
 
 ## Goals
 

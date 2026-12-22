@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KaoticBPR Arcade pinball table installer (runs on the mini PC; driven by the laptop's Pinball Table Installer).
 
-usage: vpx-add.py <staging folder> <table name, base64> [--refresh]
+usage: vpx-add.py <staging folder: a COPY of the downloads, archives in it get unpacked> <table name, base64> [--refresh]
        vpx-add.py --apply-pending          (called by arcade-env.sh before ES-DE starts)
 
 Sorts whatever was dropped (loose files, folders or zips) into Visual Pinball X's layout:
@@ -20,7 +20,6 @@ MED = f"{H}/Emulation/tools/downloaded_media/vpinball"
 GL = f"{H}/ES-DE/gamelists/vpinball/gamelist.xml"
 PENDING = f"{H}/Emulation/tools/vpx-pending-gamelist.json"
 VPX = f"{H}/Applications/VPinballX/VPinballX_BGFX"
-ESDE_ID = (3536773192 << 32) | 0x02000000
 IMG = (".png", ".jpg", ".jpeg", ".apng", ".webp", ".gif")
 SKIP = (".txt", ".pdf", ".docx", ".doc", ".rtf", ".url", ".nfo", ".md", ".ini", ".db", ".exe")
 
@@ -277,21 +276,39 @@ def game_running():
     pid = subprocess.run(["pgrep", "-x", "es-de"], capture_output=True, text=True).stdout.split()
     return bool(pid) and subprocess.run(["pgrep", "-P", pid[0]], stdout=subprocess.DEVNULL).returncode == 0
 
+def esde_app():
+    """(Steam id, None) when ES-DE was started from Steam, else (None, how to start its AppImage again)."""
+    out = subprocess.run(["pgrep", "-af", "[r]eaper SteamLaunch AppId="], capture_output=True, text=True).stdout
+    for l in out.splitlines():
+        m = re.search(r"AppId=(\d+)", l)
+        if m and "es-de" in l.lower(): return int(m.group(1)), None
+    try:
+        pid = subprocess.run(["pgrep", "-x", "es-de"], capture_output=True, text=True).stdout.split()[0]
+        env = dict(x.split("=", 1) for x in open(f"/proc/{pid}/environ", errors="replace").read().split("\0") if "=" in x)
+        if env.get("APPIMAGE"): return None, ([env["APPIMAGE"]], env)
+    except (OSError, IndexError): pass
+    return None, None
+
 def restart_esde(entries):
+    app, start = esde_app()
     subprocess.run(["pkill", "-TERM", "-x", "es-de"])
     for _ in range(80):
-        if not esde_running() and subprocess.run(["pgrep", "-f", "[r]eaper SteamLaunch AppId=3536773192"],
-                                                 stdout=subprocess.DEVNULL).returncode != 0: break
+        if not esde_running() and (not app or subprocess.run(["pgrep", "-f", f"[r]eaper SteamLaunch AppId={app}"],
+                                                             stdout=subprocess.DEVNULL).returncode != 0): break
         time.sleep(0.5)
     write_gamelist(entries)
-    subprocess.Popen(["steam", "-ifrunning", f"steam://rungameid/{ESDE_ID}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    quiet = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    if app: subprocess.Popen(["steam", "-ifrunning", f"steam://rungameid/{(app << 32) | 0x02000000}"], **quiet)
+    elif start: subprocess.Popen(start[0], env=start[1], **quiet)
+    else: say("ES-DE      -> closed; start it again to see the table")
 
 def queue(entries):
     q = json.load(open(PENDING)) if os.path.exists(PENDING) else []
     q = [x for x in q if x[0] not in {e[0] for e in entries}] + entries
     json.dump(q, open(PENDING, "w"))
 
-def apply_pending():
+def apply_pending(wait=False):
+    while wait and esde_running(): time.sleep(2)      # ES-DE rewrites its list when it closes, so add the table after that
     if os.path.exists(PENDING) and not esde_running():
         write_gamelist([tuple(x) for x in json.load(open(PENDING))]); os.remove(PENDING)
 
@@ -439,16 +456,17 @@ def install(stage, name, refresh):
         restart_esde(entry)
     else:
         queue(entry)
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), "--apply-pending", "--wait"], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         say("ES-DE      -> a game is running, so the table will appear the next time ES-DE starts")
     for w in warn: say(f"NOTE: {w}")
     say("DONE")
     return 0
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--apply-pending"]:
-        apply_pending(); sys.exit(0)
+    if sys.argv[1:2] == ["--apply-pending"]:
+        apply_pending("--wait" in sys.argv); sys.exit(0)
     stage, name = sys.argv[1], base64.b64decode(sys.argv[2]).decode("utf-8").strip()
     name = re.sub(r'[\\/:*?"<>|]', "", name)
     rc = install(stage, name, "--refresh" in sys.argv)
-    shutil.rmtree(stage, ignore_errors=True)
     sys.exit(rc)

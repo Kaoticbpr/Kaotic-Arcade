@@ -11,9 +11,10 @@ Visual Pinball X 10.9 Beta 2 (build 7328). Any Bazzite / SteamOS-style PC should
 - Switch to **Desktop Mode** for the setup (Steam menu > Power > Switch to Desktop), open a terminal (Konsole).
 
 ## 1. Install
+Download `Kaotic-Arcade-…-xarcade-pc.zip` from the [releases page](https://github.com/Kaoticbpr/Kaotic-Arcade/releases/latest) and
+extract it in Downloads. (Prefer git? `git clone https://github.com/Kaoticbpr/Kaotic-Arcade.git` and use its `profiles/xarcade-pc` folder.)
 ```bash
-git clone https://github.com/Kaoticbpr/Kaotic-Arcade.git ~/Kaotic-Arcade
-cd ~/Kaotic-Arcade/profiles/xarcade-pc/install/bazzite
+cd ~/Downloads/Kaotic-Arcade-xarcade-pc/profiles/xarcade-pc/install/bazzite
 bash install.sh         # or: bash install.sh --all   (adds the haptic kit routing + loudness leveler)
 ```
 What it does (safe to run again – it never deletes tables, ROMs or your own settings):
@@ -30,11 +31,11 @@ What it does (safe to run again – it never deletes tables, ROMs or your own se
 
 ## 2. Add tables
 For each table, download the table, backglass, ROM (and optional wheel, PuP pack, Serum colors) into one folder –
-links are in [TABLES.md](../TABLES.md) – then:
+links are in [TABLES.md](../vpx/TABLES.md) – then:
 ```bash
 bash add-table.sh ~/Downloads/afm "Attack from Mars (Bally 1995)"
 ```
-Name it **"Title (Maker Year)"**. The installer sorts the files, applies known Linux script fixes, sizes the backglass +
+Name it **"Title (Maker Year)"**. Give each table its own folder; the installer works on a copy and leaves your downloads alone. It sorts the files, applies known Linux script fixes, sizes the backglass +
 DMD next to the table **without changing its camera**, makes the ES-DE artwork and adds the table to ES-DE.
 If a table misbehaves see [LINUX-FIXES.md](LINUX-FIXES.md).
 
@@ -48,9 +49,9 @@ If a table misbehaves see [LINUX-FIXES.md](LINUX-FIXES.md).
 
 ## 4. Steam games in ES-DE (optional)
 ```bash
-esde/add-steam-game.sh 595960 "Pinball Wicked"     # app id from the Steam store URL
+bash esde/add-steam-game.sh 1364780     # app id: the number in the Steam store URL
 ```
-Adds the game to ES-DE's Steam list with Steam's own artwork; quitting the game hands the controller back to ES-DE.
+Adds an installed Steam game to ES-DE's Steam list with Steam's own artwork and trailer; quitting the game hands the controller back to ES-DE.
 
 ## 5. Updating Visual Pinball
 `bash install.sh --latest` installs the newest release (the tested one is the default). Coming from kit 1.0 (VPX 10.8.1)? Just run
@@ -62,6 +63,11 @@ Serum colorizations now need a `.cROMc` file; VPX 10.9 no longer loads `.cRZ`.
 it) – useful for screenshots and testing without touching the controller. ES-DE must be running.
 
 ## 6. Portrait mode (rotating TV)
+> **Advanced, and not set up by the installer.** This is how the KaoticBPR arcade does it, on Bazzite's Game Mode with a 4K TV. The
+> scripts are in [`scripts/`](../scripts): copy them to `~/Emulation/tools/scripts`, read them first, and change the screen size in
+> `arcade-rotate.sh` if yours is not 3840x2160. It restarts Game Mode, so have a second PC with SSH ready the first time: if the
+> screen stays black, run `arcade-rotate.sh landscape` over SSH.
+
 Steam Game Mode always draws a 1920x1080 landscape screen, so a rotated TV cannot use it directly. The arcade therefore has
 a second, Steam-less session for portrait: gamescope runs ES-DE and the games on a rotated output, and the Steam menu is not
 part of it. Landscape is the normal Game Mode and is what everything boots into unless you switch.
@@ -72,12 +78,12 @@ part of it. Landscape is the normal Game Mode and is what everything boots into 
 | `arcade-rotate.sh portrait right` | swaps every table and vertical arcade game to its portrait settings, rotates the output and restarts the session (use `left` if the picture is upside down, and save it with `echo right > ~/Emulation/tools/portrait/direction`) |
 | `arcade-rotate.sh landscape` | restores the original landscape settings (the round trip was tested byte for byte) |
 
-- **From the controller:** hold **LB + RB for 5 seconds** while ES-DE is on screen. It never acts during a game or a Steam menu.
+- **From the controller:** hold **both flipper buttons for 5 seconds** (LB + RB, or the middle side buttons on the MAX in mode 5) while ES-DE is on screen. It never acts during a game or a Steam menu.
 - **Backups:** `~/Emulation/tools/portrait/landscape-backup` holds the landscape copy of every file the switch touches.
 - **Install or update tables in landscape mode only**, so the saved landscape files stay the originals.
 - **Portrait layouts:** tables are scaled to fill the screen (stretch), with the backglass and DMD in a strip across the top and
-  the playfield filling the rest. Each table has its own slide/scale numbers; they are the author's own tuning and are not part
-  of this kit yet.
+  the playfield filling the rest. Each table has its own slide/scale numbers; they are the author's own tuning, in [`vpx/portrait/overrides.json`](../vpx/portrait/overrides.json);
+  `gen_ini.py` there turns them into settings files.
 - **Limits:** Steam games do not run in portrait (Steam is not part of that session). 19 MAME-standalone games and 5 Steam
   vertical shooters have no portrait layout.
 

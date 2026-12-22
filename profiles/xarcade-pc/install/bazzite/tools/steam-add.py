@@ -6,6 +6,16 @@ Existing launchers and artwork are retained. Steam itself handles game updates.
 from pathlib import Path
 import argparse,datetime,json,re,subprocess,shutil,time,urllib.request,xml.etree.ElementTree as ET,os,signal
 H=Path.home(); ROOT=H/'Emulation/roms/steam'; MED=H/'Emulation/tools/downloaded_media/steam'; PENDING=H/'Emulation/tools/steam-add-pending.json'
+LAUNCHER='''#!/bin/bash
+# Steam app 0000
+# Launch through Steam and wait for the game to close, so ES-DE gets the screen and controller back.
+ID=0000
+STEAM=steam; command -v steam >/dev/null || STEAM="$HOME/.local/share/Steam/ubuntu12_32/steam"
+running() { pgrep -f "SteamLaunch AppId=$ID( |$)" >/dev/null; }
+"$STEAM" "steam://rungameid/$ID" >/dev/null 2>&1 &
+for i in $(seq 120); do running && break; sleep 1; done
+while running; do sleep 2; done
+'''
 def installed():
  libraries={H/'.local/share/Steam/steamapps'}
  vf=H/'.local/share/Steam/steamapps/libraryfolders.vdf'
@@ -38,6 +48,7 @@ def add(appid,with_trailer):
  if not reply.get('success'):raise ValueError('Steam store metadata unavailable; no entry created')
  d=reply['data']
  if d.get('type')!='game':raise ValueError('Only games are added, not DLC or software')
+ ROOT.mkdir(parents=True,exist_ok=True)
  name=games[appid]['name']; stem=re.sub(r'[<>:"/\\|?*]',' -',name).strip().rstrip('.')
  if not stem:raise ValueError('Empty game name')
  launcher=ROOT/(stem+'.sh')
@@ -73,8 +84,7 @@ def add(appid,with_trailer):
     if tmp.exists():tmp.unlink()
   else:print('No official trailer available')
  # Reuse the proven Steam launch/wait behavior without editing other games.
- template=(ROOT/'Street Fighter 6.sh').read_text()
- launcher.write_text(template.replace('1364780',appid));launcher.chmod(0o755)
+ launcher.write_text(LAUNCHER.replace('0000',appid));launcher.chmod(0o755)
  released=''
  try:released=datetime.datetime.strptime(d['release_date']['date'],'%b %d, %Y').strftime('%Y%m%dT000000')
  except (ValueError,KeyError):pass
@@ -85,18 +95,31 @@ def add(appid,with_trailer):
  print('Prepared:',name,'— run steam-add.py --refresh when finished playing')
 def pids(name):
  return [int(x) for x in subprocess.run(['pgrep','-x',name],capture_output=True,text=True).stdout.split()]
+def esde_app():
+ """(Steam id of the ES-DE shortcut or None, AppImage start command or None)"""
+ out=subprocess.run(['pgrep','-af','[r]eaper SteamLaunch AppId='],capture_output=True,text=True).stdout
+ for l in out.splitlines():
+  m=re.search(r'AppId=(\d+)',l)
+  if m and 'es-de' in l.lower():return int(m.group(1)),None
+ try:
+  env=dict(x.split('=',1) for x in Path(f"/proc/{pids('es-de')[0]}/environ").read_text(errors='replace').split('\0') if '=' in x)
+  if env.get('APPIMAGE'):return None,([env['APPIMAGE']],env)
+ except (OSError,IndexError):pass
+ return None,None
 def refresh():
  if not PENDING.exists():print('No pending additions');return
  active=subprocess.run(['pgrep','-af','[r]eaper SteamLaunch AppId='],capture_output=True,text=True).stdout
- other=[x for x in active.splitlines() if 'AppId=3536773192 ' not in x]
+ other=[x for x in active.splitlines() if 'es-de' not in x.lower()]
  if other or pids('VPinballX_BGFX'):raise RuntimeError('A game is running. Close it before refreshing ES-DE.')
- was_open=bool(pids('es-de'))
+ was_open=bool(pids('es-de'));app,start=esde_app()
  for pid in pids('es-de'):os.kill(pid,signal.SIGTERM)
  for _ in range(100):
-  if not pids('es-de') and subprocess.run(['pgrep','-f','[r]eaper SteamLaunch AppId=3536773192'],stdout=subprocess.DEVNULL).returncode:break
+  if not pids('es-de') and (not app or subprocess.run(['pgrep','-f',f'[r]eaper SteamLaunch AppId={app}'],stdout=subprocess.DEVNULL).returncode):break
   time.sleep(.5)
  else:raise RuntimeError('ES-DE did not close; pending entries retained')
- p=H/'ES-DE/gamelists/steam/gamelist.xml';tree=ET.parse(p);root=tree.getroot()
+ p=H/'ES-DE/gamelists/steam/gamelist.xml';p.parent.mkdir(parents=True,exist_ok=True);(H/'.cache').mkdir(exist_ok=True)
+ if not p.exists():p.write_text('<?xml version="1.0"?>\n<gameList>\n</gameList>\n')
+ tree=ET.parse(p);root=tree.getroot()
  shutil.copy2(p,H/'.cache'/('steam-gamelist-before-add-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'.xml'))
  for entry in json.loads(PENDING.read_text()).values():
   if any(g.findtext('path')==entry['path'] for g in root.findall('game')):continue
@@ -108,7 +131,8 @@ def refresh():
    if game not in lines:collection.write_text('\n'.join(lines+[game])+'\n')
  ET.indent(tree,space='\t');tmp=p.with_suffix('.pending.xml');tree.write(tmp,encoding='utf-8',xml_declaration=True);tmp.replace(p)
  PENDING.unlink()
- if was_open:subprocess.Popen(['steam','-ifrunning',f'steam://rungameid/{(3536773192<<32)|0x02000000}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+ if was_open and app:subprocess.Popen(['steam','-ifrunning',f'steam://rungameid/{(app<<32)|0x02000000}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+ elif was_open and start:subprocess.Popen(start[0],env=start[1],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
  print('ES-DE additions applied'+(' and menu restarted' if was_open else ''))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--scan',action='store_true');p.add_argument('--add',nargs='+',metavar='APPID');p.add_argument('--refresh',action='store_true');p.add_argument('--no-trailer',action='store_true');a=p.parse_args()

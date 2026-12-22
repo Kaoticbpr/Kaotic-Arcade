@@ -1,8 +1,9 @@
 #!/bin/bash
 # Moves pinball games' audio to the "Pinball Game (haptic)" output so the pedestal haptic kit feels them.
 # Games listed by their PipeWire application.name. Run by arcade-haptic-lp.service.
-GAMES='(?i)^Pinball Wicked$|zaccaria'
+# Your own list: one regular expression in ~/.config/arcade-haptic-games replaces the default below.
 while true; do
+  GAMES='(?i)^Pinball Wicked$|zaccaria'; F="$HOME/.config/arcade-haptic-games"; [ -s "$F" ] && GAMES=$(head -1 "$F")
   pactl -f json list sink-inputs 2>/dev/null | python3 -c '
 import json,sys,re
 g=re.compile(sys.argv[1])  # case-insensitive via (?i)

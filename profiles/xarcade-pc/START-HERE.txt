@@ -1,0 +1,20 @@
+KAOTIC ARCADE - X-ARCADE PC / PINBALL SETUP
+===========================================
+Full guide with pictures: https://github.com/Kaoticbpr/Kaotic-Arcade/tree/main/profiles/xarcade-pc
+
+WINDOWS 11
+  1. Open  profiles\xarcade-pc\install\windows  and double-click  Setup.cmd
+     It installs Visual Pinball X and the ES-DE game menu into C:\Pinball and puts three shortcuts on the desktop.
+  2. Add tables with the desktop shortcut "Pinball Table Installer" (drag in the files you downloaded).
+  3. X-Arcade Arcade2TV-XR MAX: rear right knob on 5, start one table, quit, then double-click
+     profiles\xarcade-max\Map-XArcade.cmd
+
+BAZZITE (Desktop Mode, open a terminal in this folder)
+  1. bash profiles/xarcade-pc/install/bazzite/install.sh
+     It installs Visual Pinball X, and the ES-DE game menu if you don't have it.
+  2. bash profiles/xarcade-pc/install/bazzite/add-table.sh <folder with one table's files> "Title (Maker Year)"
+  3. X-Arcade (MAX: rear right knob on 5, older model: purple mode): start one table, quit, then
+     bash profiles/xarcade-pc/install/bazzite/vpx/vpx-xarcade.sh
+
+You bring the tables and ROMs; none are included. Where to get tables: profiles/xarcade-pc/vpx/TABLES.md
+Only want the MAX button layout for games you already have? Use profiles/xarcade-max on its own.

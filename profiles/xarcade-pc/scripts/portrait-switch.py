@@ -14,7 +14,10 @@ BK = P + "/landscape-backup"; ST = P + "/state.json"
 args = sys.argv[1:]; dry = "--dry-run" in args; args = [a for a in args if a != "--dry-run"]
 mode = args[0] if args else "status"
 state = json.load(open(ST)) if os.path.exists(ST) else {"mode": "landscape", "files": {}}
-def running(name): return subprocess.run(["pgrep", "-f", f"[{name[0]}]{name[1:]}"], stdout=subprocess.DEVNULL).returncode == 0
+def running(name):
+    """True if a real game is running. Headless test renders (command line mentions ~/pinball-portrait) are ignored."""
+    out = subprocess.run(["pgrep", "-a", "-f", f"[{name[0]}]{name[1:]}"], capture_output=True, text=True).stdout
+    return any("pinball-portrait/" not in line for line in out.splitlines())
 def pairs():
     """(portrait source, live destination) for everything that can be swapped."""
     out = []

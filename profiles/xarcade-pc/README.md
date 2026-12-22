@@ -12,7 +12,7 @@ xarcade-pc/
 ├── CLAUDE.md            # host facts + rules Claude Code follows here
 ├── machine.env.example  # copy to machine.env and fill in (git-ignored)
 ├── controls/            # X-Arcade button maps: Arcade2TV-XR MAX and the older Arcade2TV-XR
-├── lights/              # WLED strip engine: table colours, flashers, music, rhythm games, screen colours, Fire TV control
+├── lights/              # WLED strip engine: table colours, flashers, music, rhythm games, Fire TV control
 ├── scripts/             # landscape/portrait rotate switch (hold both flippers 5 s), Steam-menu guard, settings backup
 ├── vpx/                 # portrait layout generator + TABLES.md (table list with links, no table files)
 ├── hardware/led-clips/  # 3D-printable channels and gauges for mounting the strip on the TV edge (STL + generators)
@@ -42,7 +42,7 @@ You bring the games: no tables, ROMs or backglasses are included.
 5. Windows: puts three shortcuts on the desktop. Bazzite: puts ES-DE in the app menu; right-click it there and pick
    **Add to Steam** to open it from Game Mode.
 
-It never deletes tables or ROMs, and you can run it again to update. If you already had Visual Pinball from this kit, the old
+It never deletes tables, ROMs or the files you downloaded, and you can run it again to update. If you already had Visual Pinball from this kit, the old
 version is kept in a folder next to the new one and your settings are copied over.
 
 **Table installer** (once per table): give it the files you downloaded for one table. It sorts the table, backglass, ROM, colors
@@ -52,6 +52,9 @@ you if something is missing, such as the ROM.
 **X-Arcade buttons** (run once, after you have started one table): sets flippers, plunger, nudge, start, coin and exit.
 
 ## Install
+Get **Kaotic-Arcade-…-xarcade-pc.zip** from the [releases page](https://github.com/Kaoticbpr/Kaotic-Arcade/releases/latest), extract it, and open
+`profiles/xarcade-pc`. The commands below are run from that folder (Bazzite: Desktop Mode, right-click > Open Terminal Here).
+
 | System | 1. Pinball installer | 2. Add tables | 3. X-Arcade buttons | Full guide |
 |---|---|---|---|---|
 | **Bazzite** | `bash install/bazzite/install.sh` | `bash install/bazzite/add-table.sh <folder> "Title (Maker Year)"` | `bash install/bazzite/vpx/vpx-xarcade.sh` (finds out if you have the MAX or the older model) | [docs/BAZZITE.md](docs/BAZZITE.md) |
@@ -62,8 +65,9 @@ the volume between games, `--all` does both. The LED lights and rotating screen 
 [docs/BAZZITE.md](docs/BAZZITE.md).
 
 ## Who can use what
-Everything here was built on **Bazzite** (the Windows installer was tested with stand-in downloads, not on a real cabinet yet), with EmuDeck's `~/Emulation` layout, ES-DE and Steam
-Game Mode. Read each script before running it and change the addresses, LED count and paths for your setup.
+Everything here was built on **Bazzite** (the Windows installer was tested with stand-in downloads, not on a real cabinet yet), with EmuDeck's
+`~/Emulation` layout, ES-DE and Steam Game Mode. The installers need no changes. For the lights and rotate scripts, read them first and
+set your own addresses, LED count and screen size.
 
 | Part | Bazzite | SteamOS | Windows | macOS |
 |---|---|---|---|---|

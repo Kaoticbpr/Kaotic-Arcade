@@ -1,7 +1,7 @@
 # Copy to ~/.config/systemd/user/govee-vpx.service, set YOUR_WLED_IP and --leds (your strip's LED count), then:
 #   systemctl --user daemon-reload && systemctl --user start govee-vpx
 [Unit]
-Description=Govee Glide lighting for VPX / ES-DE
+Description=WLED lighting for VPX / ES-DE
 After=pipewire-pulse.service
 Wants=pipewire-pulse.service
 

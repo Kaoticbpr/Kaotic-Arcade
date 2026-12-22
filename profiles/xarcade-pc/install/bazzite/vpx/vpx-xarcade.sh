@@ -7,6 +7,11 @@ if grep -qhE 'VPX UID: SDLJoy_0300[0-9a-f]{4}be320000a220' "$HOME"/.local/share/
   [ -f "$MAX" ] || { echo "Arcade2TV-XR MAX found. Get its controls here: https://github.com/Kaoticbpr/Kaotic-Arcade/tree/main/profiles/xarcade-max"; exit 1; }
   exec bash "$MAX" --only vpx
 fi
+if ! grep -qhE 'VPX UID: SDLJoy_030081b85e0400008e02' "$HOME"/.local/share/VPinballX/*/vpinball.log 2>/dev/null; then
+  echo "Visual Pinball hasn't seen an X-Arcade yet. Plug it in (MAX: rear right knob on 5; older model: purple mode),"
+  echo "start any table, quit it, then run this again."; exit 1
+fi
+pgrep -x VPinballX_BGFX >/dev/null && { echo "Close Visual Pinball first."; exit 1; }
 # Writes the X-Arcade Arcade2TV-XR pinball-mode (purple) layout into VPinballX.ini for this Linux mini PC.
 # VPX only auto-detects the Arcade2TV-XR by its Windows controller ID; on Linux the X-Arcade reports
 # 030081b8..., and Linux numbers the Guide/stick-click buttons differently (Win 8/9/10 -> Linux 9/10/8).
@@ -20,7 +25,7 @@ fi
 # (same Back+Start exit combo as the other emulators; a short tap opens VPX's menu, held ~2 s it closes VPX).
 # NoAutoLayout stops VPX asking "use the default layout?" for the X-Arcade pads and the guitar.
 # Only run while VPX is closed (it rewrites its settings on exit).
-XB=$("$(dirname "$0")/xarcade-vpx-id.sh")     # changes with X-Arcade firmware
+XB=$(bash "$(dirname "$0")/xarcade-vpx-id.sh")     # changes with X-Arcade firmware
 D="${XB}_1"
 D2="${XB}_2"
 GTR="SDLJoy_0300cc8e510300000020000005010000_1"
@@ -42,4 +47,4 @@ python3 "$HOME/Emulation/tools/scripts/vpxset.py" \
   "Input::PlungerSensorCount=1" "Input::Mapping.Plunger0.Position=$D;516;P;0;1;1" \
   "Input::NudgeSensorCount=1" "Input::Mapping.Nudge0.Type=0" "Input::Mapping.Nudge0.Strength=1" \
   "Input::Mapping.Nudge0.X=$D;512;A;0.05;1;1" "Input::Mapping.Nudge0.Y=$D;513;A;0.05;1;1" \
-  "Input::Mapping.Nudge0.AccX=" "Input::Mapping.Nudge0.AccY="
+  "Input::Mapping.Nudge0.AccX=" "Input::Mapping.Nudge0.AccY=" >/dev/null && echo "Done: older Arcade2TV-XR (purple mode) buttons set for Visual Pinball."

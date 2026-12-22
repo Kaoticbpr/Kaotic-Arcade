@@ -30,7 +30,8 @@ warn() { printf '   \033[33m!\033[0m %s\n' "$*"; }
 say "Checking this PC"
 for c in curl tar unzip python3 pactl; do command -v $c >/dev/null || { echo "missing: $c"; exit 1; }; done
 pgrep -x VPinballX_BGFX >/dev/null && { echo "Close Visual Pinball first (it rewrites its settings on exit)."; exit 1; }
-ok "tools present, VPX not running"
+python3 -c 'import PIL, olefile' 2>/dev/null || warn "Python add-ons missing (needed to add tables; Bazzite has them). Get them with:  python3 -m pip install --user pillow olefile"
+ok "VPX not running"
 
 # ---------------------------------------------------------------- Visual Pinball X
 say "Visual Pinball X (Linux, BGFX build)"
@@ -70,10 +71,25 @@ fi
 
 # ---------------------------------------------------------------- folders + tools
 say "Folders and table tools"
+# where ES-DE looks for games and artwork (EmuDeck on an SD card uses another drive)
+esde_dir() { sed -nE "s/.*name=\"$1\" value=\"([^\"]+)\".*/\1/p" "$HOME/ES-DE/settings/es_settings.xml" 2>/dev/null | head -1 | sed "s|^~|$HOME|; s|/*\$||" || true; }
+ESROMS=$(esde_dir ROMDirectory); ESMEDIA=$(esde_dir MediaDirectory)
+if [ ! -e "$HOME/Emulation" ] && [ -d "$ESROMS" ] && [ "$(basename "$(dirname "$ESROMS")")" = Emulation ]; then
+  ln -s "$(dirname "$ESROMS")" "$HOME/Emulation"; ok "using your EmuDeck folder: $(dirname "$ESROMS")"
+fi
 mkdir -p "$TABLES"/{music,pupvideos} "$TABLES"/pinmame/{roms,nvram,cfg,altcolor,altsound} \
          "$MEDIA"/{covers,marquees,screenshots,videos} "$TOOLS/scripts"
 cp "$KIT"/tools/*.py "$TOOLS/scripts/"; chmod +x "$TOOLS"/scripts/*.py
 cp "$KIT"/remote/*.sh "$TOOLS/scripts/"; chmod +x "$TOOLS"/scripts/*.sh
+link_in() {   # make ES-DE's own folder show ours:  link_in <folder ES-DE reads> <our folder>
+  [ "$(realpath -m "$1")" = "$(realpath -m "$2")" ] && return 0
+  mkdir -p "$(dirname "$1")"; [ -d "$1" ] && [ ! -L "$1" ] && { rmdir "$1" 2>/dev/null || true; }
+  if [ ! -e "$1" ] && ln -s "$2" "$1" 2>/dev/null; then ok "ES-DE's folder $1 now shows $2"
+  else warn "ES-DE reads pinball from $1, but this kit uses $2 - in ES-DE's settings point it there, or move your files"; fi
+}
+if [ -d "$HOME/ES-DE/settings" ]; then
+  link_in "${ESROMS:-$HOME/ROMs}/vpinball" "$TABLES"; link_in "${ESMEDIA:-$HOME/ES-DE/downloaded_media}/vpinball" "$MEDIA"
+fi
 ok "tables:  $TABLES   (ROMs in pinmame/roms)"
 ok "tools:   $TOOLS/scripts   (vpx-add.py = table installer, see docs)"
 
@@ -160,6 +176,7 @@ fi
 # ---------------------------------------------------------------- haptics (optional)
 if [ $HAPTICS = 1 ]; then
   say "Haptic kit audio routing"
+  [ -f /usr/lib64/ladspa/caps.so ] || warn "the CAPS audio plugins are missing: table sounds will work, the filtered haptics for other pinball games won't"
   echo "   Audio outputs on this PC:"; pactl list short sinks | awk '{printf "     %s\n", $2}'
   TV=$(pactl list short sinks | awk '$2 ~ /hdmi/ {print $2; exit}')
   HP=$(pactl list short sinks | awk '$2 ~ /analog-stereo$/ {print $2; exit}')
@@ -191,12 +208,12 @@ fi
 say "Done"
 cat <<EOF
    Next:
-   1. Add tables:   ./add-table.sh <folder with one table's downloads> "Title (Maker Year)"
-                    download links for every table: TABLES.md
+   1. Add tables:   bash add-table.sh <folder with one table's downloads> "Title (Maker Year)"
+                    where to get tables: vpx/TABLES.md
    2. Controls:     X-Arcade owners (MAX or older Arcade2TV-XR): start one table, quit it, then run
-                    vpx/vpx-xarcade.sh  once;
+                    bash vpx/vpx-xarcade.sh  once;
                     other controllers: start a table and press F12 > Input
-   3. Steam games:  esde/add-steam-game.sh <app id> "Name"   (optional)
+   3. Steam games:  bash esde/add-steam-game.sh <app id>   (optional)
    Full guide: docs/BAZZITE.md
 EOF
 [ $ESDE_NEW = 0 ] || cat <<EOF

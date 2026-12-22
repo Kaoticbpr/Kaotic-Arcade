@@ -1,6 +1,10 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.service.example text eol=lf
+*.service text eol=lf
+*.in text eol=lf
+*.conf text eol=lf
+*.md text eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.command text eol=lf
@@ -11,3 +15,4 @@
 *.merge text eol=lf
 *.json text eol=lf
 *.zip binary
+START-HERE.txt text eol=crlf

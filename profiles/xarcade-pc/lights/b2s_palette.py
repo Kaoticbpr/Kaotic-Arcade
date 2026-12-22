@@ -26,7 +26,7 @@ CACHE = os.path.join(HOME, "govee/palettes.json")
 OVERRIDES = os.path.join(HOME, "govee/table_colors.json")
 MEDIA_DIR = os.path.join(HOME, "Emulation/tools/downloaded_media")
 STEAM_CACHE = os.path.join(HOME, ".local/share/Steam/appcache/librarycache")
-ARCADE_SYSTEMS = ["arcade", "mame", "fbneo", "neogeo", "naomi", "atomiswave", "model2", "cps1", "cps2", "cps3"]
+ARCADE_SYSTEMS = ["arcade", "mame", "fbneo", "neogeo", "naomi", "atomiswave", "model2", "cps1", "cps2", "cps3", "gtee"]
 DEFAULT = [(255, 40, 0), (255, 140, 0), (0, 200, 255), (40, 80, 255), (170, 0, 255), (255, 0, 140)]
 
 
@@ -111,8 +111,10 @@ def steam_palette(appid, name=""):
         d = os.path.join(STEAM_CACHE, str(appid))
         if not os.path.isdir(d):
             return None
-        files = [os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith((".jpg", ".png"))]
-        files.sort(key=lambda p: (os.path.basename(p) != "header.jpg", -os.path.getsize(p)))
+        # newer Steam clients keep the art in hashed subfolders (<appid>/<hash>/library_header.jpg)
+        files = [os.path.join(r, f) for r, _, fs in os.walk(d) for f in fs
+                 if f.lower().endswith((".jpg", ".png")) and "blur" not in f]
+        files.sort(key=lambda p: (os.path.basename(p) not in ("header.jpg", "library_header.jpg"), -os.path.getsize(p)))
         for p in files:
             pal = extract(Image.open(p).convert("RGB"))
             if pal:
