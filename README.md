@@ -15,6 +15,10 @@ The green **Code → Download ZIP** button gets the whole repo, which you don't 
 The [X-Arcade PC arcade](profiles/xarcade-pc/) installs Visual Pinball and a game menu for you on **Bazzite** or **Windows 11**, and has a
 table installer. Its page explains [what each installer does](profiles/xarcade-pc/#what-each-installer-does) before you run anything.
 
+## Optional: Golden Tee on Linux
+Own Golden Tee LIVE but don't have Windows? [This extra kit](profiles/golden-tee-linux/) runs GTee Clubhouse 0.4 on Linux.
+**Nothing else here needs it**, and it includes no games. Tested with Golden Tee LIVE 2021 on one Bazzite PC so far.
+
 ## Profiles
 
 Each setup is a separate mod with its own folder under `profiles/`:
@@ -23,6 +27,7 @@ Each setup is a separate mod with its own folder under `profiles/`:
 |---|---|
 | [`xarcade-max`](profiles/xarcade-max/) | **X-Arcade Arcade2TV-XR MAX controls** for any computer: one script, settings only |
 | [`xarcade-pc`](profiles/xarcade-pc/) | The rotating KaoticBPR arcade: X-Arcade Arcade2TV-XR MAX, Bazzite mini PC, ES-DE + VPX standalone, portrait pinball, WLED lights |
+| [`golden-tee-linux`](profiles/golden-tee-linux/) | Optional: Golden Tee LIVE on Linux through GTee Clubhouse, without Windows. Bring your own games |
 | [`iconic-sf2-pi5`](profiles/iconic-sf2-pi5/) | Iconic Street Fighter II cabinet (Raspberry Pi 5), managed over SSH |
 | [`a1up-mvc2`](profiles/a1up-mvc2/) | Arcade1Up Marvel vs Capcom 2 / X-Men '97 cabinet expansion: extra games, two players, custom menu (Android, no root) |
 
