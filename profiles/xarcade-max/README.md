@@ -29,19 +29,20 @@ It changes only the programs you have installed and **backs up every file first*
 `--undo` (Windows: `Map-XArcade.cmd -Undo`). To look without changing anything: `--dry-run` (Windows: `-DryRun`).
 
 ## Button maps: pick your mode
-The **mode** is the number on the rear **right** knob. Click a picture to enlarge it.
+The **mode** is the knob position: the number on the rear **right** knob. Click a picture to enlarge it.
 
 | Mode | Use it for |
 |---|---|
-| [**3**: 2-player arcade](#mode-3) | Steam games, ES-DE, RetroArch, MAME |
-| [**4**: 1-player pinball + twin stick](#mode-4) | Steam pinball games and twin-stick shooters (purple mode on the older model) |
+| [**3**: 2-player arcade](#mode-3) | **Two players:** Steam games, ES-DE, RetroArch, MAME |
+| [**4**: 1-player pinball + twin stick](#mode-4) | **One player:** Steam games, ES-DE, RetroArch, MAME, twin-stick shooters<br>**Pinball games:** Pinball FX, Pinball FX Midnight, Pinball FX Classic, Zaccaria Pinball, Pinball Wicked, DEMON'S TILT, XENOTILT |
 | [**5**: Visual Pinball](#mode-5) | Visual Pinball X |
 
 ### Mode 3
 ![Mode 3 button map: 2-player arcade](images/max-mode-3.jpg)
 
 ### Mode 4
-Mode 4 needs no script: games see one normal Xbox controller.
+Games see one normal Xbox controller (purple mode on the older Arcade2TV-XR). The Steam pinball games above need no
+script. In RetroArch and MAME, Start is the **2P white** button and Select/coin is button **11**.
 
 ![Mode 4 button map: 1-player pinball and twin stick](images/max-mode-4.jpg)
 
