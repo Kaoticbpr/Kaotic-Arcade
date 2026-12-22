@@ -34,7 +34,7 @@ You bring the games: no tables, ROMs or backglasses are included.
 
 ## What each installer does
 **Pinball installer** (run once)
-1. Downloads Visual Pinball X 10.9 (Beta 2, the build this arcade runs) from its official GitHub page.
+1. Downloads Visual Pinball X 10.9 (release candidate, build 7447) from its official GitHub page.
 2. Makes the folders for tables, ROMs, music and colors.
 3. Sets the graphics, black score display, and backglass position the arcade uses.
 4. Installs the ES-DE game menu if you don't have it, and adds pinball to it. An ES-DE you already have (for example from

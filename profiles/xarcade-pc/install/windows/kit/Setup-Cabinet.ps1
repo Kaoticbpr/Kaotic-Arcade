@@ -12,8 +12,8 @@ $Host.UI.RawUI.WindowTitle = 'VPX Cabinet Kit - Setup'
 $env:PINBALL_KIT_CONFIG = Join-Path $Root 'Kit\kit.json'
 . (Join-Path $PSScriptRoot 'Common.ps1')
 
-# VPX 10.9 Beta 2: the build the KaoticBPR arcade runs every table on (there: the Linux version).
-$VpxTag     = 'v10.9.0-7328-01908a0fb'
+# VPX 10.9 release candidate. Beta 2 (7328) is flagged by Microsoft Defender; this one was not (checked 2026-12-22).
+$VpxTag     = 'v10.9.0-7447-53174468b'
 $VpxAsset   = '^VPinballX(_BGFX)?-\d.*-windows-x64-Release\.zip$'
 $EsdeSite   = 'https://es-de.org/'                                                             # its download list has the newest version
 $EsdeBackup = 'https://packages.es-de.org/release/3.5.0/ES-DE_3.5.0-x64_Portable.zip'
@@ -91,6 +91,10 @@ try {
         if (-not $asset) { throw 'Could not find the Windows VPX download on GitHub.' }
         Info "Downloading $($asset.name) ($([int]($asset.size / 1MB)) MB)..."
         Get-File $asset.browser_download_url "$dl\vpx.zip"
+        if ($asset.digest -match '^sha256:([0-9a-f]{64})$') {   # must be exactly the file Visual Pinball published
+            $want = $Matches[1]; $got = (Get-FileHash -LiteralPath "$dl\vpx.zip" -Algorithm SHA256 -ErrorAction Stop).Hash
+            if ($got -ne $want) { throw 'The Visual Pinball download is damaged (its checksum does not match). Run Setup.cmd again.' }
+        }
         if (Test-Path -LiteralPath $cfg.VpxDir) {   # never mix two VPX versions in one folder
             $bak = "$($cfg.VpxDir)-old-$(Get-Date -Format yyyyMMddHHmmss)"; Move-Item -LiteralPath $cfg.VpxDir $bak; Info "Previous version kept in $bak"
         }
@@ -206,6 +210,21 @@ try {
     Write-Host ''
     if (Ask 'Open the Table Installer now?' $true) { Start-Process $ps -ArgumentList "$hidden `"$kit\Table-Installer.ps1`"" }
 } catch {
+    # Windows error 225/226: the antivirus blocked the file. Explain it; never switch protection off.
+    $av = $false
+    for ($e = $_.Exception; $e; $e = $e.InnerException) { if (($e.HResult -band 0xFFFF) -in 225, 226 -or $e.Message -match 'contains a virus') { $av = $true } }
+    if ($av) {
+        Write-Host ''
+        Write-Host '  SETUP STOPPED: your antivirus blocked a download, so nothing from it was installed.' -ForegroundColor Red
+        Write-Host '  The file came from the official download page, but Setup cannot judge whether the warning is right.' -ForegroundColor Yellow
+        Write-Host '  Some antivirus programs have flagged Visual Pinball 10.9 test versions. Its makers discuss it here:' -ForegroundColor Yellow
+        Write-Host '  https://github.com/vpinball/vpinball/issues/4729' -ForegroundColor Cyan
+        Write-Host '  What to do: run Windows Update (it also updates Windows Security), then run Setup.cmd again.' -ForegroundColor Yellow
+        Write-Host '  Please do not turn your antivirus off. If it is still blocked, wait for a newer kit.' -ForegroundColor Yellow
+        Write-Host ''
+        Read-Host '  Press Enter to close'
+        exit 1
+    }
     Write-Host ''
     Write-Host "  SETUP STOPPED: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host '  Fix the problem above and run Setup.cmd again - it picks up where it left off.' -ForegroundColor Yellow

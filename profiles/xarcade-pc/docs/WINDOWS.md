@@ -8,7 +8,7 @@
 1. Download `Kaotic-Arcade-…-xarcade-pc.zip` from the [releases page](https://github.com/Kaoticbpr/Kaotic-Arcade/releases/latest),
    right-click it > **Extract All**, open `profiles\xarcade-pc\install\windows`, double-click **Setup.cmd**
    (if Windows says "Windows protected your PC": More info → Run anyway; allow the Visual C++ install).
-2. It installs Visual Pinball X 10.9 (Beta 2, the build the arcade runs) + ES-DE into `C:\Pinball` and puts three shortcuts on the desktop:
+2. It installs Visual Pinball X 10.9 (release candidate, build 7447) + ES-DE into `C:\Pinball` and puts three shortcuts on the desktop:
    - **Start Pinball** – the ES-DE game menu
    - **Pinball Table Installer** – drag a table's downloads in, check the name, press INSTALL TABLE
    - **Pinball Display Mode** – switch between a sideways (landscape) and upright (portrait) TV
