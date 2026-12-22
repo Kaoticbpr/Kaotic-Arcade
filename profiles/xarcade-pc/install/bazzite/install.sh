@@ -12,12 +12,12 @@
 set -euo pipefail
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VPX_TAG="v10.8.1-5436-af26b2d93"          # the build this kit was tested on
+VPX_TAG="v10.9.0-7328-01908a0fb"          # VPX 10.9 Beta 2: the build the KaoticBPR arcade runs every table on
 VPX_DIR="$HOME/Applications/VPinballX"
 TABLES="$HOME/Emulation/roms/vpinball"
 TOOLS="$HOME/Emulation/tools"
 MEDIA="$TOOLS/downloaded_media/vpinball"
-INI="$HOME/.local/share/VPinballX/10.8/VPinballX.ini"
+PREFS="$HOME/.local/share/VPinballX"       # settings; each VPX version has its own subfolder (10.8, 10.9 ...)
 HAPTICS=0; LEVELER=0; LATEST=0
 for a in "$@"; do case "$a" in
   --haptics) HAPTICS=1 ;; --leveler) LEVELER=1 ;; --all) HAPTICS=1; LEVELER=1 ;; --latest) LATEST=1 ;;
@@ -34,13 +34,21 @@ ok "tools present, VPX not running"
 
 # ---------------------------------------------------------------- Visual Pinball X
 say "Visual Pinball X (Linux, BGFX build)"
-if [ $LATEST = 1 ]; then API="https://api.github.com/repos/vpinball/vpinball/releases?per_page=1"
-else API="https://api.github.com/repos/vpinball/vpinball/releases/tags/$VPX_TAG"; fi
-URL=$(curl -fsSL "$API" | python3 -c '
+GH="https://api.github.com/repos/vpinball/vpinball/releases"
+find_url() {   # first Linux PC download in the release list on stdin (test builds without downloads are skipped)
+  python3 -c '
 import json,sys,re
-d=json.load(sys.stdin); d=d[0] if isinstance(d,list) else d
-for a in d["assets"]:
-    if re.search(r"VPinballX_BGFX-.*-linux-x64-Release\.(tar\.gz|zip)$", a["name"]): print(a["browser_download_url"]); break')
+d=json.load(sys.stdin)
+for r in (d if isinstance(d,list) else [d]):
+    for a in r["assets"]:
+        if re.match(r"VPinballX(_BGFX)?-\d.*-linux-x64-Release\.(tar\.gz|zip)$", a["name"]): print(a["browser_download_url"]); sys.exit()'
+}
+URL=""
+[ $LATEST = 1 ] || URL=$(curl -fsSL "$GH/tags/$VPX_TAG" 2>/dev/null | find_url 2>/dev/null) || true
+if [ -z "$URL" ]; then
+  [ $LATEST = 1 ] || warn "the tested build ($VPX_TAG) is no longer on GitHub - using the newest release instead"
+  URL=$(curl -fsSL "$GH?per_page=15" | find_url) || true
+fi
 [ -z "$URL" ] && { echo "Could not find the Linux download on GitHub."; exit 1; }
 NAME=$(basename "$URL")
 if [ -f "$VPX_DIR/.kit-release" ] && [ "$(cat "$VPX_DIR/.kit-release")" = "$NAME" ]; then
@@ -71,17 +79,23 @@ ok "tools:   $TOOLS/scripts   (vpx-add.py = table installer, see docs)"
 
 # ---------------------------------------------------------------- VPX settings
 say "Visual Pinball settings (graphics, DMD look, paths)"
-mkdir -p "$(dirname "$INI")"; [ -f "$INI" ] || : > "$INI"
+VER=$(sed -nE 's/^VPinballX(_BGFX)?-([0-9]+\.[0-9]+)\..*/\2/p' "$VPX_DIR/.kit-release"); INI="$PREFS/${VER:-10.9}/VPinballX.ini"
+mkdir -p "$(dirname "$INI")"
+if [ ! -f "$INI" ]; then   # coming from an older VPX: start from its settings, like VPX itself does
+  OLDINI=$(ls -d "$PREFS"/*/VPinballX.ini 2>/dev/null | sort -V | tail -1 || true)
+  if [ -n "$OLDINI" ]; then cp "$OLDINI" "$INI"; ok "copied your settings from ${OLDINI#"$PREFS"/}"; else : > "$INI"; fi
+fi
 VPXSET_INI="$INI" python3 "$TOOLS/scripts/vpxset.py" \
   "Player.PlayfieldFullScreen=1" "Player.AAFactor=1.0" "Player.FXAA=6" "Player.SSRefl=1" "Player.ShowFPS=0" \
-  "Player.Sharpen=1" "Backglass.BackglassOutput=2" "Plugin.B2SLegacy.B2SHideGrill=1" \
-  "Plugin.PinMAME.PinMAMEPath=$TABLES/pinmame/" \
+  "Player.Sharpen=1" "Backglass.BackglassOutput=2" "Plugin.B2SLegacy.B2SHideGrill=1" "Plugin.B2S.ShowGrill=0" \
+  "Player.StartupWizardVersion=1" "Plugin.PinMAME.PinMAMEPath=$TABLES/pinmame/" \
+  "Plugin.Serum.SerumPath=$TABLES/pinmame/altcolor/" "Plugin.VNI.VniPath=$TABLES/pinmame/altcolor/" \
   "DMD.Profile1UnlitDotColor=0X00000000" "DMD.Profile2UnlitDotColor=0X00000000" "DMD.Profile3UnlitDotColor=0X00000000" \
   "DMD.Profile4UnlitDotColor=0X00000000" "DMD.Profile5UnlitDotColor=0X00000000" "DMD.Profile6UnlitDotColor=0X00000000" \
   "DMD.Profile7UnlitDotColor=0X00000000" >/dev/null
 ok "SMAA anti-aliasing, screen-space reflections, 1080p native (no supersampling), FPS counter off"
-ok "black DMD background (unlit dots off)"
-# black DMD glass: the score-view layouts ship with a grey 'dirty glass' ambient light - set it to black
+ok "black DMD background (unlit dots off), colorized displays (Serum .cROMc and .pal/.vni) switched on"
+# VPX 10.8 only - black DMD glass: the score-view layouts ship with a grey 'dirty glass' ambient light - set it to black
 L="$VPX_DIR/plugins/scoreview/layouts"
 if [ -d "$L" ]; then
   for f in "$L"/lay4x1-dmd*.scv; do [ -f "$f" ] && sed -i -E 's/^(\s*Ambient:\s*)\[0\.4,0\.4,0\.4\]/\1[0.0,0.0,0.0]/' "$f"; done
@@ -154,7 +168,8 @@ cat <<EOF
    Next:
    1. Add tables:   ./add-table.sh <folder with one table's downloads> "Title (Maker Year)"
                     download links for every table: TABLES.md
-   2. Controls:     X-Arcade Arcade2TV-XR owners run  vpx/vpx-xarcade.sh  once (VPX closed);
+   2. Controls:     X-Arcade owners (MAX or older Arcade2TV-XR): start one table, quit it, then run
+                    vpx/vpx-xarcade.sh  once;
                     other controllers: start a table and press F12 > Input
    3. Steam games:  esde/add-steam-game.sh <app id> "Name"   (optional)
    Full guide: docs/BAZZITE.md

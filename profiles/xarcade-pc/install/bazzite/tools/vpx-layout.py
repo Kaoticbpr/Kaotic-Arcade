@@ -7,13 +7,13 @@ Left side:  the backglass, 780 px wide, its height following each table's backgl
 Right side: the table, seen from the same angled camera on every table (VPX "Camera" view mode, shifted right), filling
             the full height with the cabinet's backbox kept off-screen. Tables keep their own desktop background art.
 Everything is written into each table's own "<table>.ini" (the .vpx is never touched).
-VPX 10.8.1 quirk: with supersampling (Player AAFactor > 1) embedded windows misplace, keep 1.0.
+VPX quirk (seen on 10.8.1): with supersampling (Player AAFactor > 1) embedded windows misplace, keep 1.0.
 Run after adding tables (vpx-add.py does) - only while VPX is closed.
 """
 import base64, glob, json, os, re, struct
 
 H = os.path.expanduser("~")
-INI = f"{H}/.local/share/VPinballX/10.8/VPinballX.ini"
+INI = next((p for p in (f"{H}/.local/share/VPinballX/{v}" for v in ("10.9", "10.8")) if os.path.exists(p + "/VPinballX.ini")), f"{H}/.local/share/VPinballX/10.9") + "/VPinballX.ini"
 TABLES = f"{H}/Emulation/roms/vpinball"
 SCREEN_H = 1080
 X, Y, W = 0, 0, 800                     # backglass box flush in the top-left corner of the 1920x1080 screen
@@ -141,7 +141,7 @@ def layout_table(vpx):
     return h
 
 if __name__ == "__main__":
-    set_keys(INI, "Plugin.B2SLegacy", {"B2SHideGrill": 1})
+    set_keys(INI, "Plugin.B2SLegacy", {"B2SHideGrill": 1}); set_keys(INI, "Plugin.B2S", {"ShowGrill": 0})   # 10.8 / 10.9 name of the same setting
     set_keys(INI, "Backglass", {"BackglassWndX": X, "BackglassWndY": Y, "BackglassWidth": W, "BackglassHeight": DEFAULT_H})
     for vpx in sorted(glob.glob(f"{TABLES}/*.vpx")):
         h = layout_table(vpx)

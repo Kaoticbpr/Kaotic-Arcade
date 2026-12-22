@@ -1,4 +1,12 @@
 #!/bin/bash
+# X-Arcade buttons for Visual Pinball, run once with VPX closed. Works for both models:
+#   Arcade2TV-XR MAX  -> found by its controller id (rear right knob on 5) and mapped by ../../../../xarcade-max
+#   older Arcade2TV-XR -> the purple-mode layout below
+MAX="$(cd "$(dirname "$0")" && pwd)/../../../../xarcade-max/map-xarcade.sh"
+if grep -qhE 'VPX UID: SDLJoy_0300[0-9a-f]{4}be320000a220' "$HOME"/.local/share/VPinballX/*/vpinball.log 2>/dev/null; then
+  [ -f "$MAX" ] || { echo "Arcade2TV-XR MAX found. Get its controls here: https://github.com/Kaoticbpr/Kaotic-Arcade/tree/main/profiles/xarcade-max"; exit 1; }
+  exec bash "$MAX" --only vpx
+fi
 # Writes the X-Arcade Arcade2TV-XR pinball-mode (purple) layout into VPinballX.ini for this Linux mini PC.
 # VPX only auto-detects the Arcade2TV-XR by its Windows controller ID; on Linux the X-Arcade reports
 # 030081b8..., and Linux numbers the Guide/stick-click buttons differently (Win 8/9/10 -> Linux 9/10/8).

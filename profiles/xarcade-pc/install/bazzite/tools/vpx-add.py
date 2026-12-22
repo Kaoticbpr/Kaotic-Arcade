@@ -5,7 +5,7 @@ usage: vpx-add.py <staging folder> <table name, base64> [--refresh]
        vpx-add.py --apply-pending          (called by arcade-env.sh before ES-DE starts)
 
 Sorts whatever was dropped (loose files, folders or zips) into Visual Pinball X's layout:
-  table .vpx, backglass .directb2s, PinMAME ROM zips, Serum (.cRZ/.cROMc) or VNI (.pal/.vni) colors,
+  table .vpx, backglass .directb2s, PinMAME ROM zips, Serum (.cROMc) or VNI (.pal/.vni) colors,
   table music, AltSound packs, PuP packs, a user-supplied .vbs fix, and a wheel/logo image.
 Then it reads the table script to learn its ROM name, applies the known Linux fix (ROM lamps report 1 instead
 of True, so "controller.lamp(n)=true" never matches), makes ES-DE artwork (backglass -> cover, wheel -> marquee)
@@ -126,7 +126,7 @@ VPM_INIT = re.compile(r"^(\s*)vpmInit\s+Me\s*$", re.I | re.M)
 
 def early_williams_fix(text):
     """Williams System 3-7 sound boards (S67S: 6802 + DAC) go silent except for speech when PinMAME runs
-    time-fenced to VPX physics (VPX 10.8.1 rev 5436, verified on Firepower). Turn the fence off for these tables."""
+    time-fenced to VPX physics (found on Firepower with VPX 10.8.1; harmless on newer builds). Turn the fence off for these tables."""
     if not EARLY_WMS.search(text): return text, False
     # Sound DIP 1+2 (dip bank 0, bits 0-1) select electronic sound + speech instead of chimes. Scripts often
     # write .dip(0)=&h00; on Windows people flip them in VPinMAME's F6 menu, which doesn't exist here.
@@ -344,14 +344,16 @@ def install(stage, name, refresh):
 
     serum = pick(lambda i: i.low.endswith((".crz", ".cromc", ".crom")))
     if serum:
-        pref = [s for s in serum if "gradient" in s.low] or serum
+        pref = [s for s in serum if s.low.endswith(".cromc")] or serum       # the only Serum format VPX 10.9 loads
+        pref = [s for s in pref if "gradient" in s.low] or pref
         s = pref[0]; r = os.path.splitext(s.base)[0]
         os.makedirs(f"{PM}/altcolor/{r}", exist_ok=True)
         open(f"{PM}/altcolor/{r}/{s.base}", "wb").write(s.read()); say(f"Colors     -> pinmame/altcolor/{r}/{s.base}")
         if len({x.name for x in serum}) > 1: say(f"             ({len(serum)} color versions were included; used {s.name})")
-        notes.append("Colorized display.")
+        if s.low.endswith(".cromc"): notes.append("Colorized display.")
+        else: warn.append(f"{s.base} is the old Serum format - VPX 10.9 only shows colors from a .cROMc file; look for a newer version of this colorization")
     if any(i.low.endswith(".pac") for i in items):
-        warn.append("a .pac color pack was included - those only work on PIN2DMD display hardware, so it was skipped")
+        warn.append("a .pac color pack was included - Visual Pinball X can't read that format, so it was skipped (look for a Serum .cROMc or .pal/.vni version)")
     vni = {os.path.splitext(i.low)[1]: i for i in items if i.low.endswith((".pal", ".vni"))}
     if vni and rom:
         os.makedirs(f"{PM}/altcolor/{rom}", exist_ok=True)

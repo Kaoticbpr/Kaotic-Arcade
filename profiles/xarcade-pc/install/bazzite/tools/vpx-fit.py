@@ -8,7 +8,7 @@ are reached with DOWN; use --from N to say which index ES-DE is currently on)"""
 import sys, os, json, time, subprocess, importlib.util, math, re
 from PIL import Image, ImageChops
 H = os.path.expanduser("~"); T = H + "/Emulation/tools/scripts"; V = H + "/Emulation/roms/vpinball"
-LOG = H + "/.local/share/VPinballX/10.8/vpinball.log"; FIT = H + "/Emulation/tools/vpx-fit.json"
+LOG = next((p for p in (f"{H}/.local/share/VPinballX/{v}" for v in ("10.9", "10.8")) if os.path.exists(p + "/VPinballX.ini")), f"{H}/.local/share/VPinballX/10.9") + "/vpinball.log"; FIT = H + "/Emulation/tools/vpx-fit.json"
 ORDER = [l.split("\t")[0] for l in open(H + "/.cache/vpx-loudness/results.tsv").read().splitlines() if l and not l.startswith("done")]
 def load(n, f):
     s = importlib.util.spec_from_file_location(n, T + "/" + f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m

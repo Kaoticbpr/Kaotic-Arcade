@@ -8,10 +8,10 @@ accelerometer nudge, trackball, spinners, shakers); a WLED LED strip around the 
 
 ```
 xarcade-pc/
-├── install/             # one-click installers: bazzite/install.sh and windows/Setup.cmd
+├── install/             # pinball installers: bazzite/install.sh and windows/Setup.cmd
 ├── CLAUDE.md            # host facts + rules Claude Code follows here
 ├── machine.env.example  # copy to machine.env and fill in (git-ignored)
-├── controls/            # measured X-Arcade maps (green + purple mode, plunger) and the VPX mapping
+├── controls/            # X-Arcade button maps: Arcade2TV-XR MAX and the older Arcade2TV-XR
 ├── lights/              # WLED strip engine: table colours, flashers, music, rhythm games, screen colours, Fire TV control
 ├── scripts/             # landscape/portrait rotate switch (hold both flippers 5 s), Steam-menu guard, settings backup
 ├── vpx/                 # portrait layout generator + TABLES.md (table list with links, no table files)
@@ -22,20 +22,45 @@ xarcade-pc/
 └── backups/             # local snapshots (git-ignored)
 ```
 
-## Install
-| System | Run | Guide |
+## Which part do I need?
+| I want... | Use this | Works on |
 |---|---|---|
-| **Bazzite** | `install/bazzite/install.sh` (`--haptics`, `--leveler`, `--all`), then `install/bazzite/add-table.sh <folder> "Title (Maker Year)"` | [docs/BAZZITE.md](docs/BAZZITE.md) |
-| **Windows 11** | double-click `install/windows/Setup.cmd`, then use the Pinball Table Installer | [docs/WINDOWS.md](docs/WINDOWS.md) |
-| **Map your X-Arcade** (any OS, run once) | Its own section: [`profiles/xarcade-max`](../xarcade-max/) | [xarcade-max/README.md](../xarcade-max/README.md) |
+| **My X-Arcade buttons set up** in games I already have | MAX: the [XR MAX controls](../xarcade-max/) (small separate download). Older Arcade2TV-XR: the [control maps](controls/README.md) | MAX: Windows, Bazzite, SteamOS, Linux, macOS |
+| **Virtual pinball installed for me** | the **pinball installer** below | Bazzite, Windows 11 |
+| **To add a pinball table** I downloaded | the **table installer** (the pinball installer sets it up) | Bazzite, Windows 11 |
+| LED lights, rotating screen, haptics | the optional parts below | Bazzite |
 
-The Bazzite installer downloads Visual Pinball X 10.8.1 from its official GitHub release, sets up the folders,
-the table installer, tuned graphics and a black DMD, and adds VPX to ES-DE (install EmuDeck/ES-DE first). It is safe
-to run again and never deletes tables or ROMs. X-Arcade owners then run `install/bazzite/vpx/vpx-xarcade.sh` once
-with VPX closed (start one table first so VPX has logged the X-Arcade's controller id).
+You bring the games: no tables, ROMs or backglasses are included.
+
+## What each installer does
+**Pinball installer** (run once)
+1. Downloads Visual Pinball X 10.9 (Beta 2, the build this arcade runs) from its official GitHub page.
+2. Makes the folders for tables, ROMs, music and colors.
+3. Sets the graphics, black score display, and backglass position the arcade uses.
+4. Puts pinball in the ES-DE game menu. On Windows it also installs ES-DE and puts three shortcuts on the desktop.
+   On Bazzite, install EmuDeck/ES-DE first.
+
+It never deletes tables or ROMs, and you can run it again to update. If you already had Visual Pinball from this kit, the old
+version is kept in a folder next to the new one and your settings are copied over.
+
+**Table installer** (once per table): give it the files you downloaded for one table. It sorts the table, backglass, ROM, colors
+and music into the right folders, fixes known script problems, makes the menu artwork and adds the table to ES-DE. It tells
+you if something is missing, such as the ROM.
+
+**X-Arcade buttons** (run once, after you have started one table): sets flippers, plunger, nudge, start, coin and exit.
+
+## Install
+| System | 1. Pinball installer | 2. Add tables | 3. X-Arcade buttons | Full guide |
+|---|---|---|---|---|
+| **Bazzite** | `bash install/bazzite/install.sh` | `bash install/bazzite/add-table.sh <folder> "Title (Maker Year)"` | `bash install/bazzite/vpx/vpx-xarcade.sh` (finds out if you have the MAX or the older model) | [docs/BAZZITE.md](docs/BAZZITE.md) |
+| **Windows 11** | double-click `install/windows/Setup.cmd` | desktop shortcut **Pinball Table Installer** | MAX: `Map-XArcade.cmd` from the [XR MAX controls](../xarcade-max/). Older model: Visual Pinball recognizes it by itself | [docs/WINDOWS.md](docs/WINDOWS.md) |
+
+**Optional on Bazzite:** `install.sh --haptics` sends table sounds to a bass shaker on the headphone jack, `--leveler` evens out
+the volume between games, `--all` does both. The LED lights and rotating screen are set up by hand: see `lights/` and
+[docs/BAZZITE.md](docs/BAZZITE.md).
 
 ## Who can use what
-Everything here was built and tested on **Bazzite** only, with EmuDeck's `~/Emulation` layout, ES-DE and Steam
+Everything here was built on **Bazzite** (the Windows installer was tested with stand-in downloads, not on a real cabinet yet), with EmuDeck's `~/Emulation` layout, ES-DE and Steam
 Game Mode. Read each script before running it and change the addresses, LED count and paths for your setup.
 
 | Part | Bazzite | SteamOS | Windows | macOS |

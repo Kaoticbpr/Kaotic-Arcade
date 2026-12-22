@@ -7,11 +7,17 @@ The `windows/` folder is a complete, one-click installer. Full instructions: [wi
 ## In short
 1. Download/clone the kit, open the `windows` folder, double-click **Setup.cmd**
    (if Windows says "Windows protected your PC": More info → Run anyway; allow the Visual C++ install).
-2. It installs Visual Pinball X 10.8.1 + ES-DE into `C:\Pinball` and puts three shortcuts on the desktop:
+2. It installs Visual Pinball X 10.9 (Beta 2, the build the arcade runs) + ES-DE into `C:\Pinball` and puts three shortcuts on the desktop:
    - **Start Pinball** – the ES-DE game menu
    - **Pinball Table Installer** – drag a table's downloads in, check the name, press INSTALL TABLE
    - **Pinball Display Mode** – switch between a sideways (landscape) and upright (portrait) TV
 3. Add tables from [TABLES.md](../TABLES.md).
+
+4. X-Arcade Arcade2TV-XR MAX: start one table with the rear right knob on **5**, quit, then run `Map-XArcade.cmd` from the
+   [XR MAX section](../../xarcade-max/).
+
+**Updating from kit 1.0?** Run the new Setup.cmd and answer Yes to the update. Tables and settings are kept, and the old VPX
+stays in a folder next to the new one. Serum colorizations now need a `.cROMc` file (`.cRZ` no longer loads).
 
 ## Same as the Bazzite build
 - Graphics: SMAA anti-aliasing, screen-space reflections, no supersampling, FPS counter off

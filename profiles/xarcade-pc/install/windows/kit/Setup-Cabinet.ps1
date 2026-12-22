@@ -1,5 +1,5 @@
 # VPX Cabinet Kit - one-time setup (run Setup.cmd). Safe to run again: it repairs/updates and keeps tables + settings.
-#   - Visual Pinball X 10.8.1 (BGFX, Windows x64) with its built-in PinMAME, B2S backglass, Serum, PuP and AltSound plugins
+#   - Visual Pinball X 10.9 (Windows x64) with its built-in PinMAME, B2S backglass, Serum, PuP and AltSound plugins
 #   - Microsoft Visual C++ runtime (VPX needs it)
 #   - ES-DE (portable) as the game menu, with a Visual Pinball system pointing at VPX
 #   - Desktop shortcuts: Start Pinball, Pinball Table Installer, Pinball Display Mode
@@ -12,11 +12,11 @@ $Host.UI.RawUI.WindowTitle = 'VPX Cabinet Kit - Setup'
 $env:PINBALL_KIT_CONFIG = Join-Path $Root 'Kit\kit.json'
 . (Join-Path $PSScriptRoot 'Common.ps1')
 
-# The VPX build the KaoticBPR arcade runs; its script fixes were verified on this revision.
-$VpxTag     = 'v10.8.1-5436-af26b2d93'
-$VpxAsset   = '^VPinballX_BGFX-.*-windows-x64-Release\.zip$'
-$EsdeApi    = 'https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/releases/permalink/latest'
-$EsdeBackup = 'https://gitlab.com/es-de/emulationstation-de/-/package_files/357718057/download'   # 3.5.0 portable
+# VPX 10.9 Beta 2: the build the KaoticBPR arcade runs every table on (there: the Linux version).
+$VpxTag     = 'v10.9.0-7328-01908a0fb'
+$VpxAsset   = '^VPinballX(_BGFX)?-\d.*-windows-x64-Release\.zip$'
+$EsdeSite   = 'https://es-de.org/'                                                             # its download list has the newest version
+$EsdeBackup = 'https://packages.es-de.org/release/3.5.0/ES-DE_3.5.0-x64_Portable.zip'
 $VcRedist   = 'https://aka.ms/vs/17/release/vc_redist.x64.exe'
 
 function Step([string]$s) { Write-Host ''; Write-Host "== $s" -ForegroundColor Magenta }
@@ -79,22 +79,36 @@ try {
     }
 
     # ---------- Visual Pinball X ----------
-    Step 'Visual Pinball X 10.8.1'
+    Step 'Visual Pinball X 10.9'
     $vpxExe = if ($cfg.VpxExe -and (Test-Path -LiteralPath $cfg.VpxExe)) { $cfg.VpxExe } else { $null }
-    if ($vpxExe -and -not (Ask 'VPX is already installed. Download it again (repair)?' $false)) { Info "Keeping $vpxExe" }
+    $old = $vpxExe -and $cfg.VpxBuild -notmatch '-10\.9\.'      # set up by kit 1.0 (VPX 10.8.1)
+    $q = if ($old) { 'An older Visual Pinball is installed. Update it to 10.9 (tables and settings are kept)?' } else { 'VPX is already installed. Download it again (repair)?' }
+    if ($vpxExe -and -not (Ask $q ([bool]$old))) { Info "Keeping $vpxExe" }
     else {
         $rel = try { Invoke-RestMethod "https://api.github.com/repos/vpinball/vpinball/releases/tags/$VpxTag" -Headers @{ 'User-Agent' = 'vpx-cabinet-kit' } } catch { $null }
-        if (-not $rel) { Warn 'Pinned build not found - using the newest release.'; $rel = (Invoke-RestMethod 'https://api.github.com/repos/vpinball/vpinball/releases?per_page=5' -Headers @{ 'User-Agent' = 'vpx-cabinet-kit' }) | Where-Object { $_.assets.name -match $VpxAsset } | Select-Object -First 1 }
+        if (-not $rel) { Warn 'Pinned build not found - using the newest release.'; $rel = (Invoke-RestMethod 'https://api.github.com/repos/vpinball/vpinball/releases?per_page=15' -Headers @{ 'User-Agent' = 'vpx-cabinet-kit' }) | Where-Object { $_.assets.name -match $VpxAsset } | Select-Object -First 1 }
         $asset = $rel.assets | Where-Object { $_.name -match $VpxAsset } | Select-Object -First 1
         if (-not $asset) { throw 'Could not find the Windows VPX download on GitHub.' }
         Info "Downloading $($asset.name) ($([int]($asset.size / 1MB)) MB)..."
         Get-File $asset.browser_download_url "$dl\vpx.zip"
+        if (Test-Path -LiteralPath $cfg.VpxDir) {   # never mix two VPX versions in one folder
+            $bak = "$($cfg.VpxDir)-old-$(Get-Date -Format yyyyMMddHHmmss)"; Move-Item -LiteralPath $cfg.VpxDir $bak; Info "Previous version kept in $bak"
+        }
         Info 'Unpacking...'
         Expand-Flat "$dl\vpx.zip" $cfg.VpxDir 'VPinballX*.exe'
         $vpxExe = (Get-ChildItem -LiteralPath $cfg.VpxDir -Filter 'VPinballX*.exe' -File | Sort-Object @{ e = { $_.Name -notmatch 'BGFX' } }, @{ e = { $_.Name -notmatch '64' } }, Name | Select-Object -First 1).FullName
         if (-not $vpxExe) { throw 'VPinballX exe missing after unpacking.' }
         Get-ChildItem -LiteralPath $cfg.VpxDir -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
         Info "Installed: $vpxExe"
+        $cfg.VpxBuild = $asset.name
+        if ($asset.name -match '-(\d+\.\d+)\.') {   # each VPX version has its own settings folder; start from the old settings like VPX does
+            $newIni = Join-Path $env:APPDATA "VPinballX\$($Matches[1])\VPinballX.ini"
+            if ($cfg.VpxIni -ne $newIni -or -not (Test-Path -LiteralPath $newIni)) {
+                $prev = @($cfg.VpxIni, (Join-Path $env:APPDATA 'VPinballX\10.8\VPinballX.ini')) | Where-Object { $_ -ne $newIni -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+                if ($prev -and -not (Test-Path -LiteralPath $newIni)) { New-Item -ItemType Directory -Force (Split-Path $newIni) | Out-Null; Copy-Item -LiteralPath $prev $newIni; Info "Copied your settings from $prev" }
+                $cfg.VpxIni = $newIni
+            }
+        }
     }
     $cfg.VpxExe = $vpxExe
 
@@ -103,14 +117,17 @@ try {
     $T = $cfg.Tables
     foreach ($d in $T, "$T\pinmame\roms", "$T\pinmame\altcolor", "$T\pinmame\altsound", "$T\pinmame\nvram", "$T\music", "$T\pupvideos") { New-Item -ItemType Directory -Force $d | Out-Null }
     $ini = $cfg.VpxIni
-    Set-IniKeys $ini 'Player' ([ordered]@{ PlayfieldFullScreen = 1; ShowFPS = 0; SSRefl = 1; AAFactor = '1.0'; MSAASamples = 0; FXAA = 6; Sharpen = 1; CacheMode = 1 })   # SMAA + reflections (tested on a Radeon 780M at 60 fps)
+    Set-IniKeys $ini 'Player' ([ordered]@{ PlayfieldFullScreen = 1; ShowFPS = 0; SSRefl = 1; AAFactor = '1.0'; MSAASamples = 0; FXAA = 6; Sharpen = 1; CacheMode = 1; StartupWizardVersion = 1 })   # SMAA + reflections (tested on a Radeon 780M at 60 fps)
     $dmd = [ordered]@{}; foreach ($n in 1..7) { $dmd["Profile${n}UnlitDotColor"] = '0X00000000' }
     Set-IniKeys $ini 'DMD' $dmd   # black DMD background (unlit dots off)
     Get-ChildItem -LiteralPath (Join-Path $cfg.VpxDir 'plugins\scoreview\layouts') -Filter 'lay4x1-dmd*.scv' -ErrorAction SilentlyContinue | ForEach-Object {
-        (Get-Content -LiteralPath $_.FullName -Raw) -replace 'Ambient:(\s*)\[0\.4,0\.4,0\.4\]', 'Ambient:$1[0.0,0.0,0.0]' | Set-Content -LiteralPath $_.FullName -NoNewline }   # black DMD glass
+        (Get-Content -LiteralPath $_.FullName -Raw) -replace 'Ambient:(\s*)\[0\.4,0\.4,0\.4\]', 'Ambient:$1[0.0,0.0,0.0]' | Set-Content -LiteralPath $_.FullName -NoNewline }   # black DMD glass (VPX 10.8 only)
     Set-IniKeys $ini 'Controller' ([ordered]@{ ForceDisableB2S = 0 })
     Set-IniKeys $ini 'Plugin.PinMAME' ([ordered]@{ Enable = 1; PinMAMEPath = "$T\pinmame\" })
     Set-IniKeys $ini 'Plugin.B2SLegacy' ([ordered]@{ Enable = 1; B2SHideGrill = 1 })
+    Set-IniKeys $ini 'Plugin.B2S' ([ordered]@{ Enable = 1; ShowGrill = 0 })   # 10.9 name of the same setting
+    Set-IniKeys $ini 'Plugin.Serum' ([ordered]@{ SerumPath = "$T\pinmame\altcolor\" })
+    Set-IniKeys $ini 'Plugin.VNI' ([ordered]@{ VniPath = "$T\pinmame\altcolor\" })
     foreach ($p in 'Serum', 'VNI', 'ScoreView', 'PUP', 'AltSound', 'FlexDMD') { Set-IniKeys $ini "Plugin.$p" ([ordered]@{ Enable = 1 }) }
     Set-GlobalVpxMode $cfg
     Info "Settings: $ini"
@@ -124,10 +141,10 @@ try {
         if (Get-EsdeProcess) { [void](Stop-Esde) }
         $url = $EsdeBackup; $nm = 'ES-DE portable'
         try {
-            $r = Invoke-RestMethod $EsdeApi
-            $l = $r.assets.links | Where-Object { $_.name -match '_Portable\.zip$' } | Select-Object -First 1
-            if ($l) { $url = $l.url; $nm = $l.name }
-        } catch { Warn 'Could not ask GitLab for the newest ES-DE - using 3.5.0.' }
+            $page = (Invoke-WebRequest $EsdeSite -UseBasicParsing).Content
+            $m = [regex]::Match($page, 'https://packages\.es-de\.org/release/[\d.]+/ES-DE_[\d.]+-x64_Portable\.zip')
+            if ($m.Success) { $url = $m.Value; $nm = $url.Split('/')[-1] }
+        } catch { Warn 'Could not read es-de.org for the newest ES-DE - using 3.5.0.' }
         Info "Downloading $nm..."
         Get-File $url "$dl\esde.zip"
         Info 'Unpacking...'

@@ -1,15 +1,15 @@
 #!/bin/bash
-# ES-DE Visual Pinball launcher. Most tables run on the current VPX build (~/Applications/VPinballX).
-# Tables listed (by file name, without .vpx) in ~/Emulation/tools/vpx-legacy-tables.txt run on the older
-# 10.8.1-3788 build (~/Applications/VPinballX-3788, settings in ~/.vpinball) - e.g. Firepower, whose 1980
-# Williams sound board plays wrong on the new build. That build's joystick buttons don't work with the X-Arcade
-# on Linux, so vpx-legacy-input.py turns the buttons into its default keys (and handles the P2 X + P2 Start exit).
+# ES-DE Visual Pinball launcher: starts every table on ~/Applications/VPinballX (VPX 10.9).
+# Want to keep one table on an older VPX? Put that build in ~/Applications/VPinballX-old and list the table
+# (file name without .vpx, one per line) in ~/Emulation/tools/vpx-old-tables.txt.
 table="${@: -1}"
 name=$(basename "$table" .vpx)
-# TV loudness boost while the table runs (VPX skips the arcade leveler), see vpx-volume.sh
-setsid "$HOME/Emulation/tools/scripts/vpx-volume.sh" "$name" $$ >/dev/null 2>&1 < /dev/null &
-if grep -qxF "$name" "$HOME/Emulation/tools/vpx-legacy-tables.txt" 2>/dev/null; then
-  python3 "$HOME/Emulation/tools/scripts/vpx-legacy-input.py" $$ >/dev/null 2>&1 &
-  exec "$HOME/Applications/VPinballX-3788/VPinballX_BGFX" "$@"
-fi
+unset SDL_GAMECONTROLLERCONFIG   # an ES-DE-only gamepad mapping (X-Arcade MAX); VPX uses the raw joystick numbers in VPinballX.ini
+unset LD_PRELOAD                 # Steam's overlay, not needed inside a table
+# optional: your own per-table TV volume script
+V="$HOME/Emulation/tools/scripts/vpx-volume.sh"
+[ -x "$V" ] && setsid "$V" "$name" $$ >/dev/null 2>&1 < /dev/null &
+cd "$(dirname "$table")" || exit 1
+OLD="$HOME/Applications/VPinballX-old/VPinballX_BGFX"
+if [ -x "$OLD" ] && grep -qxF "$name" "$HOME/Emulation/tools/vpx-old-tables.txt" 2>/dev/null; then exec "$OLD" "$@"; fi
 exec "$HOME/Applications/VPinballX/VPinballX_BGFX" "$@"

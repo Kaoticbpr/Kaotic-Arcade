@@ -23,7 +23,7 @@ Fix: create the object first. Here the `.ID` was never used anywhere else and ca
 ```vb
 Dim capBall5 : Set capBall5 = CapKicker1.CreateSizedBallWithMass(Ballsize/2,BallMass)
 ```
-How to find it: `~/.local/share/VPinballX/10.8/vpinball.log` → `Runtime error on line N, col C`.
+How to find it: `~/.local/share/VPinballX/10.9/vpinball.log` → `Runtime error on line N, col C`.
 
 ## 3. Colour DMD (Serum) not loading – ROM name upper case
 Linux file names are case-sensitive. **Scared Stiff** asks for ROM `SS_15`; the colour file sits in `altcolor/ss_15/ss_15.cRZ`.

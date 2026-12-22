@@ -2,7 +2,8 @@
 """Set VPinballX.ini values: vpxset.py 'Section.Key=Value' or 'Section::Key.With.Dots=Value' ...
 (keys may already exist empty or be missing)."""
 import os, re, sys, shutil, time
-INI = os.environ.get("VPXSET_INI") or os.path.expanduser("~/.local/share/VPinballX/10.8/VPinballX.ini")
+H = os.path.expanduser("~")
+INI = os.environ.get("VPXSET_INI") or next((p for p in (f"{H}/.local/share/VPinballX/{v}" for v in ("10.9", "10.8")) if os.path.exists(p + "/VPinballX.ini")), f"{H}/.local/share/VPinballX/10.9") + "/VPinballX.ini"
 
 def setval(lines, section, key, value):
     sec_re = re.compile(r"^\[(.+)\]\s*$")

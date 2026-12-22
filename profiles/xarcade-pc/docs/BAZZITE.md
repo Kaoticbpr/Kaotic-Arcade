@@ -3,7 +3,7 @@
 > Commands below are run from `profiles/xarcade-pc/install/bazzite/` in this repo.
 
 Tested on: Bazzite 44 (Fedora Kinoite, Game Mode), AMD Ryzen 7 8745H / Radeon 780M, 1080p output to a 4K 60 Hz TV,
-Visual Pinball X 10.8.1-5436 (BGFX). Any Bazzite / SteamOS-style PC should work; weaker GPUs may need lower settings.
+Visual Pinball X 10.9 Beta 2 (build 7328). Any Bazzite / SteamOS-style PC should work; weaker GPUs may need lower settings.
 
 ## 0. Before you start
 - **EmuDeck** installed (it sets up ES-DE, the game menu, and the `~/Emulation` folders). Start ES-DE once.
@@ -11,9 +11,9 @@ Visual Pinball X 10.8.1-5436 (BGFX). Any Bazzite / SteamOS-style PC should work;
 
 ## 1. Install
 ```bash
-git clone https://github.com/<you>/KaoticBPR-Arcade-Kit.git ~/KaoticBPR-Arcade-Kit
-cd ~/KaoticBPR-Arcade-Kit/bazzite
-./install.sh            # or: ./install.sh --all   (adds the haptic kit routing + loudness leveler)
+git clone https://github.com/Kaoticbpr/Kaotic-Arcade.git ~/Kaotic-Arcade
+cd ~/Kaotic-Arcade/profiles/xarcade-pc/install/bazzite
+bash install.sh         # or: bash install.sh --all   (adds the haptic kit routing + loudness leveler)
 ```
 What it does (safe to run again – it never deletes tables, ROMs or your own settings):
 
@@ -21,7 +21,7 @@ What it does (safe to run again – it never deletes tables, ROMs or your own se
 |---|---|
 | Visual Pinball X | official Linux build from GitHub → `~/Applications/VPinballX` (previous one kept as `.old-…`) |
 | Folders | `~/Emulation/roms/vpinball` (tables), `…/pinmame/roms` (ROMs), `altcolor`, `altsound`, `nvram`, `music`, `pupvideos` |
-| Settings | SMAA anti-aliasing, screen-space reflections, no supersampling, FPS counter off, black DMD, PinMAME path |
+| Settings | SMAA anti-aliasing, screen-space reflections, no supersampling, FPS counter off, black DMD, PinMAME and color paths |
 | ES-DE | registers `~/.local/bin/vpx-launch.sh` as the Visual Pinball launcher |
 | Tools | table installer + helpers in `~/Emulation/tools/scripts` |
 | `--haptics` | "Pinball Playfield" audio output (TV + haptic kit) – see [HAPTICS.md](HAPTICS.md) |
@@ -31,7 +31,7 @@ What it does (safe to run again – it never deletes tables, ROMs or your own se
 For each table, download the table, backglass, ROM (and optional wheel, PuP pack, Serum colors) into one folder –
 links are in [TABLES.md](../TABLES.md) – then:
 ```bash
-./add-table.sh ~/Downloads/afm "Attack from Mars (Bally 1995)"
+bash add-table.sh ~/Downloads/afm "Attack from Mars (Bally 1995)"
 ```
 Name it **"Title (Maker Year)"**. The installer sorts the files, applies known Linux script fixes, sizes the backglass +
 DMD next to the table **without changing its camera**, makes the ES-DE artwork and adds the table to ES-DE.
@@ -39,7 +39,9 @@ If a table misbehaves see [LINUX-FIXES.md](LINUX-FIXES.md).
 
 ## 3. Controls
 - Keyboard defaults: flippers = Shift keys, plunger = Enter, start = 1, coin = 5, quit = Esc.
-- **X-Arcade Arcade2TV-XR** (pinball/purple mode): with VPX closed run `vpx/vpx-xarcade.sh` once – flippers on the side
+- **X-Arcade Arcade2TV-XR MAX:** rear right knob on **5**, start any table once, quit, then run `bash vpx/vpx-xarcade.sh` once.
+  Button maps for every mode: [XR MAX section](../../xarcade-max/).
+- **Older X-Arcade Arcade2TV-XR** (purple mode): the same `bash vpx/vpx-xarcade.sh` – flippers on the side
   buttons, plunger on the right stick, nudge on the left stick and the bump sensor, coin/start/exit on P2 X / Start.
 - Other controllers: start a table, press **F12** → Input.
 
@@ -50,8 +52,9 @@ esde/add-steam-game.sh 595960 "Pinball Wicked"     # app id from the Steam store
 Adds the game to ES-DE's Steam list with Steam's own artwork; quitting the game hands the controller back to ES-DE.
 
 ## 5. Updating Visual Pinball
-`./install.sh --latest` installs the newest release (the tested one is the default). Run `./install.sh` again after any
-VPX update – an update resets the black DMD glass.
+`bash install.sh --latest` installs the newest release (the tested one is the default). Coming from kit 1.0 (VPX 10.8.1)? Just run
+`bash install.sh` again: your settings are copied to 10.9, tables stay where they are and the old VPX is kept as `.old-…`.
+Serum colorizations now need a `.cROMc` file; VPX 10.9 no longer loads `.cRZ`.
 
 ## Remote control from another PC (optional, advanced)
 `remote/vpx-play.sh` / `vpx-try.sh` start a table on the TV over SSH (they borrow ES-DE's environment so Game Mode shows

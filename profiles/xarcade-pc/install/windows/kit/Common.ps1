@@ -1,6 +1,6 @@
 # VPX Cabinet Kit - shared engine (dot-sourced by the Table Installer, Display Mode and Setup).
 # Windows port of the KaoticBPR Arcade vpx-add.py / vpx-layout.py: sorts a table's downloads into the
-# Visual Pinball X layout, applies the known script fixes for VPX 10.8.1's PinMAME plugin, places the
+# Visual Pinball X layout, applies the known script fixes for VPX's PinMAME plugin, places the
 # backglass / DMD for the current display mode and adds the ES-DE entry + artwork.
 
 Add-Type -AssemblyName System.Drawing
@@ -24,7 +24,8 @@ function New-KitConfig([string]$root) {
         Tables            = Join-Path $esde 'ROMs\vpinball'
         VpxDir            = Join-Path $esde 'Emulators\VPinballX'
         VpxExe            = ''
-        VpxIni            = Join-Path $env:APPDATA 'VPinballX\10.8\VPinballX.ini'
+        VpxBuild          = ''
+        VpxIni            = Join-Path $env:APPDATA 'VPinballX\10.9\VPinballX.ini'
         NativeW           = 1920
         NativeH           = 1080
         Mode              = 'landscape'
@@ -339,7 +340,7 @@ function Get-DroppedItems([string[]]$paths, [string]$work) {
     return ,$list
 }
 
-# ---------- script fixes (same as the arcade: VPX 10.8.1's PinMAME plugin behaves the same on Windows) ----------
+# ---------- script fixes (same as the arcade: VPX's PinMAME plugin behaves the same on Windows) ----------
 function Get-RomName([string]$text) {
     if (-not $text) { return $null }
     $code = (($text -split "`n") | Where-Object { -not $_.TrimStart().StartsWith("'") }) -join "`n"
@@ -366,7 +367,7 @@ function Repair-LampChecks([string]$text) {
     return @(($hdr + ($out -join "`n")), $n)
 }
 function Repair-EarlyWilliams([string]$text) {
-    # Williams System 3-7 sound boards go silent except for speech when PinMAME is time-fenced to VPX physics (VPX 10.8.1 rev 5436).
+    # Williams System 3-7 sound boards go silent except for speech when PinMAME is time-fenced to VPX physics (found with VPX 10.8.1; harmless on newer builds).
     if ($text -notmatch '(?i)LoadVPM\s+"[^"]*"\s*,\s*"S[3-7]\.VBS"') { return @($text, $false) }
     $text = [regex]::Replace($text, '(?i)(\.dip\(0\)\s*=\s*&h)([0-9a-f]+)', { param($m) $m.Groups[1].Value + ([Convert]::ToInt32($m.Groups[2].Value, 16) -bor 3).ToString('x2') })
     if ($text.Contains('HasTimeFence = False')) { return @($text, $true) }
@@ -572,14 +573,16 @@ function Install-Table($cfg, [string[]]$paths, [string]$name, [bool]$refresh, [s
 
         $serum = @(& $pick { $_.Low -match '\.(crz|cromc|crom)$' })
         if ($serum.Count) {
+            $cromc = @($serum | Where-Object { $_.Low.EndsWith('.cromc') }); if ($cromc.Count) { $serum = $cromc }   # the only Serum format VPX 10.9 loads
             $pref = @($serum | Where-Object { $_.Low -match 'gradient' }); if (-not $pref.Count) { $pref = $serum }
             $s = $pref[0]; $r = [IO.Path]::GetFileNameWithoutExtension($s.Base)
             [IO.Directory]::CreateDirectory("$PM\altcolor\$r") | Out-Null
             Copy-Item -LiteralPath $s.Path "$PM\altcolor\$r\$($s.Base)" -Force; & $say "Colors     -> pinmame\altcolor\$r\$($s.Base)"
             if (@($serum | Select-Object -ExpandProperty Name -Unique).Count -gt 1) { & $say "             ($($serum.Count) color versions were included; used $($s.Name))" }
-            $notes.Add('Colorized display.')
+            if ($s.Low.EndsWith('.cromc')) { $notes.Add('Colorized display.') }
+            else { $warn.Add("$($s.Base) is the old Serum format - VPX 10.9 only shows colors from a .cROMc file; look for a newer version of this colorization") }
         }
-        if ($items | Where-Object { $_.Low.EndsWith('.pac') }) { $warn.Add('a .pac color pack was included - those only work on PIN2DMD display hardware, so it was skipped') }
+        if ($items | Where-Object { $_.Low.EndsWith('.pac') }) { $warn.Add('a .pac color pack was included - Visual Pinball X can''t read that format, so it was skipped (look for a Serum .cROMc or .pal/.vni version)') }
         $vni = @{}; foreach ($i in ($items | Where-Object { $_.Low -match '\.(pal|vni)$' })) { $vni[[IO.Path]::GetExtension($i.Low)] = $i }
         if ($vni.Count -and $rom) {
             [IO.Directory]::CreateDirectory("$PM\altcolor\$rom") | Out-Null

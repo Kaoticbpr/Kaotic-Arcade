@@ -25,7 +25,7 @@ WHAT YOU NEED
      - the table (.vpx, often in a zip)                       needed
      - the backglass (.directb2s)                             recommended
      - the ROM zip (e.g. afm_113b.zip) for real machines       needed if the table uses one
-     - Serum colors (.cRZ), PuP pack, music, wheel image       optional
+     - Serum colors (.cROMc), PuP pack, music, wheel image       optional
    Open "Pinball Table Installer", drag all of it (or the whole folder) into the window, check the name -
    best as "Title (Maker Year)", e.g. "Attack from Mars (Bally 1995)" - and press INSTALL TABLE.
    It sorts every file into place, fixes known script problems, places the backglass/DMD and adds the table
@@ -39,6 +39,10 @@ WHAT YOU NEED
                  If the picture comes out upside down, press "flip it".
    Close any table first. ES-DE restarts by itself.
 
+X-ARCADE Arcade2TV-XR MAX
+   Start one table with the rear right knob on 5, quit, then run Map-XArcade.cmd from the XR MAX controls:
+   https://github.com/Kaoticbpr/Kaotic-Arcade/tree/main/profiles/xarcade-max
+
 CONTROLS (keyboard defaults - most cabinet button boards send these keys)
    Flippers: Left / Right Shift      Plunger: Enter      Start: 1      Coin: 5      Nudge: Z / / / Space
    Quit a table: Esc, then "Quit" in the menu        Volume: - / =
@@ -48,8 +52,8 @@ WHERE THINGS ARE
    C:\Pinball\ES-DE\ROMs\vpinball       tables (.vpx, .directb2s, per-table .ini / .vbs)
      \pinmame\roms                      ROM zips          \pinmame\altcolor   Serum / VNI colors
      \pupvideos  \music                 PuP packs, table music
-   C:\Pinball\ES-DE\Emulators\VPinballX Visual Pinball X 10.8.1
-   %APPDATA%\VPinballX\10.8\VPinballX.ini   VPX settings
+   C:\Pinball\ES-DE\Emulators\VPinballX Visual Pinball X 10.9
+   %APPDATA%\VPinballX\10.9\VPinballX.ini   VPX settings
    To remove a table: delete its files with that name in the tables folder.
 
 TROUBLESHOOTING

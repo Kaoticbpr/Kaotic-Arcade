@@ -23,7 +23,7 @@ Paths are relative to ~ . What is inside:
   Emulation/tools/scripts, Emulation/tools/portrait (+ loudness, fixes json)  rotation + portrait layouts
   pinball-portrait/       portrait layout generator + overrides.json (without the big render folder)
   ES-DE/                  gamelists, collections, settings, custom systems (not themes/media)
-  .local/share/VPinballX/10.8/VPinballX.ini + Emulation/roms/vpinball/*.ini|*.vbs   Visual Pinball settings per table
+  .local/share/VPinballX/10.9/VPinballX.ini + Emulation/roms/vpinball/*.ini|*.vbs   Visual Pinball settings per table
   Steam Controller Configs (Steam Input per-game files)
   .config/unity3d/YARC/YARG/release/{profiles,settings.json}   YARG profiles and settings
   Applications/launch-yarg.sh, Games/GHWT/*.sh|*.py, Emulation/roms/steam/*.sh   launchers
@@ -36,7 +36,7 @@ add() { for p in "$@"; do [ -e "$H/$p" ] && echo "$p" >> "$LIST"; done; }
 add govee .config/systemd/user Emulation/tools/scripts Emulation/tools/portrait Emulation/tools/vpx-loudness.json \
     Emulation/tools/vpx-table-fixes.json Emulation/tools/trackball-profiles.json Emulation/tools/launchers \
     ES-DE/gamelists ES-DE/collections ES-DE/settings ES-DE/custom_systems \
-    .local/share/VPinballX/10.8/VPinballX.ini ".local/share/Steam/steamapps/common/Steam Controller Configs" \
+    .local/share/VPinballX/10.9/VPinballX.ini ".local/share/Steam/steamapps/common/Steam Controller Configs" \
     .config/unity3d/YARC/YARG/release/profiles .config/unity3d/YARC/YARG/release/settings.json \
     Applications/launch-yarg.sh Games/GHWT/launch-ghwt.sh Games/GHWT/launch-ghwtde.sh Games/GHWT/enforce-input.py \
     Games/GHWT/guitar-replug.sh .mame/cfg ".var/app/org.libretro.RetroArch/config/retroarch/config" \

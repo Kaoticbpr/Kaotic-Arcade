@@ -11,6 +11,10 @@ Copy the KaoticBPR button layout to your own Windows, Mac, Linux, Bazzite or Ste
 It is for the **MAX** only (3 buttons on each side, trackball, spinners, plunger), not the older Arcade2TV-XR.
 The green **Code → Download ZIP** button gets the whole repo, which you don't need for this.
 
+## Want the whole pinball arcade?
+The [X-Arcade PC arcade](profiles/xarcade-pc/) installs Visual Pinball and a game menu for you on **Bazzite** or **Windows 11**, and has a
+table installer. Its page explains [what each installer does](profiles/xarcade-pc/#what-each-installer-does) before you run anything.
+
 ## Profiles
 
 Each setup is a separate mod with its own folder under `profiles/`:
