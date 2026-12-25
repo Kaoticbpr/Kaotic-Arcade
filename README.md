@@ -19,6 +19,10 @@ table installer. Its page explains [what each installer does](profiles/xarcade-p
 Own Golden Tee LIVE but don't have Windows? [This extra kit](profiles/golden-tee-linux/) runs GTee Clubhouse 0.4 on Linux.
 **Nothing else here needs it**, and it includes no games. Tested with Golden Tee LIVE 2021 on one Bazzite PC so far.
 
+## Optional: TMNT pinball light show
+Own the TMNT pinball machine by Wonderland? [This light show](profiles/tmnt-pinball-lights/) replaces its idle light pattern with
+a 90s-style one, and can be undone. Unofficial, for game version v1.1.0 only. **Nothing else here needs it.**
+
 ## Profiles
 
 Each setup is a separate mod with its own folder under `profiles/`:
@@ -28,6 +32,7 @@ Each setup is a separate mod with its own folder under `profiles/`:
 | [`xarcade-max`](profiles/xarcade-max/) | **X-Arcade Arcade2TV-XR MAX controls** for any computer: one script, settings only |
 | [`xarcade-pc`](profiles/xarcade-pc/) | The rotating KaoticBPR arcade: X-Arcade Arcade2TV-XR MAX, Bazzite mini PC, ES-DE + VPX standalone, portrait pinball, WLED lights |
 | [`golden-tee-linux`](profiles/golden-tee-linux/) | Optional: Golden Tee LIVE on Linux through GTee Clubhouse, without Windows. Bring your own games |
+| [`tmnt-pinball-lights`](profiles/tmnt-pinball-lights/) | Optional: 90s-style idle light show for the TMNT pinball machine by Wonderland, installed from a Windows PC |
 | [`iconic-sf2-pi5`](profiles/iconic-sf2-pi5/) | Iconic Street Fighter II cabinet (Raspberry Pi 5), managed over SSH |
 | [`a1up-mvc2`](profiles/a1up-mvc2/) | Arcade1Up Marvel vs Capcom 2 / X-Men '97 cabinet expansion: extra games, two players, custom menu (Android, no root) |
 
