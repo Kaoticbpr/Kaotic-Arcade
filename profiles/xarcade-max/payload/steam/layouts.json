@@ -1,6 +1,6 @@
 {
  "_about": "Steam games that use a custom Steam Input layout on the KaoticBPR PC (MAX rear knob 3 = two Xbox 360 pads). The mapper prints these for the user to apply once per game.",
- "_todo": "The layout itself is templates/controller_xbox360_xarcade_6-8_button.vdf; the mapper copies it into Steam's controller_base/templates folder.",
+ "_todo": "The layouts themselves are templates/*.vdf; the mapper copies them into Steam's controller_base/templates folder.",
  "games": [
   {
    "appid": 1364780,
@@ -31,6 +31,12 @@
    "appid": 586200,
    "name": "Street Fighter 30th Anniversary Collection",
    "layout": "X-Arcade 6-8 Button"
+  },
+  {
+   "appid": null,
+   "name": "StarCraft: Remastered and StarCraft II",
+   "layout": "X-Arcade StarCraft",
+   "note": "rear right knob on 4, see STARCRAFT.md"
   }
  ]
 }

@@ -34,7 +34,7 @@ The **mode** is the knob position: the number on the rear **right** knob. Click 
 | Mode | Use it for |
 |---|---|
 | [**3**: 2-player arcade](#mode-3) | **Two players:** Steam games, ES-DE, RetroArch, MAME |
-| [**4**: 1-player pinball + twin stick](#mode-4) | **One player:** Steam games, ES-DE, RetroArch, MAME, twin-stick shooters<br>**Pinball games:** Pinball FX, Pinball FX Midnight, Pinball FX Classic, Zaccaria Pinball, Pinball Wicked, DEMON'S TILT, XENOTILT |
+| [**4**: 1-player pinball + twin stick](#mode-4) | **One player:** Steam games, ES-DE, RetroArch, MAME, twin-stick shooters<br>**Pinball games:** Pinball FX, Pinball FX Midnight, Pinball FX Classic, Zaccaria Pinball, Pinball Wicked, DEMON'S TILT, XENOTILT<br>**StarCraft: Remastered, StarCraft II:** [own layout and setup](STARCRAFT.md) |
 | [**5**: Visual Pinball](#mode-5) | Visual Pinball X |
 
 ### Mode 3
@@ -71,7 +71,7 @@ press 2P white.** This replaces purple mode on the older Arcade2TV-XR, but playe
 | RetroArch | X-Arcade controller profile, 16 trackball/spinner games (Tempest, Tron, Arkanoid, Centipede, Marble Madness...), 14 Dreamcast/Naomi/Atomiswave games (Marvel vs. Capcom 2, Guilty Gear, KOF XI, Power Stone...) |
 | RetroArch shortcuts (Linux) | Hold Select (middle side button; button 13 in mode 4) + Start = quit, + X = menu, + RB/LB = save/load |
 | MAME | Main button layout plus 19 games (Mortal Kombat 4, Tekken 1-3 and Tag, Soul Calibur, NFL Blitz...). Windows/macOS get the ones whose button numbers match there |
-| Steam | A "X-Arcade 6-8 Button" fighting-game layout (Street Fighter 6, Killer Instinct...): top row punches, middle row kicks. The script adds it; you pick it once per game under Controller → Templates |
+| Steam | A "X-Arcade 6-8 Button" fighting-game layout (Street Fighter 6, Killer Instinct...): top row punches, middle row kicks. The script adds it; you pick it once per game under Controller → Templates. Also a [StarCraft layout](STARCRAFT.md) (knob 4, trackball = mouse; new, not yet played on a MAX) |
 | ES-DE | Nothing needed on knob 3 |
 
 ## What has been tested

@@ -1,0 +1,445 @@
+"controller_mappings"
+{
+	"version"		"3"
+	"revision"		"1"
+	"title"		"X-Arcade StarCraft"
+	"description"		"MAX mode 4 (rear right knob on 4). Trackball = cursor, player 1 buttons = clicks and commands, player 2 stick = groups 1-4. Standard hotkeys."
+	"export_type"		"personal_local"
+	"controller_type"		"controller_xbox360"
+	"controller_caps"		"5785599"
+	"major_revision"		"0"
+	"minor_revision"		"0"
+	"Timestamp"		"1798192800"
+	"group"
+	{
+		"id"		"1"
+		"mode"		"trigger"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press B, Build, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+		"settings"
+		{
+			"output_trigger"		"0"
+		}
+	}
+	"group"
+	{
+		"id"		"2"
+		"mode"		"trigger"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press V, Advanced build, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+		"settings"
+		{
+			"output_trigger"		"0"
+		}
+	}
+	"group"
+	{
+		"id"		"3"
+		"mode"		"four_buttons"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"mouse_button LEFT, Select, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"button_b"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"mouse_button RIGHT, Move / order, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"button_x"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press A, Attack, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"button_y"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press S, Stop, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"4"
+		"mode"		"dpad"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"dpad_north"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press 1, Group 1, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_south"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press 3, Group 3, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_east"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press 2, Group 2, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_west"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press 4, Group 4, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press SPACE, Last alert, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+		"settings"
+		{
+			"requires_click"		"0"
+			"haptic_intensity_override"		"0"
+		}
+	}
+	"group"
+	{
+		"id"		"5"
+		"mode"		"dpad"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press H, Hold position, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+		"settings"
+		{
+			"requires_click"		"0"
+			"haptic_intensity_override"		"0"
+		}
+	}
+	"group"
+	{
+		"id"		"6"
+		"mode"		"dpad"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"dpad_north"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press UP_ARROW, Scroll up, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_south"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press DOWN_ARROW, Scroll down, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_east"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press RIGHT_ARROW, Scroll right, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_west"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press LEFT_ARROW, Scroll left, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+		"settings"
+		{
+			"requires_click"		"0"
+			"haptic_intensity_override"		"0"
+		}
+	}
+	"group"
+	{
+		"id"		"0"
+		"mode"		"switches"
+		"name"		""
+		"description"		""
+		"inputs"
+		{
+			"button_escape"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press F10, Game menu, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"button_menu"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press ESCAPE, Cancel, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"left_bumper"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press LEFT_SHIFT, Shift: queue / add, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"right_bumper"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+							"bindings"
+							{
+								"binding"		"key_press LEFT_CONTROL, Ctrl: set group, , "
+							}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+		}
+	}
+	"preset"
+	{
+		"id"		"0"
+		"name"		"Default"
+		"group_source_bindings"
+		{
+			"0"		"switch active"
+			"1"		"left_trigger active"
+			"2"		"right_trigger active"
+			"5"		"joystick active"
+			"4"		"right_joystick active"
+			"3"		"button_diamond active"
+			"6"		"dpad active"
+		}
+	}
+	"settings"
+	{
+	}
+}
+

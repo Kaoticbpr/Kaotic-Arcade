@@ -233,7 +233,9 @@ function Do-Steam {
     } else { Warn 'Steam not found (or use -SteamDir): layout template not added' }
     Info 'These games need the KaoticBPR layout. Pick it once per game (your current layouts are not touched):'
     Info 'Steam > the game > Controller icon > current layout > Templates > the name below > Apply.'
-    foreach ($g in $games) { Info "  - $($g.name)  (app $($g.appid)):  `"$($g.layout)`"" }
+    foreach ($g in $games) {
+        $where = if ($g.note) { $g.note } else { "app $($g.appid)" }
+        Info "  - $($g.name)  ($where):  `"$($g.layout)`"" }
 }
 
 # ------------------------------------------------------------------ main

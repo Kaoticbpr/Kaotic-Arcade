@@ -1,6 +1,6 @@
 {
  "_about": "KaoticBPR X-Arcade button mapping. Read by map_xarcade.py (Linux / SteamOS / Bazzite / macOS) and map-xarcade.ps1 (Windows). Templates use {pad1}/{pad2} for the VPX device ids and {A},{LB},{RY}... for button/axis numbers, which differ per OS (see 'buttons').",
- "kit_version": "0.3.0",
+ "kit_version": "0.4.0",
  "controller": {
   "name": "X-Arcade Arcade2TV-XR MAX",
   "_modes": "Rear RIGHT knob: 3 = 2-player XInput (Steam, ES-DE, RetroArch arcade games; shows up as two Xbox 360 pads 045e:028e), 5 = VPX mode (one joystick 32be:20a2 + trackball/spinner mouse 32be:2090). Rear LEFT knob: 2 = wired (USB audio for the shakers).",

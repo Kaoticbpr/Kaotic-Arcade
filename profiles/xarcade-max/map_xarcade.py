@@ -269,7 +269,8 @@ def do_steam(ch, args):
     info("These games need the KaoticBPR layout. Pick it once per game (your current layouts are not touched):")
     info("Steam > the game > Controller icon > current layout > Templates > the name below > Apply.")
     for g in games:
-        info(f"  - {g['name']}  (app {g['appid']}):  \"{g['layout']}\"")
+        where = g.get("note") or f"app {g['appid']}"
+        info(f"  - {g['name']}  ({where}):  \"{g['layout']}\"")
 
 
 # ------------------------------------------------------------------ main
