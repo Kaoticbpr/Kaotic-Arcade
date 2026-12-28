@@ -3,7 +3,7 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v2.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v3.zip)** · **[Read the game guide](Game-Guide.md)**
 
 ## What's new
 - **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
@@ -30,9 +30,8 @@ runs while it waits for a player:
 ## Before you start
 - **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
   your own risk, and it could affect your warranty and the support you get for your machine.
-- **It's a test version.** The game itself runs on one machine so far. The installer was tested on a simulated machine, and its
-  main steps on a real one, but nobody has done a full install or undo with this package on a real machine yet. If you try it,
-  please [tell us how it went](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
+- **It's a test version.** So far it has been installed, played and undone on one real machine, which kept its high scores and
+  settings. If you try it, please [tell us how it went](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
 - **It only works on game version v1.1.0.** The installer checks first and changes nothing if your version is different.
 - **The game is not included.** The zip holds only the changes, and adds them to the game already on your machine.
 
@@ -74,5 +73,6 @@ undo puts the original game back.
 
 ## Good to know
 - An official Wonderland update replaces Kaotic TMNT with the original game.
-- If it says the machine stopped answering over USB, unplug the cable, plug it back in, and run it again.
+- If it says the machine stopped answering over USB, unplug the cable, plug it back in, and run it again. If it keeps
+  happening, try another USB port or cable.
 - If the machine isn't back on its main menu a few minutes after installing, turn it off and on once.
