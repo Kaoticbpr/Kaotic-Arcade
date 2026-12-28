@@ -1,0 +1,241 @@
+# KAOTIC TMNT
+
+**Fan-made firmware for the Teenage Mutant Ninja Turtles: Battle in the Sewer pinball machine**
+Version: Kaotic TMNT v1.1.0 (built on Wonderland game version 1.1.0)
+
+**Hands on the flippers. Eyes on Shredder.**
+
+Start battles with your shots. Earn a reward from every turtle. Take on Bebop & Rocksteady in a brand new boss fight.
+
+> **Status:** test version. [Download and install it here](README.md).
+
+---
+
+## WHAT'S NEW
+
+| Feature | How to activate it | What you get |
+|---|---|---|
+| **Bebop & Rocksteady boss fight** | Hit both of their targets | 766,664 points or more for a win |
+| **4-Ball Battles** | Lock 4 balls with a trained turtle | A battle, without holding B |
+| **Turtle Rewards** | Fully train a turtle | Ball save, bonus points, an extra ball or double points (triple in level 3) |
+| **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
+| **1990s light show** | Leave the machine idle | A new light show |
+| **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
+
+---
+
+## BEBOP & ROCKSTEADY BOSS FIGHT
+
+They're back, they're together, and they share one health bar.
+
+### How to activate
+
+1. Hit the **Bebop** target once.
+2. Hit the **Rocksteady** target once.
+
+Hit them in either order, and take as long as you like between them. When both are hit, the screen says **"HIT THEM!"** and their battle music starts. Three seconds later, the 45-second clock starts.
+
+### How to win
+
+Empty all **6 blocks** of their health bar before time runs out.
+
+| Your shot | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| Bebop or Rocksteady target | 2 blocks | 2 blocks | 2 blocks |
+| Scoring hits anywhere else | 1 block every 6 hits | 1 block every 8 hits | 1 block every 10 hits |
+
+- **Three hits** on their targets win the fight in any level.
+- The hits that start the fight don't do any damage.
+- Hits during the 3-second intro do count.
+- Elsewhere on the playfield, at most one hit per second counts, even on the bumpers.
+
+### How to score
+
+| Award | Points |
+|---|---|
+| Each block | 44,444 |
+| All 6 blocks | 266,664 |
+| Beating them | 500,000 |
+| **Total for a win** | **766,664** |
+
+The targets and your other shots still score their normal points on top. Multipliers count too: a win at 2X is worth **1,533,328**. In level 3 the original game already doubles every score, so there you get that by default. With Raphael's 3X, a level 3 win is worth **2,299,992**.
+
+### Good to know
+
+- **Win:** both knockout videos play with your points on screen, then they wave the white flag.
+- **Time runs out:** "THEY GOT AWAY!" You keep the points for every block you took. Hit both targets again for another try.
+- **Lose your ball:** the fight ends. Hit both targets again for another try.
+- You can beat them **once per level**. Each player has their own fight.
+- The regular battles come first. If one starts, the boss fight ends.
+
+---
+
+## 4-BALL BATTLES
+
+No more taking a hand off the flippers to hold the B button.
+
+### How to activate
+
+Lock **4 balls**. What happens next depends on how far you've got:
+
+| Your progress | What the 4th ball starts |
+|---|---|
+| No turtle fully trained | 4-ball multiball |
+| At least 1 turtle fully trained, enemies left to beat | **Enemy battle** |
+| All enemies beaten, but not all 4 turtles trained | 4-ball multiball |
+| All enemies beaten and all 4 turtles trained | **Shredder battle** |
+| The same, in level 3 | **Super Shredder battle** |
+| Super Shredder already beaten | 4-ball multiball |
+
+If the turtle you're using isn't trained, the game picks one that is.
+
+### How to score
+
+The battles and the 4-ball multiball score just as they do in the original game. The multiball pays **4X** until you're down to one ball.
+
+### Good to know
+
+- When a battle is ready, the 4th ball starts the battle **instead of** the 4-ball multiball.
+- Want to release your balls early? Press **B 3 times quickly** with 1 to 3 balls locked, as before. Two balls play at 2X and three balls at 3X.
+- Holding **B** for 3 seconds still starts a battle too, as long as the turtle you're using is fully trained.
+
+---
+
+## TURTLE REWARDS
+
+Train a turtle, and that turtle helps you out.
+
+### How to activate
+
+**Fully train a turtle.** The reward starts right away, with a message and that turtle's color on screen.
+
+| Turtle | Reward | What it does |
+|---|---|---|
+| **Leonardo** | SAFE ON | All Safe lights stay on for **30 seconds** |
+| **Michelangelo** | BONUS | **+10,000** on every scoring hit for **30 seconds**, up to 500,000 |
+| **Donatello** | EXTRA BALL | An extra ball, or **250,000 points** if you already have the most balls allowed |
+| **Raphael** | 2X or 3X | **Double points** for **1 minute** in levels 1 and 2, **triple points** in level 3 |
+
+### Training, level by level
+
+- **Level 1:** each training shot needs 1 hit.
+- **Level 2:** training starts over, and each shot needs 4 hits.
+- **Level 3:** each turtle loses one finished training shot. Finish it again (4 hits) to earn the reward again.
+
+### Good to know
+
+- Each turtle gives its reward **once per level**, to each player.
+- The timers show below your score. They pause when nothing has been hit for 5 seconds.
+- You can have several rewards running at once.
+- Raphael pays 3X in level 3 because the original game already doubles every score there.
+- Raphael's multiplier doesn't add to others. The highest one counts.
+- Single awards of 1,000,000 points or more aren't changed by Raphael or Michelangelo.
+
+---
+
+## DONNY'S COMPUTER
+
+### How to activate
+
+Hit the **Donny's Computer** target. Every hit switches to the **next turtle that still needs training**, so you can choose who to train without reaching for the D-pad.
+
+| Turtles left to train | What a hit does |
+|---|---|
+| 2 or more | Switches to the next one, and skips any turtle that's fully trained |
+| Only 1 | Switches to that turtle, or stays if you're already using him |
+| None | Switches to the next turtle in order |
+
+### How to score
+
+The target scores the same as in the original game:
+
+| Donny's Computer | Points |
+|---|---|
+| Arrows light off | 4,444 |
+| Arrows light on | 44,444, plus 4X scoring for 10 seconds |
+
+### Good to know
+
+- During multiball it always scores 4,444, before the multiplier.
+- It never starts a battle, and it can't switch turtles during one.
+- Left and Right on the D-pad still reach **every** turtle, trained or not.
+
+---
+
+## LIGHT SHOW AND ATTRACT VIDEOS
+
+### 1990s light show
+
+Left-to-right fans, sweeping beams, rings, lane chases and full flashes, in the style of the classic 1990s machines. It starts by itself on the main menu and after a game ends. Lights left on from the last game are cleared first.
+
+### Your own attract videos
+
+Add your own **.mp4** videos with the installer (see below). They're shuffled in with the original, and each one plays once before any repeats. If a video won't play, the game skips it. With no extra videos, it works just like the original.
+
+Best format: 1024 x 600, H.264 video, AAC sound.
+
+---
+
+## STRATEGY TIPS
+
+1. **Train Raphael, then start the boss fight.** Win while his multiplier is running and you'll earn 1,533,328 in levels 1 and 2, or 2,299,992 in level 3.
+2. **Train Leonardo for a safer fight.** The Bebop and Rocksteady shots are easier to go for while Safe is on.
+3. **Aim for their targets.** Three good hits beat them. Without those, level 3 takes 60 hits elsewhere.
+4. **Use Donny's Computer to find your next turtle.** It takes you straight to one that still needs training.
+5. **Watch your 4th lock.** With a trained turtle and enemies left, it starts a battle. If you'd rather play multiball, press B 3 times with 2 or 3 balls locked.
+
+---
+
+## USE YOUR OWN MUSIC, PICTURES AND VIDEOS
+
+The boss fight comes with its own original song and pictures. You can swap them for your own, and add your own videos for when the machine waits for a player.
+
+### How to add them
+
+1. Put your files in the installer's **My files** folder:
+   - **Boss fight music:** one song (.mp3, .wav, .ogg or .m4a). It repeats until the fight is over.
+   - **Boss fight pictures:** any of the 7 pictures, named `ready`, `charge`, `scheme`, `laugh`, `hurt`, `win` and `beaten` (.jpg or .png, 1024 x 600).
+   - **Attract videos:** as many .mp4 videos as you like.
+2. Put the machine on its main menu and connect the USB cable.
+3. Double-click **2 - Add my music and videos**.
+
+Music, pictures and settings count from the next boss fight. **Remove my music and videos** brings the original song and pictures back. Only use files you're allowed to use.
+
+### Change the boss fight
+
+Change the numbers in **My files > Boss fight settings.txt**, then run **2 - Add my music and videos** again.
+
+| Setting | Normal | Allowed | What it changes |
+|---|---|---|---|
+| `seconds` | 45 | 10 to 300 | Length of the fight |
+| `target_blocks` | 2 | 1 to 6 | Blocks lost per target hit |
+| `other_shots_per_block` | 6,8,10 | 0 to 100 | Hits elsewhere per block (0 = only their targets count) |
+| `win_points` | 500000 | 0 to 5000000 | Bonus for beating them |
+| `ending_seconds` | 3 | 1 to 15 | How long the last picture stays up |
+| `music_volume` | 100 | 0 to 100 | Music volume |
+| `music_volume_under_sounds` | 60 | 0 to 100 | Music volume while videos, voices or effects play |
+
+One number sets all levels. Three numbers with commas set levels 1, 2 and 3.
+
+---
+
+## WHAT STAYS THE SAME
+
+- The training shots, the regular battles and their points
+- Extra balls at 1, 4, 8 and 12 million points, then every 8 million
+- The regular music, voices and videos
+- Your high scores and settings
+- The software on the two control boards. Only the game itself is changed.
+
+---
+
+## VERSION AND UPDATES
+
+- To check your version, go to **Settings > About Device**. It should say **Kaotic TMNT v1.1.0**.
+- An official Wonderland update replaces Kaotic TMNT with the original game.
+
+---
+
+## PLEASE NOTE
+
+Kaotic TMNT is an unofficial fan project. It isn't made, approved or supported by Wonderland Amusements or the owners of Teenage Mutant Ninja Turtles. Use it at your own risk. It could affect your warranty and the support you get for your machine.

@@ -1,0 +1,67 @@
+# Kaotic TMNT v1.1.0
+
+Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
+version **v1.1.0**.
+
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v2.zip)** · **[Read the game guide](Game-Guide.md)**
+
+## What's new
+- **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
+  pictures and an original boss song.
+- **4-ball battles:** lock 4 balls with a trained turtle to start a battle, without taking a hand off the flippers to hold B.
+- **Turtle rewards:** fully train a turtle for 30 seconds of Safe, bonus points, an extra ball or double points (triple in
+  level 3).
+- **Donny's Computer:** each hit switches to the next turtle that still needs training.
+- **90s-style light show** while the machine waits for a player.
+- **Your own files:** add your own boss song, pictures and attract videos.
+
+The regular battles, training shots, voices and music stay the same, and so do your high scores and settings.
+
+## Before you start
+- **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
+  your own risk, and it could affect your warranty and the support you get for your machine.
+- **It's a test version.** The game itself runs on one machine so far. The installer was tested on a simulated machine, and its
+  main steps on a real one, but nobody has done a full install or undo with this package on a real machine yet. If you try it,
+  please [tell us how it went](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
+- **It only works on game version v1.1.0.** The installer checks first and changes nothing if your version is different.
+- **The game is not included.** The zip holds only the changes, and adds them to the game already on your machine.
+
+## What you need
+- A Windows PC and a micro-USB **data** cable (not a charge-only cable).
+- The machine in developer mode (steps below).
+- Google's free [platform-tools for Windows](https://developer.android.com/tools/releases/platform-tools). Unzip it so the
+  `platform-tools` folder sits next to `1 - Install Kaotic TMNT.bat`.
+
+## Turn on developer mode
+1. On the main menu, open **Settings**, then **About Device**.
+2. Highlight **S/N** (the serial number). **Be careful: Factory Reset is on the same page.** Don't select it.
+3. Press **Left** on the D-pad, then **Right** on the D-pad, then the **A button 7 times**. Do the 7 presses quickly, within
+   about five seconds. If nothing happens, start again from Left.
+4. The machine restarts by itself, and developer mode is on.
+
+The same steps turn it off again, so only do this once.
+
+## Install
+1. Unzip the whole folder. Don't run it from inside the zip.
+2. Turn the machine on, wait for the main menu, and connect the USB cable.
+3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
+4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
+
+Already have our [90s light show](../tmnt-pinball-lights/)? Kaotic TMNT replaces it and has the light show built in.
+
+## Use your own music, pictures and videos (optional)
+1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many
+   .mp4 attract videos as you like. Each folder has a short note with the formats and names.
+2. Put the machine on the main menu and connect the USB cable.
+3. Double-click `2 - Add my music and videos.bat`.
+
+`My files\Boss fight settings.txt` makes the boss fight easier or harder. Only use files you're allowed to use.
+
+## Undo
+- `Undo - original game.bat` puts back the original game, which the installer saved on your machine (about 300 MB).
+- `Remove my music and videos.bat` removes the files you added, and brings the original boss song and pictures back.
+
+## Good to know
+- An official Wonderland update replaces Kaotic TMNT with the original game.
+- If it says the machine stopped answering over USB, unplug the cable, plug it back in, and run it again.
+- If the machine isn't back on its main menu a few minutes after installing, turn it off and on once.
