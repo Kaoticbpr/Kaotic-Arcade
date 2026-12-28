@@ -12,10 +12,20 @@ version **v1.1.0**.
 - **Turtle rewards:** fully train a turtle for 30 seconds of Safe, bonus points, an extra ball or double points (triple in
   level 3).
 - **Donny's Computer:** each hit switches to the next turtle that still needs training.
-- **90s-style light show** while the machine waits for a player.
+- **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
 The regular battles, training shots, voices and music stay the same, and so do your high scores and settings.
+
+## The 90s-style light show
+The light show is part of Kaotic TMNT, so there's nothing extra to download or install. It replaces the light pattern the machine
+runs while it waits for a player:
+
+- **What you see:** left-to-right fans, sweeping beams, rings, lane chases and full flashes, in the style of the classic 1990s
+  pinball machines.
+- **When it runs:** by itself, on the main menu and after a game ends. It stops when you start playing, so the lights in your game
+  work as usual.
+- **Clean start:** lights left on from your last game are cleared first.
 
 ## Before you start
 - **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
@@ -47,7 +57,8 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-Already have our [90s light show](../tmnt-pinball-lights/)? Kaotic TMNT replaces it and has the light show built in.
+Installed our older, separate light show before? Just install Kaotic TMNT over it. It includes a newer version of the show, and its
+undo puts the original game back.
 
 ## Use your own music, pictures and videos (optional)
 1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many

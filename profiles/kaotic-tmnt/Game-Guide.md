@@ -19,7 +19,7 @@ Start battles with your shots. Earn a reward from every turtle. Take on Bebop & 
 | **4-Ball Battles** | Lock 4 balls with a trained turtle | A battle, without holding B |
 | **Turtle Rewards** | Fully train a turtle | Ball save, bonus points, an extra ball or double points (triple in level 3) |
 | **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
-| **1990s light show** | Leave the machine idle | A new light show |
+| **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
 ---
@@ -166,7 +166,7 @@ The target scores the same as in the original game:
 
 ### 1990s light show
 
-Left-to-right fans, sweeping beams, rings, lane chases and full flashes, in the style of the classic 1990s machines. It starts by itself on the main menu and after a game ends. Lights left on from the last game are cleared first.
+Left-to-right fans, sweeping beams, rings, lane chases and full flashes, in the style of the classic 1990s machines. It's part of Kaotic TMNT, so there's nothing extra to install. It starts by itself on the main menu and after a game ends. Lights left on from the last game are cleared first.
 
 ### Your own attract videos
 
