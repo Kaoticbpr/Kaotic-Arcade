@@ -5,7 +5,7 @@ Version: Kaotic TMNT v1.1.0 (built on Wonderland game version 1.1.0)
 
 **Hands on the flippers. Eyes on Shredder.**
 
-Start battles with your shots. Earn a reward from every turtle. Take on Bebop & Rocksteady in a brand new boss fight.
+Start battles with your shots. Earn your ball saves. Get a reward from every turtle. Take on Bebop & Rocksteady in a brand new boss fight.
 
 > **Status:** test version. [Download and install it here](README.md).
 
@@ -17,8 +17,10 @@ Start battles with your shots. Earn a reward from every turtle. Take on Bebop & 
 |---|---|---|
 | **Bebop & Rocksteady boss fight** | Hit both of their targets | 766,664 points or more for a win |
 | **4-Ball Battles** | Lock 4 balls with a trained turtle | A battle, without holding B |
+| **Ball saves you earn** | Roll through both inlanes | Your side saves back, and after more trips the middle save too |
 | **Turtle Rewards** | Fully train a turtle | Ball save, bonus points, an extra ball or double points (triple in level 3) |
 | **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
+| **Smarter B button** | Hold B for 3 seconds | A battle, with a trained turtle picked for you |
 | **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
@@ -97,7 +99,35 @@ The battles and the 4-ball multiball score just as they do in the original game.
 
 - When a battle is ready, the 4th ball starts the battle **instead of** the 4-ball multiball.
 - Want to release your balls early? Press **B 3 times quickly** with 1 to 3 balls locked, as before. Two balls play at 2X and three balls at 3X.
-- Holding **B** for 3 seconds still starts a battle too, as long as the turtle you're using is fully trained.
+- Don't want to wait for 4 locks? Hold **B** for 3 seconds to start an enemy battle during regular play (not multiball), as long as one turtle is fully trained. If you're using one that isn't, the game switches to the next trained turtle first.
+- Holding B starts the Shredder battle too, once all enemies are beaten and all 4 turtles are trained.
+
+---
+
+## BALL SAVES (SAFE)
+
+The original Safe lights go on and off on a timer. Now you earn them.
+
+### How to activate
+
+| Safe light | When it's on | How to relight it |
+|---|---|---|
+| **Sides** | From the start of every ball, until one of them saves a ball | Roll through **both inlanes** once |
+| **Middle** | On every new ball, until **15 seconds** after your first hit | Roll through **both inlanes** 2 times. After that it takes 3, then 4, then 5 times. |
+
+Left and right count in any order. An inlane light blinks while you still need it, and stays on once you've rolled through it.
+
+### Multiball and battles
+
+All Safe lights come on for **10 seconds** when the gate opens and the balls drop into play.
+
+### Good to know
+
+- The lights **blink for the last 4 seconds** before a timed save runs out.
+- The two side lights work as a pair. When one of them saves a ball, both go off.
+- A middle save you've earned stays on until it saves a ball, even into your next ball. Your inlane count carries over too.
+- After a side or middle save, the ball is launched again without the 15-second middle save.
+- Each player has their own Safe lights.
 
 ---
 
@@ -111,7 +141,7 @@ Train a turtle, and that turtle helps you out.
 
 | Turtle | Reward | What it does |
 |---|---|---|
-| **Leonardo** | SAFE ON | All Safe lights stay on for **30 seconds** |
+| **Leonardo** | SAFE ON | All Safe lights come on for **30 seconds** |
 | **Michelangelo** | BONUS | **+10,000** on every scoring hit for **30 seconds**, up to 500,000 |
 | **Donatello** | EXTRA BALL | An extra ball, or **250,000 points** if you already have the most balls allowed |
 | **Raphael** | 2X or 3X | **Double points** for **1 minute** in levels 1 and 2, **triple points** in level 3 |
@@ -182,7 +212,8 @@ Best format: 1024 x 600, H.264 video, AAC sound.
 2. **Train Leonardo for a safer fight.** The Bebop and Rocksteady shots are easier to go for while Safe is on.
 3. **Aim for their targets.** Three good hits beat them. Without those, level 3 takes 60 hits elsewhere.
 4. **Use Donny's Computer to find your next turtle.** It takes you straight to one that still needs training.
-5. **Watch your 4th lock.** With a trained turtle and enemies left, it starts a battle. If you'd rather play multiball, press B 3 times with 2 or 3 balls locked.
+5. **Use the inlanes.** One trip through both brings your side saves back. Keep going to light the middle.
+6. **Watch your 4th lock.** With a trained turtle and enemies left, it starts a battle. If you'd rather play multiball, press B 3 times with 2 or 3 balls locked.
 
 ---
 

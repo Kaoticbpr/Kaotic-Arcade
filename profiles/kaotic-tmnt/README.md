@@ -3,15 +3,18 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v3.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v4.zip)** · **[Read the game guide](Game-Guide.md)**
 
 ## What's new
 - **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
   pictures and an original boss song.
 - **4-ball battles:** lock 4 balls with a trained turtle to start a battle, without taking a hand off the flippers to hold B.
+- **Ball saves you earn:** no more on/off timer. Roll through both inlanes to relight the side saves, and keep going to light the
+  middle one. All of them are on for the first 10 seconds of multiball and battles.
 - **Turtle rewards:** fully train a turtle for 30 seconds of Safe, bonus points, an extra ball or double points (triple in
   level 3).
 - **Donny's Computer:** each hit switches to the next turtle that still needs training.
+- **Smarter B button:** holding B still starts a battle, and now picks a trained turtle for you.
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
@@ -56,8 +59,8 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-Installed our older, separate light show before? Just install Kaotic TMNT over it. It includes a newer version of the show, and its
-undo puts the original game back.
+**Updating?** If you have an older Kaotic TMNT, or our old separate light show, just install this one over it. Your scores, settings
+and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)
 1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many
