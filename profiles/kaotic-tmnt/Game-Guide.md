@@ -21,6 +21,7 @@ Start battles with your shots. Earn your ball saves. Get a reward from every tur
 | **Turtle Rewards** | Fully train a turtle | Ball save, bonus points, an extra ball or double points (triple in level 3) |
 | **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
 | **Smarter B button** | Hold B for 3 seconds | A battle, with a trained turtle picked for you |
+| **High score names with the flippers** | Make the high score list | Pick letters with the flippers instead of the D-pad |
 | **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
@@ -189,6 +190,36 @@ The target scores the same as in the original game:
 - During multiball it always scores 4,444, before the multiplier.
 - It never starts a battle, and it can't switch turtles during one.
 - Left and Right on the D-pad still reach **every** turtle, trained or not.
+
+---
+
+## HIGH SCORE NAMES WITH THE FLIPPERS
+
+Enter your name the way you would on a classic pinball machine.
+
+### How to activate
+
+Make the high score list. The name screen opens by itself after the game.
+
+### How to enter your name
+
+| Button | What it does |
+|---|---|
+| **Left or right flipper, tap** | Moves one letter back or forward |
+| **Left or right flipper, hold** | Scrolls through the letters until you let go |
+| **A** | Enters the letter and moves to the next box |
+| **B** | Takes back the last letter |
+| **END, then A** | Saves your name |
+
+You can use A to Z, 0 to 9 and a space, up to 6 characters.
+
+### Good to know
+
+- **Short name?** Go to **END** as soon as you're done. It's one tap left of the A.
+- After 6 letters, END comes up by itself. Press A to save.
+- **One player:** the last name used is offered first. Press **A** to save it again, or tap a flipper to enter a new one.
+- The D-pad works too: Up and Down change the letter, Right enters it and Left goes back.
+- Very fast taps can skip or repeat a letter. Tap at a normal speed, or hold the flipper.
 
 ---
 

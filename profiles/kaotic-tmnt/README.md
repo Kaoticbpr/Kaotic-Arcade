@@ -3,7 +3,7 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v4.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v5.zip)** · **[Read the game guide](Game-Guide.md)**
 
 ## What's new
 - **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
@@ -15,6 +15,8 @@ version **v1.1.0**.
   level 3).
 - **Donny's Computer:** each hit switches to the next turtle that still needs training.
 - **Smarter B button:** holding B still starts a battle, and now picks a trained turtle for you.
+- **High score names with the flippers** (new in v5): tap a flipper for the next letter or hold it to scroll. A enters the letter,
+  B goes back, and END saves your name. The D-pad still works too.
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
@@ -59,7 +61,7 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT, or our old separate light show, just install this one over it. Your scores, settings
+**Updating?** If you have an older Kaotic TMNT (such as v4), or our old separate light show, just install this one over it. Your scores, settings
 and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)
