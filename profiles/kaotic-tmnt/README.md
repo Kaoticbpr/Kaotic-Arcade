@@ -31,6 +31,7 @@ runs while it waits for a player:
 - **When it runs:** by itself, on the main menu and after a game ends. It stops when you start playing, so the lights in your game
   work as usual.
 - **Clean start:** lights left on from your last game are cleared first.
+- **Only want the lights?** There's a [separate installer](../tmnt-light-show/) that keeps the stock game and adds just the light show.
 
 ## Before you start
 - **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
@@ -61,8 +62,10 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT (such as v4), or our old separate light show, just install this one over it. Your scores, settings
+**Updating?** If you have an older Kaotic TMNT (such as v4), or the first version of our light show, just install this one over it. Your scores, settings
 and added files stay, and undo still puts the original game back.
+
+**Have the [light show only](../tmnt-light-show/) v2?** Run its undo file first, then install Kaotic TMNT.
 
 ## Use your own music, pictures and videos (optional)
 1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many

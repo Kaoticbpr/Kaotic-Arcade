@@ -27,6 +27,9 @@ needs it.**
 **The 90s-style light show is included.** While the machine waits for a player, the playfield lights run fans, sweeping beams, rings,
 lane chases and full flashes, like the classic 1990s machines. It's one download and one install.
 
+**Want the stock game and only the light show?** Get the [90s light show only](profiles/tmnt-light-show/) instead. Wonderland's rules,
+sounds, scores and settings stay as they are.
+
 ## Profiles
 
 Each setup is a separate mod with its own folder under `profiles/`:
@@ -37,6 +40,7 @@ Each setup is a separate mod with its own folder under `profiles/`:
 | [`xarcade-pc`](profiles/xarcade-pc/) | The rotating KaoticBPR arcade: X-Arcade Arcade2TV-XR MAX, Bazzite mini PC, ES-DE + VPX standalone, portrait pinball, WLED lights |
 | [`golden-tee-linux`](profiles/golden-tee-linux/) | Optional: Golden Tee LIVE on Linux through GTee Clubhouse, without Windows. Bring your own games |
 | [`kaotic-tmnt`](profiles/kaotic-tmnt/) | Optional: fan-made firmware for the TMNT pinball machine by Wonderland, with a 90s-style light show included, installed from a Windows PC |
+| [`tmnt-light-show`](profiles/tmnt-light-show/) | Optional: only the 90s-style light show for the TMNT pinball machine by Wonderland. The game itself stays stock |
 | [`iconic-sf2-pi5`](profiles/iconic-sf2-pi5/) | Iconic Street Fighter II cabinet (Raspberry Pi 5), managed over SSH |
 | [`a1up-mvc2`](profiles/a1up-mvc2/) | Arcade1Up Marvel vs Capcom 2 / X-Men '97 cabinet expansion: extra games, two players, custom menu (Android, no root) |
 
