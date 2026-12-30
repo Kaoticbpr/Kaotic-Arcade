@@ -3,7 +3,10 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v6.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v7.zip)** · **[Read the game guide](Game-Guide.md)**
+
+> **Online leaderboards:** Kaotic TMNT is custom firmware, so it does **not** post scores to the online leaderboards. Only official
+> Wonderland firmware can post to the online leaderboards. [More about this](#your-scores-stay-local-new-in-v7)
 
 ## What's new
 - **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
@@ -17,17 +20,24 @@ version **v1.1.0**.
 - **Smarter B button:** holding B still starts a battle, and now picks a trained turtle for you.
 - **High score names with the flippers:** tap a flipper for the next letter or hold it to scroll. A enters the letter,
   B goes back, and END saves your name. The D-pad still works too.
+- **Local scores only:** your scores stay on your machine and never go to
+  [Wonderland's online leaderboards](#your-scores-stay-local-new-in-v7).
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
 The regular battles, training shots, voices and music stay the same, and so do your high scores and settings.
 
-## Installer v6
-The game is the same as in v5, so you don't need to update if yours works. The installer got safer:
-- The boss fight pictures and song are copied before the game, so a pulled cable can't leave you with an empty boss fight.
-- `Remove my music and videos.bat` could leave the boss fight without pictures if it was interrupted. That's fixed.
+## Your scores stay local (new in v7)
+Kaotic TMNT is custom firmware with its own rules and points, so it doesn't post to Wonderland's online leaderboards. Only official
+Wonderland firmware can do that. **From installer v7 on, scores are saved on your machine only.** The part of the game that sends
+scores online has been taken out.
 
-These installer changes have only been tested on a PC so far, not on a real machine.
+- **Please update if you have v6 or older.** Those versions still sent your scores online, like the stock game does, if the machine
+  was online and signed in to a Wonderland account.
+- Your high scores on the machine work as before, and you can still look at the online leaderboards.
+- **Want to post a score online?** Use the official firmware: `Undo - original game.bat` puts the original game back.
+
+Nothing else in the game changed since v5. This version has only been tested on a PC so far, not on a real machine.
 
 ## The 90s-style light show
 The light show is part of Kaotic TMNT, so there's nothing extra to download or install. It replaces the light pattern the machine
@@ -69,7 +79,7 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT (such as v4), or our [light show only](../tmnt-light-show/), just install this one over it. Your
+**Updating?** If you have an older Kaotic TMNT (such as v6), or our [light show only](../tmnt-light-show/), just install this one over it. Your
 scores, settings and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)

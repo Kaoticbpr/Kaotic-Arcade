@@ -22,6 +22,7 @@ Start battles with your shots. Earn your ball saves. Get a reward from every tur
 | **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
 | **Smarter B button** | Hold B for 3 seconds | A battle, with a trained turtle picked for you |
 | **High score names with the flippers** | Make the high score list | Pick letters with the flippers instead of the D-pad |
+| **Local scores only** | Always on | Your scores stay on your machine and never go to Wonderland's online leaderboards |
 | **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
@@ -220,6 +221,12 @@ You can use A to Z, 0 to 9 and a space, up to 6 characters.
 - **One player:** the last name used is offered first. Press **A** to save it again, or tap a flipper to enter a new one.
 - The D-pad works too: Up and Down change the letter, Right enters it and Left goes back.
 - Very fast taps can skip or repeat a letter. Tap at a normal speed, or hold the flipper.
+
+### Local scores only
+
+Kaotic TMNT has its own rules and points, so its scores don't belong on Wonderland's online leaderboards. They're saved on your machine and never uploaded, even if you're signed in to your Wonderland account. You can still look at the online leaderboards.
+
+Want to post a score online? Put the original game back with **Undo - original game.bat** and play on the official firmware.
 
 ---
 

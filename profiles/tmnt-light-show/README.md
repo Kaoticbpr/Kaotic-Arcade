@@ -18,6 +18,7 @@ Battle in the Sewer** pinball machine by Wonderland (game version **v1.1.0**): t
 |---|---|---|
 | 90s-style light show | Yes | Yes, included |
 | Rules and modes | Wonderland's stock game | New rules, rewards and a boss fight |
+| Wonderland's online leaderboards | Works as stock | Scores stay on your machine |
 | Can be undone | Yes | Yes |
 
 You only need one of the two.
