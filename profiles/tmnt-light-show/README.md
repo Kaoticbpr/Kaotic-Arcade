@@ -58,7 +58,7 @@ The same steps turn it off again, so only do this once.
 ## Switching between the two
 - **From Kaotic TMNT to this:** install this over it. That takes away the Kaotic rules and modes and leaves the stock game with the
   light show. If it says your version is unknown, run Kaotic TMNT's own undo file first.
-- **From this to Kaotic TMNT:** run `Undo - original lights.bat` first, then install Kaotic TMNT.
+- **From this to Kaotic TMNT:** just install Kaotic TMNT (installer v6 or newer) over it.
 
 ## Undo
 Double-click `Undo - original lights.bat`. It puts back the original game, which the installer saved on your machine (about 300 MB).

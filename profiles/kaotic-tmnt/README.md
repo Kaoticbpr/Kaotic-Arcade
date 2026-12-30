@@ -3,7 +3,7 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v5.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v6.zip)** · **[Read the game guide](Game-Guide.md)**
 
 ## What's new
 - **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
@@ -15,12 +15,19 @@ version **v1.1.0**.
   level 3).
 - **Donny's Computer:** each hit switches to the next turtle that still needs training.
 - **Smarter B button:** holding B still starts a battle, and now picks a trained turtle for you.
-- **High score names with the flippers** (new in v5): tap a flipper for the next letter or hold it to scroll. A enters the letter,
+- **High score names with the flippers:** tap a flipper for the next letter or hold it to scroll. A enters the letter,
   B goes back, and END saves your name. The D-pad still works too.
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
 The regular battles, training shots, voices and music stay the same, and so do your high scores and settings.
+
+## Installer v6
+The game is the same as in v5, so you don't need to update if yours works. The installer got safer:
+- The boss fight pictures and song are copied before the game, so a pulled cable can't leave you with an empty boss fight.
+- `Remove my music and videos.bat` could leave the boss fight without pictures if it was interrupted. That's fixed.
+
+These installer changes have only been tested on a PC so far, not on a real machine.
 
 ## The 90s-style light show
 The light show is part of Kaotic TMNT, so there's nothing extra to download or install. It replaces the light pattern the machine
@@ -62,10 +69,8 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT (such as v4), or the first version of our light show, just install this one over it. Your scores, settings
-and added files stay, and undo still puts the original game back.
-
-**Have the [light show only](../tmnt-light-show/) v2?** Run its undo file first, then install Kaotic TMNT.
+**Updating?** If you have an older Kaotic TMNT (such as v4), or our [light show only](../tmnt-light-show/), just install this one over it. Your
+scores, settings and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)
 1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many
@@ -78,9 +83,12 @@ and added files stay, and undo still puts the original game back.
 ## Undo
 - `Undo - original game.bat` puts back the original game, which the installer saved on your machine (about 300 MB).
 - `Remove my music and videos.bat` removes the files you added, and brings the original boss song and pictures back.
+  Leave the cable in until it says Finished.
 
 ## Good to know
 - An official Wonderland update replaces Kaotic TMNT with the original game.
 - If it says the machine stopped answering over USB, unplug the cable, plug it back in, and run it again. If it keeps
   happening, try another USB port or cable.
+- **Does the Bebop & Rocksteady fight show only the ooze bar, and no characters?** Then its pictures are missing. Run
+  `1 - Install Kaotic TMNT.bat` again and type **YES**. It adds only what's missing.
 - If the machine isn't back on its main menu a few minutes after installing, turn it off and on once.
