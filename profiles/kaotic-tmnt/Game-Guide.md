@@ -5,7 +5,7 @@ Version: Kaotic TMNT v1.1.0 (built on Wonderland game version 1.1.0)
 
 **Hands on the flippers. Eyes on Shredder.**
 
-Start battles with your shots. Earn your ball saves. Get a reward from every turtle. Take on Bebop & Rocksteady in a brand new boss fight.
+Go Sewer Surfin' for a million points. Take on Bebop & Rocksteady in a brand new boss fight. Get a reward and a battle from every turtle you train. Earn your ball saves.
 
 > **Status:** test version. [Download and install it here](README.md).
 
@@ -16,13 +16,17 @@ Start battles with your shots. Earn your ball saves. Get a reward from every tur
 | Feature | How to activate it | What you get |
 |---|---|---|
 | **Bebop & Rocksteady boss fight** | Hit both of their targets | 766,664 points or more for a win |
-| **4-Ball Battles** | Lock 4 balls with a trained turtle | A battle, without holding B |
+| **Sewer Surfin'** | Make ramps to spell S-U-R-F | 1,000,000 points for both ramps twice in 30 seconds |
+| **Training battles** | Fully train a turtle | An enemy battle that starts by itself |
+| **4-Ball Battles** | Lock 4 balls with a trained turtle | A battle, without holding B. This is how you get to Shredder. |
 | **Ball saves you earn** | Roll through both inlanes | Your side saves back, and after more trips the middle save too |
 | **Turtle Rewards** | Fully train a turtle | Ball save, bonus points, an extra ball or double points (triple in level 3) |
 | **Donny's Computer** | Hit the target | Switches to the next turtle that still needs training |
+| **New extra ball rule** | Donatello, 4 million points, or beat Shredder in level 1 | One extra ball each |
 | **Smarter B button** | Hold B for 3 seconds | A battle, with a trained turtle picked for you |
 | **High score names with the flippers** | Make the high score list | Pick letters with the flippers instead of the D-pad |
 | **Local scores only** | Always on | Your scores stay on your machine and never go to Wonderland's online leaderboards |
+| **Saved balls stay saved** | Always on | A saved ball no longer counts as lost, which could end your game |
 | **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
@@ -71,6 +75,50 @@ The targets and your other shots still score their normal points on top. Multipl
 - **Lose your ball:** the fight ends. Hit both targets again for another try.
 - You can beat them **once per level**. Each player has their own fight.
 - The regular battles come first. If one starts, the boss fight ends.
+
+---
+
+## SEWER SURFIN'
+
+Catch the wave, dude. Four ramps, 30 seconds, one million points.
+
+### How to activate
+
+Every ramp you make lights a letter of **S-U-R-F**. Either ramp counts: the **Skate Ramp** or the **Pizza Run**. The sign at the bottom left of the screen shows your letters. The 4th letter starts the mode.
+
+### How to win
+
+Make **both ramps 2 times each** before the 30 seconds run out, in any order. The Skate Ramp collects skateboards, and the Pizza Run collects pizza slices.
+
+### How to score
+
+| Award | Points |
+|---|---|
+| Making all 4 ramps in time | **1,000,000** (2,000,000 in level 3, where the original game doubles every score) |
+
+Your shots still score their normal points on top.
+
+### Good to know
+
+- Your letters stay lit from ball to ball, and each player has their own.
+- The clock starts after the title screen. It waits while a ball sits in the plunger lane.
+- **Time runs out:** "WIPEOUT!" Spell S-U-R-F again for another try.
+- **Lose your ball:** the mode ends. Spell S-U-R-F again for another try.
+- You can win it **once per level**. After that, all four letters stay lit until the next level.
+- Battles, the boss fight and multiball come first. Ramps don't light letters while one of them is running.
+- The S-U-R-F sign takes the place of the high score box.
+
+---
+
+## BATTLES AFTER TRAINING
+
+Every turtle you fully train starts an **enemy battle** by itself. That gives you four chances to beat all the enemies before you face Shredder.
+
+### Good to know
+
+- The battle waits for the turtle's reward message, and for multiball, the boss fight or Sewer Surfin' to end. If your ball drains first, it starts on your next ball.
+- Once all enemies are beaten, training a turtle doesn't start a battle anymore. Beaten enemies stay beaten in levels 2 and 3.
+- **Shredder never starts this way.** He takes 4 locked balls, or holding B.
 
 ---
 
@@ -145,7 +193,7 @@ Train a turtle, and that turtle helps you out.
 |---|---|---|
 | **Leonardo** | SAFE ON | All Safe lights come on for **30 seconds** |
 | **Michelangelo** | BONUS | **+10,000** on every scoring hit for **30 seconds**, up to 500,000 |
-| **Donatello** | EXTRA BALL | An extra ball, or **250,000 points** if you already have the most balls allowed |
+| **Donatello** | EXTRA BALL | An extra ball the first time in each game. After that, or if you already have the most balls allowed, **250,000 points** |
 | **Raphael** | 2X or 3X | **Double points** for **1 minute** in levels 1 and 2, **triple points** in level 3 |
 
 ### Training, level by level
@@ -162,6 +210,23 @@ Train a turtle, and that turtle helps you out.
 - Raphael pays 3X in level 3 because the original game already doubles every score there.
 - Raphael's multiplier doesn't add to others. The highest one counts.
 - Single awards of 1,000,000 points or more aren't changed by Raphael or Michelangelo.
+
+---
+
+## EXTRA BALLS
+
+There are three ways to earn one. Each works **once per game** for each player.
+
+| How to earn it | When you get it |
+|---|---|
+| Fully train **Donatello** | Right away |
+| Reach **4,000,000 points** | Right away |
+| Beat **Shredder** in level 1 | When level 2 starts |
+
+- The original game's extra balls at 1, 8 and 12 million points, and every 8 million after that, are gone.
+- Completing the City Mission now pays **250,000 points** instead of an extra ball.
+- If you already have the most balls allowed, an extra ball pays 250,000 points too.
+- The free **NEW BALL** launches stay as they were.
 
 ---
 
@@ -251,24 +316,26 @@ Best format: 1024 x 600, H.264 video, AAC sound.
 3. **Aim for their targets.** Three good hits beat them. Without those, level 3 takes 60 hits elsewhere.
 4. **Use Donny's Computer to find your next turtle.** It takes you straight to one that still needs training.
 5. **Use the inlanes.** One trip through both brings your side saves back. Keep going to light the middle.
-6. **Watch your 4th lock.** With a trained turtle and enemies left, it starts a battle. If you'd rather play multiball, press B 3 times with 2 or 3 balls locked.
+6. **Save your last ramp.** With S-U-R lit, the next ramp starts Sewer Surfin'. Make it with a fresh ball and a Safe light on.
+7. **Watch your 4th lock.** With a trained turtle and enemies left, it starts a battle. If you'd rather play multiball, press B 3 times with 2 or 3 balls locked.
 
 ---
 
 ## USE YOUR OWN MUSIC, PICTURES AND VIDEOS
 
-The boss fight comes with its own original song and pictures. You can swap them for your own, and add your own videos for when the machine waits for a player.
+The boss fight comes with its own original song and pictures. You can swap them for your own, give Sewer Surfin' a song, and add your own videos for when the machine waits for a player.
 
 ### How to add them
 
 1. Put your files in the installer's **My files** folder:
    - **Boss fight music:** one song (.mp3, .wav, .ogg or .m4a). It repeats until the fight is over.
    - **Boss fight pictures:** any of the 7 pictures, named `ready`, `charge`, `scheme`, `laugh`, `hurt`, `win` and `beaten` (.jpg or .png, 1024 x 600).
+   - **Sewer Surfin music:** one song for Sewer Surfin' (same formats). Without one, the game's own music plays.
    - **Attract videos:** as many .mp4 videos as you like.
 2. Put the machine on its main menu and connect the USB cable.
 3. Double-click **2 - Add my music and videos**.
 
-Music, pictures and settings count from the next boss fight. **Remove my music and videos** brings the original song and pictures back. Only use files you're allowed to use.
+Music, pictures and settings count from the next time the mode starts. **Remove my music and videos** brings the installer's own song and pictures back. Only use files you're allowed to use.
 
 ### Change the boss fight
 
@@ -291,7 +358,6 @@ One number sets all levels. Three numbers with commas set levels 1, 2 and 3.
 ## WHAT STAYS THE SAME
 
 - The training shots, the regular battles and their points
-- Extra balls at 1, 4, 8 and 12 million points, then every 8 million
 - The regular music, voices and videos
 - Your high scores and settings
 - The software on the two control boards. Only the game itself is changed.

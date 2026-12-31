@@ -3,15 +3,26 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 7 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v7.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 10 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v8.zip)** · **[Read the game guide](Game-Guide.md)**
 
 > **Online leaderboards:** Kaotic TMNT is custom firmware, so it does **not** post scores to the online leaderboards. Only official
-> Wonderland firmware can post to the online leaderboards. [More about this](#your-scores-stay-local-new-in-v7)
+> Wonderland firmware can post to the online leaderboards. [More about this](#your-scores-stay-local)
 
-## What's new
-- **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45 seconds. It has its own
-  pictures and an original boss song.
-- **4-ball battles:** lock 4 balls with a trained turtle to start a battle, without taking a hand off the flippers to hold B.
+## New in installer v8
+- **Sewer Surfin':** make ramps to spell **S-U-R-F**. Then make both ramps twice in 30 seconds for **1,000,000 points**.
+- **Battles start by themselves:** every turtle you fully train starts an enemy battle, so you get four chances to beat all the
+  enemies. Shredder still takes 4 locked balls.
+- **Extra balls you earn:** one each for fully training Donatello, reaching 4 million points and beating Shredder in level 1.
+- **Saved balls stay saved:** fixes a bug where a saved ball could count as lost, which could even end the game.
+- **New pictures** for the Bebop & Rocksteady boss fight, with lettering that matches the machine.
+
+This exact game is installed on one real machine and starts up without problems. The new pictures and the saved-ball fix have only
+been tested in simulated games so far, so please [tell us how it goes](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
+
+## Everything it adds
+- **Sewer Surfin'** and the **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45
+  seconds. The boss fight has an original song.
+- **Battles without holding B:** they start when you fully train a turtle, or when you lock 4 balls with a trained turtle.
 - **Ball saves you earn:** no more on/off timer. Roll through both inlanes to relight the side saves, and keep going to light the
   middle one. All of them are on for the first 10 seconds of multiball and battles.
 - **Turtle rewards:** fully train a turtle for 30 seconds of Safe, bonus points, an extra ball or double points (triple in
@@ -21,13 +32,13 @@ version **v1.1.0**.
 - **High score names with the flippers:** tap a flipper for the next letter or hold it to scroll. A enters the letter,
   B goes back, and END saves your name. The D-pad still works too.
 - **Local scores only:** your scores stay on your machine and never go to
-  [Wonderland's online leaderboards](#your-scores-stay-local-new-in-v7).
+  [Wonderland's online leaderboards](#your-scores-stay-local).
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
-The regular battles, training shots, voices and music stay the same, and so do your high scores and settings.
+The regular battles themselves, the training shots, voices and music stay the same, and so do your high scores and settings.
 
-## Your scores stay local (new in v7)
+## Your scores stay local
 Kaotic TMNT is custom firmware with its own rules and points, so it doesn't post to Wonderland's online leaderboards. Only official
 Wonderland firmware can do that. **From installer v7 on, scores are saved on your machine only.** The part of the game that sends
 scores online has been taken out.
@@ -36,8 +47,6 @@ scores online has been taken out.
   was online and signed in to a Wonderland account.
 - Your high scores on the machine work as before, and you can still look at the online leaderboards.
 - **Want to post a score online?** Use the official firmware: `Undo - original game.bat` puts the original game back.
-
-Nothing else in the game changed since v5. This version has only been tested on a PC so far, not on a real machine.
 
 ## The 90s-style light show
 The light show is part of Kaotic TMNT, so there's nothing extra to download or install. It replaces the light pattern the machine
@@ -79,12 +88,12 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT (such as v6), or our [light show only](../tmnt-light-show/), just install this one over it. Your
+**Updating?** If you have an older Kaotic TMNT (such as v7), or our [light show only](../tmnt-light-show/), just install this one over it. Your
 scores, settings and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)
-1. Put your files in the installer's `My files` folder: one song for the boss fight, any of the 7 boss pictures, and as many
-   .mp4 attract videos as you like. Each folder has a short note with the formats and names.
+1. Put your files in the installer's `My files` folder: one song for the boss fight, one for Sewer Surfin', any of the 7 boss
+   pictures, and as many .mp4 attract videos as you like. Without its own song, Sewer Surfin' plays the game's music. Each folder has a short note with the formats and names.
 2. Put the machine on the main menu and connect the USB cable.
 3. Double-click `2 - Add my music and videos.bat`.
 
@@ -99,6 +108,6 @@ scores, settings and added files stay, and undo still puts the original game bac
 - An official Wonderland update replaces Kaotic TMNT with the original game.
 - If it says the machine stopped answering over USB, unplug the cable, plug it back in, and run it again. If it keeps
   happening, try another USB port or cable.
-- **Does the Bebop & Rocksteady fight show only the ooze bar, and no characters?** Then its pictures are missing. Run
-  `1 - Install Kaotic TMNT.bat` again and type **YES**. It adds only what's missing.
+- **Does the Bebop & Rocksteady fight show only the ooze bar and no characters, or does Sewer Surfin' show only text?** Then the
+  pictures are missing. Run `1 - Install Kaotic TMNT.bat` again and type **YES**. It adds only what's missing.
 - If the machine isn't back on its main menu a few minutes after installing, turn it off and on once.

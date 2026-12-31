@@ -20,8 +20,8 @@ Own Golden Tee LIVE but don't have Windows? [This extra kit](profiles/golden-tee
 **Nothing else here needs it**, and it includes no games. Tested with Golden Tee LIVE 2021 on one Bazzite PC so far.
 
 ## Optional: Kaotic TMNT pinball firmware
-Own the TMNT pinball machine by Wonderland? [Kaotic TMNT](profiles/kaotic-tmnt/) adds a Bebop & Rocksteady boss fight, battles from
-your 4th ball lock, ball saves you earn, turtle rewards and high score names with the flippers, and can be undone. Unofficial test version, for game version v1.1.0 only. **Nothing else here
+Own the TMNT pinball machine by Wonderland? [Kaotic TMNT](profiles/kaotic-tmnt/) adds Sewer Surfin', a Bebop & Rocksteady
+boss fight, battles that start by themselves, ball saves you earn, turtle rewards and high score names with the flippers, and can be undone. Unofficial test version, for game version v1.1.0 only. **Nothing else here
 needs it.**
 
 **The 90s-style light show is included.** While the machine waits for a player, the playfield lights run fans, sweeping beams, rings,
