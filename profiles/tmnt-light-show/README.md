@@ -14,14 +14,15 @@ Battle in the Sewer** pinball machine by Wonderland (game version **v1.1.0**): t
 
 ## Which one do I want?
 
-| | 90s light show only | [Kaotic TMNT](../kaotic-tmnt/) |
-|---|---|---|
-| 90s-style light show | Yes | Yes, included |
-| Rules and modes | Wonderland's stock game | New rules, rewards and a boss fight |
-| Wonderland's online leaderboards | Works as stock | Scores stay on your machine |
-| Can be undone | Yes | Yes |
+| | 90s light show only | [Light show + soft kicker](../tmnt-light-show-kicker/) | [Kaotic TMNT](../kaotic-tmnt/) |
+|---|---|---|---|
+| 90s-style light show | Yes | Yes | Yes |
+| Softer kick into the shooter lane | No | Yes | Yes |
+| Rules and modes | Wonderland's stock game | Wonderland's stock game | New rules, rewards and a boss fight |
+| Wonderland's online leaderboards | Works as stock | Works as stock | Scores stay on your machine |
+| Can be undone | Yes | Yes | Yes |
 
-You only need one of the two.
+You only need one of the three.
 
 ## Before you start
 - **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
@@ -56,7 +57,9 @@ The same steps turn it off again, so only do this once.
 
 **Have the first version of this light show?** Just install this one over it.
 
-## Switching between the two
+## Switching between them
+- **From this to the light show + soft kicker:** just install that one over it.
+- **From the light show + soft kicker to this:** run its undo file first, then install this.
 - **From Kaotic TMNT to this:** install this over it. That takes away the Kaotic rules and modes and leaves the stock game with the
   light show. If it says your version is unknown, run Kaotic TMNT's own undo file first.
 - **From this to Kaotic TMNT:** just install Kaotic TMNT (installer v6 or newer) over it.

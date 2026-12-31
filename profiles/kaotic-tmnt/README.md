@@ -3,21 +3,22 @@
 Fan-made firmware for the **Teenage Mutant Ninja Turtles: Battle in the Sewer** pinball machine by Wonderland, built on game
 version **v1.1.0**.
 
-**[⬇ Download the installer (zip, 10 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v8.zip)** · **[Read the game guide](Game-Guide.md)**
+**[⬇ Download the installer (zip, 10 MB)](https://github.com/Kaoticbpr/Kaotic-Arcade/raw/main/downloads/Kaotic-TMNT-v1.1.0-Installer-v9.zip)** · **[Read the game guide](Game-Guide.md)**
 
 > **Online leaderboards:** Kaotic TMNT is custom firmware, so it does **not** post scores to the online leaderboards. Only official
 > Wonderland firmware can post to the online leaderboards. [More about this](#your-scores-stay-local)
 
-## New in installer v8
-- **Sewer Surfin':** make ramps to spell **S-U-R-F**. Then make both ramps twice in 30 seconds for **1,000,000 points**.
-- **Battles start by themselves:** every turtle you fully train starts an enemy battle, so you get four chances to beat all the
-  enemies. Shredder still takes 4 locked balls.
-- **Extra balls you earn:** one each for fully training Donatello, reaching 4 million points and beating Shredder in level 1.
-- **Saved balls stay saved:** fixes a bug where a saved ball could count as lost, which could even end the game.
-- **New pictures** for the Bebop & Rocksteady boss fight, with lettering that matches the machine.
+## New in installer v9
+- **Soft kicker:** balls are kicked into the shooter lane at **20** instead of Wonderland's 30, so they bounce around less in there.
+  It works by itself, there's nothing to set.
+- **Safety net:** if a ball doesn't reach the lane, the next kick is at 30, about 2 seconds later.
+- **Ball Feeder setting:** want a different kick? There's a new row on the **Solenoid Strength** screen, from 20 to 40.
 
-This exact game is installed on one real machine and starts up without problems. The new pictures and the saved-ball fix have only
-been tested in simulated games so far, so please [tell us how it goes](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
+The kick at 20 has been tried on one real machine. The safety net has only been tested in simulated games so far, so please
+[tell us how it goes](https://github.com/Kaoticbpr/Kaotic-Arcade/issues).
+
+**New in v8:** Sewer Surfin', battles that start when you fully train a turtle, extra balls you earn, and new boss fight pictures. It also
+fixed a bug where a saved ball could count as lost, which could even end the game.
 
 ## Everything it adds
 - **Sewer Surfin'** and the **Bebop & Rocksteady boss fight:** hit both of their targets, then empty their health bar in 45
@@ -33,6 +34,7 @@ been tested in simulated games so far, so please [tell us how it goes](https://g
   B goes back, and END saves your name. The D-pad still works too.
 - **Local scores only:** your scores stay on your machine and never go to
   [Wonderland's online leaderboards](#your-scores-stay-local).
+- **Soft kicker:** a gentler kick into the shooter lane, with a safety net.
 - **90s-style light show**, included in this package ([what it is](#the-90s-style-light-show)).
 - **Your own files:** add your own boss song, pictures and attract videos.
 
@@ -57,7 +59,8 @@ runs while it waits for a player:
 - **When it runs:** by itself, on the main menu and after a game ends. It stops when you start playing, so the lights in your game
   work as usual.
 - **Clean start:** lights left on from your last game are cleared first.
-- **Only want the lights?** There's a [separate installer](../tmnt-light-show/) that keeps the stock game and adds just the light show.
+- **Want to keep the stock game?** Get the [light show with the soft kicker](../tmnt-light-show-kicker/), or
+  [only the light show](../tmnt-light-show/).
 
 ## Before you start
 - **This is an unofficial fan project.** It isn't made, approved or supported by Wonderland or the owners of TMNT. You use it at
@@ -88,7 +91,8 @@ The same steps turn it off again, so only do this once.
 3. Double-click `1 - Install Kaotic TMNT.bat` and type **YES** when it asks. Windows may warn you about a file from the internet.
 4. Leave the machine and the cable alone until it says it's finished, about 3 minutes.
 
-**Updating?** If you have an older Kaotic TMNT (such as v7), or our [light show only](../tmnt-light-show/), just install this one over it. Your
+**Updating?** If you have an older Kaotic TMNT (such as v8), our [light show with soft kicker](../tmnt-light-show-kicker/) or our
+[light show only](../tmnt-light-show/), just install this one over it. Your
 scores, settings and added files stay, and undo still puts the original game back.
 
 ## Use your own music, pictures and videos (optional)

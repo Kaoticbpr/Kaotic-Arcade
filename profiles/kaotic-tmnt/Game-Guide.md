@@ -27,6 +27,7 @@ Go Sewer Surfin' for a million points. Take on Bebop & Rocksteady in a brand new
 | **High score names with the flippers** | Make the high score list | Pick letters with the flippers instead of the D-pad |
 | **Local scores only** | Always on | Your scores stay on your machine and never go to Wonderland's online leaderboards |
 | **Saved balls stay saved** | Always on | A saved ball no longer counts as lost, which could end your game |
+| **Soft kicker** | Always on | A gentler kick into the shooter lane, so the ball bounces around less |
 | **1990s light show** (included) | Leave the machine idle | Fans, beams, rings and chases across the playfield lights |
 | **Your own attract videos** | Add them with the installer | They're shuffled in with the original |
 
@@ -292,6 +293,17 @@ You can use A to Z, 0 to 9 and a space, up to 6 characters.
 Kaotic TMNT has its own rules and points, so its scores don't belong on Wonderland's online leaderboards. They're saved on your machine and never uploaded, even if you're signed in to your Wonderland account. You can still look at the online leaderboards.
 
 Want to post a score online? Put the original game back with **Undo - original game.bat** and play on the official firmware.
+
+---
+
+## SOFT KICKER
+
+The machine kicks every new, saved, locked or added ball into the shooter lane. Wonderland's kick is so strong that the ball can bounce around in there. Kaotic TMNT starts gentler.
+
+- The kick starts at **20** instead of Wonderland's 30. There's nothing to set.
+- **Safety net:** if a ball doesn't reach the lane, the next kick is at 30, about 2 seconds later. A machine that keeps needing it starts a bit stronger by itself.
+- **Want to change it?** Open **Solenoid Strength** in the settings. The new **Ball Feeder** row goes from 20 to 40.
+- Your other strength settings stay as they are.
 
 ---
 
