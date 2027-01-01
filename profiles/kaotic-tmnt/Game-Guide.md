@@ -292,7 +292,7 @@ You can use A to Z, 0 to 9 and a space, up to 6 characters.
 
 Kaotic TMNT has its own rules and points, so its scores don't belong on Wonderland's online leaderboards. They're saved on your machine and never uploaded, even if you're signed in to your Wonderland account. You can still look at the online leaderboards.
 
-Want to post a score online? Put the original game back with **Undo - original game.bat** and play on the official firmware.
+Want to post a score online? Put the original game back with the installer's **Undo** and play on the official firmware.
 
 ---
 

@@ -39,7 +39,7 @@ Each setup is a separate mod with its own folder under `profiles/`:
 | [`xarcade-max`](profiles/xarcade-max/) | **X-Arcade Arcade2TV-XR MAX controls** for any computer: one script, settings only |
 | [`xarcade-pc`](profiles/xarcade-pc/) | The rotating KaoticBPR arcade: X-Arcade Arcade2TV-XR MAX, Bazzite mini PC, ES-DE + VPX standalone, portrait pinball, WLED lights |
 | [`golden-tee-linux`](profiles/golden-tee-linux/) | Optional: Golden Tee LIVE on Linux through GTee Clubhouse, without Windows. Bring your own games |
-| [`kaotic-tmnt`](profiles/kaotic-tmnt/) | Optional: fan-made firmware for the TMNT pinball machine by Wonderland, with a 90s-style light show included, installed from a Windows PC |
+| [`kaotic-tmnt`](profiles/kaotic-tmnt/) | Optional: fan-made firmware for the TMNT pinball machine by Wonderland, with a 90s-style light show included, installed from a Windows PC or a Mac |
 | [`tmnt-light-show-kicker`](profiles/tmnt-light-show-kicker/) | Optional: the light show and a softer kick into the shooter lane for the TMNT pinball machine by Wonderland. The rules stay stock |
 | [`tmnt-light-show`](profiles/tmnt-light-show/) | Optional: only the 90s-style light show for the TMNT pinball machine by Wonderland. The game itself stays stock |
 | [`iconic-sf2-pi5`](profiles/iconic-sf2-pi5/) | Iconic Street Fighter II cabinet (Raspberry Pi 5), managed over SSH |
