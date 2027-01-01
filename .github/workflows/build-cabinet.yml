@@ -1,0 +1,53 @@
+# Builds the Arcade1Up cabinet package, so nobody needs Android tools to change the menu.
+name: Build cabinet package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    tags: ['a1up-v*']   # pushing a tag like a1up-v2.0 publishes a release
+    paths: ['profiles/a1up-mvc2/**', '.github/workflows/build-cabinet.yml']
+  pull_request:
+    paths: ['profiles/a1up-mvc2/**']
+  release:
+    types: [published]
+
+permissions:
+  contents: write   # only used to attach the zip to a release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: profiles/a1up-mvc2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test
+        run: bash frontend/test.sh
+      - name: Build the menu app
+        run: bash frontend/build.sh
+      - name: Package
+        run: bash package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KaoticArcade-Cabinet
+          path: profiles/a1up-mvc2/build/KaoticArcade-Cabinet.zip
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" build/KaoticArcade-Cabinet.zip --clobber
+      - name: Publish a release for a version tag
+        if: startsWith(github.ref, 'refs/tags/a1up-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/KaoticArcade-Cabinet.zip \
+            --title "Arcade1Up cabinet ${GITHUB_REF_NAME#a1up-}: add your own games" \
+            --notes-file RELEASE-NOTES.md --prerelease --latest=false

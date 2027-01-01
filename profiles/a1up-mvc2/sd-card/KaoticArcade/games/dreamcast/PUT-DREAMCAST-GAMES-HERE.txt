@@ -1,0 +1,1 @@
+Dreamcast .chd or .cdi files, or one folder per game holding its .gdi and tracks.

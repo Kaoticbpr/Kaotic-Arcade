@@ -11,9 +11,10 @@ echo  ==================================================================
 echo    X-MEN '97 DELUXE  Arcade1Up   -   CABINET EXPANSION  v2
 echo  ==================================================================
 echo(
-echo   Adds Big Blue, Yoga Flame, and an EXTRA GAMES menu that runs
-echo   up to 20 more arcade games - with sound, TWO-PLAYER support,
-echo   per-game control screens and menu music.
+echo   Adds an EXTRA GAMES menu that plays your own arcade, NAOMI
+echo   and Dreamcast games from this cabinet or a microSD card, with
+echo   TWO-PLAYER support.  Big Blue and Yoga Flame are added too if
+echo   you have their files.
 echo(
 echo   Your original X-Men '97 is NOT modified.
 echo(
@@ -28,10 +29,16 @@ echo         About tablet -^> "Build number" x7, then
 echo         Developer options -^> USB debugging
 echo    3) A micro-USB DATA cable from this PC to the cabinet.
 echo       Charge-only cables will NOT work.
-echo    4) Your ROMs copied into the  roms  folder (optional).
+echo    4) Your games can be added later - see ADD-YOUR-OWN-GAMES
+echo    5) This PC needs the internet the first time.
 echo  ------------------------------------------------------------------
 echo(
 pause
+echo(
+
+echo   Getting any missing files from their official sources...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\get-files.ps1"
+if errorlevel 1 goto ENDFAIL
 echo(
 
 "%ADB%" start-server >nul 2>&1
@@ -96,20 +103,40 @@ echo   Installing - this takes several minutes.  Do not unplug.
 echo  ==================================================================
 echo(
 
-echo  [1/8] Big Blue  (Street Fighter II Champion Edition)
-%ADBX% install -r "%~dp0apk\BigBlue.apk"
-if errorlevel 1 goto ENDFAIL
+echo  [1/8] Big Blue  (Street Fighter II Champion Edition) - optional
+if exist "%~dp0apk\BigBlue.apk" (
+    %ADBX% install -r "%~dp0apk\BigBlue.apk"
+) else (
+    echo        not in the apk folder, skipped
+)
 echo(
-echo  [2/8] Yoga Flame  (Street Fighter II Hyper Fighting)
-%ADBX% install -r "%~dp0apk\YogaFlame.apk"
-if errorlevel 1 goto ENDFAIL
+echo  [2/8] Yoga Flame  (Street Fighter II Hyper Fighting) - optional
+if exist "%~dp0apk\YogaFlame.apk" (
+    %ADBX% install -r "%~dp0apk\YogaFlame.apk"
+) else (
+    echo        not in the apk folder, skipped
+)
 echo(
-echo  [3/8] RetroArch  (runs the 20 extra games - this one is big)
+echo  [3/8] RetroArch  (runs the extra games - this one is big)
 %ADBX% install -r "%~dp0apk\RetroArch_aarch64.apk"
-if errorlevel 1 goto ENDFAIL
+if errorlevel 1 (
+    REM A newer RetroArch already on the cabinet is fine.
+    %ADBX% shell pm list packages com.retroarch.aarch64 | find "com.retroarch.aarch64" >nul
+    if errorlevel 1 goto ENDFAIL
+    echo        keeping the RetroArch that is already installed
+)
 echo(
 echo  [4/8] The menu  (front-end, 2-player bridge, music)
-%ADBX% install -r "%~dp0apk\Frontend.apk"
+%ADBX% install -r "%~dp0apk\Frontend.apk" > "%TEMP%\kaotic-menu.txt" 2>&1
+type "%TEMP%\kaotic-menu.txt"
+findstr /C:"INSTALL_FAILED_UPDATE_INCOMPATIBLE" "%TEMP%\kaotic-menu.txt" >nul
+if not errorlevel 1 (
+    echo        an older menu signed with a different key is there - replacing it
+    %ADBX% uninstall com.arcade.frontend
+    %ADBX% install "%~dp0apk\Frontend.apk" > "%TEMP%\kaotic-menu.txt" 2>&1
+    type "%TEMP%\kaotic-menu.txt"
+)
+findstr /C:"Success" "%TEMP%\kaotic-menu.txt" >nul
 if errorlevel 1 goto ENDFAIL
 echo(
 
@@ -123,6 +150,12 @@ REM Lets the menu re-enable the LIVE button by itself after every reboot.
 REM WRITE_SECURE_SETTINGS is grantable over adb because its protection level
 REM includes "development".  No root needed, and the grant survives reboots.
 %ADBX% shell pm grant com.arcade.frontend android.permission.WRITE_SECURE_SETTINGS >nul 2>&1
+%ADBX% shell pm grant com.arcade.frontend android.permission.READ_EXTERNAL_STORAGE >nul 2>&1
+%ADBX% shell pm grant com.arcade.frontend android.permission.WRITE_EXTERNAL_STORAGE >nul 2>&1
+rem Where your own games and pictures go on the cabinet itself.
+for %%D in (games/arcade games/naomi games/dreamcast art controls) do (
+    %ADBX% shell mkdir -p /sdcard/KaoticArcade/%%D >nul 2>&1
+)
 echo(
 
 echo  [6/8] Emulator cores, settings and NAOMI save data
@@ -131,13 +164,12 @@ echo  [6/8] Emulator cores, settings and NAOMI save data
 %ADBX% shell mkdir -p /sdcard/roms >nul 2>&1
 %ADBX% shell mkdir -p /data/local/tmp/cores >nul 2>&1
 echo        cores (about 95 MB, takes a moment)...
-%ADBX% push "%~dp0cores\fbneo_libretro_android.so"   /data/local/tmp/cores/ >nul 2>&1
-%ADBX% push "%~dp0cores\flycast_libretro_android.so" /data/local/tmp/cores/ >nul 2>&1
+REM Every core in the cores folder goes across, so adding an emulator is just adding a file.
+for %%F in ("%~dp0cores\*.so") do %ADBX% push "%%F" /data/local/tmp/cores/ >nul 2>&1
 REM The cores have to sit on /data, which is mounted exec-capable - /sdcard is noexec,
 REM so a core there can never be loaded.  755 lets RetroArch read them from its own uid.
 %ADBX% shell chmod 755 /data/local/tmp/cores >nul 2>&1
-%ADBX% shell chmod 644 /data/local/tmp/cores/fbneo_libretro_android.so >nul 2>&1
-%ADBX% shell chmod 644 /data/local/tmp/cores/flycast_libretro_android.so >nul 2>&1
+%ADBX% shell "chmod 644 /data/local/tmp/cores/*.so" >nul 2>&1
 %ADBX% push "%~dp0config\cabinet.cfg" /sdcard/RetroArch/cabinet.cfg >nul 2>&1
 rem Core override for Flycast only: NAOMI output is quieter than the CPS games, so lift its
 rem digital level rather than the amp (raising the amp instead just adds speaker hiss).
@@ -165,6 +197,7 @@ echo(
 
 echo  [7/8] Checking and copying your ROMs
 echo(
+if not exist "%~dp0roms\ROM-MANIFEST.txt" goto ROMCOPY
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\verify-roms.ps1"
 REM exit 2 = no ROMs present at all; exit 1 = at least one set did not match.
 if errorlevel 2 goto ROMCOPY
@@ -197,8 +230,8 @@ for %%F in ("%~dp0roms\*.zip") do (
     )
 )
 if "!ROMCOUNT!"=="0" (
-    echo        No ROMs found - see roms\PUT-YOUR-ROMS-HERE.txt
-    echo        You can add them later and just run this installer again.
+    echo        No ROMs in the roms folder - that is fine.
+    echo        Add games any time: see ADD-YOUR-OWN-GAMES
 )
 echo(
 
@@ -226,7 +259,8 @@ echo  ------------------------------------------------------------------
 echo   HOW TO USE
 echo     * The cabinet boots to the menu.
 echo     * Joystick LEFT / RIGHT to choose, any button to select.
-echo     * EXTRA GAMES tile has the 10 added games.
+echo     * EXTRA GAMES shows your games. Its last item, ADD GAMES,
+echo       says where to put more.
 echo     * Hold the LIVE button 3 seconds to quit a game.
 echo     * Player 1 and Player 2 both work everywhere.
 echo(

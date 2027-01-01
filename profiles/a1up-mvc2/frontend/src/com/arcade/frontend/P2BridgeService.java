@@ -110,7 +110,7 @@ public class P2BridgeService extends Service {
             {M_BL, ID_A}, {M_BM, ID_X}, {M_BR, ID_R},
     };
 
-    /** Set from the launch intent; see GameRegistry.PROFILE_*. */
+    /** Set from the launch intent; see Catalog.PROFILE_*. */
     private static volatile int[][] activeMap = MAP_CPS;
 
     /**
@@ -200,12 +200,12 @@ public class P2BridgeService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         // ControlsActivity sets these immediately before launching a game.
         if (intent != null && intent.hasExtra("profile")) {
-            int p = intent.getIntExtra("profile", GameRegistry.PROFILE_CPS);
+            int p = intent.getIntExtra("profile", Catalog.PROFILE_CPS);
             String named;
-            if (p == GameRegistry.PROFILE_ROW4) {
+            if (p == Catalog.PROFILE_ROW4) {
                 activeMap = MAP_ROW4;
                 named = "row4";
-            } else if (p == GameRegistry.PROFILE_MK) {
+            } else if (p == Catalog.PROFILE_MK) {
                 activeMap = MAP_MK;
                 named = "mk";
             } else {

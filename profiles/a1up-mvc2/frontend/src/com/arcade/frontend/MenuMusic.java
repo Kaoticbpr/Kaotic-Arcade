@@ -140,10 +140,11 @@ final class MenuMusic {
             return;
         }
         final Context app = ctx.getApplicationContext();
+        // The player's own music.mp3 wins; one built into the APK is the fallback. With
+        // neither, look again next time: a card with music may be pushed in later.
+        final java.io.File own = Cabinet.library().music();
         final int id = app.getResources().getIdentifier(RES, "raw", app.getPackageName());
-        if (id == 0) {
-            Log.w(TAG, "music: no raw/" + RES + ", disabling");
-            enabled = false;
+        if (own == null && id == 0) {
             return;
         }
         loading = true;
@@ -153,7 +154,9 @@ final class MenuMusic {
                 final long t0 = SystemClock.elapsedRealtime();
                 MediaPlayer built = null;
                 try {
-                    built = MediaPlayer.create(app, id);
+                    built = own != null
+                            ? MediaPlayer.create(app, android.net.Uri.fromFile(own))
+                            : MediaPlayer.create(app, id);
                 } catch (Throwable t) {
                     Log.w(TAG, "music: create: " + t);
                 }
@@ -164,7 +167,7 @@ final class MenuMusic {
                     public void run() {
                         loading = false;
                         if (made == null) {
-                            Log.w(TAG, "music: MediaPlayer.create failed, disabling");
+                            Log.w(TAG, "music: could not play it, no music until restart");
                             enabled = false;
                             return;
                         }

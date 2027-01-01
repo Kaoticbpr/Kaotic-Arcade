@@ -1,0 +1,1 @@
+MAME .zip sets. Needs the MAME core: see the guide.

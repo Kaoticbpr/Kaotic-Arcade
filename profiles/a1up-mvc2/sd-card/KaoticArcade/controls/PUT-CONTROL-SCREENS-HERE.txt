@@ -1,0 +1,1 @@
+Optional, 1280x960, named like the game. Without one the menu draws it for you.

@@ -1,0 +1,7 @@
+# Optional. One game per line:   file name = Title | option | option
+# Options: buttons=4 (or 6, or mk)   coins=2   hide=yes   labels=Fire,Jump
+# Lines starting with # are ignored. Remove the # to try one:
+#
+# pacman = Pac-Man
+# mslug = Metal Slug | buttons=4 | labels=Shoot,Jump,Bomb
+# sfa = | hide=yes

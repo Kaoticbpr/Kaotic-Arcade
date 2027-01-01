@@ -9,17 +9,29 @@ front-end menu, background music, and TWO-PLAYER support for the
 added games.
 
   *  Your original Marvel vs Capcom 2 is NOT modified.
-  *  Adds Big Blue      (Street Fighter II Champion Edition)
-  *  Adds Yoga Flame    (Street Fighter II Hyper Fighting)
-  *  Adds an EXTRA GAMES menu that can run 20 more arcade games
-     through RetroArch, with a control-panel diagram for each.
+  *  Adds Big Blue and Yoga Flame (Street Fighter II) if you have
+     their files.
+  *  Adds an EXTRA GAMES menu that runs your own arcade, NAOMI and
+     Dreamcast games through RetroArch.
   *  Both players work on the extra games.
   *  Hold the LIVE button for 3 seconds to quit any game and
      return to the menu.
 
 
-WHAT'S NEW IN THIS BUILD
-------------------------
+WHAT'S NEW: ADD YOUR OWN GAMES
+------------------------------
+  *  Extra Games now shows YOUR games, from a microSD card, a USB
+     stick or the cabinet's own memory. Add your own logos, control
+     screens, background and music. See ADD-YOUR-OWN-GAMES.
+  *  The installer downloads RetroArch, the emulator cores and adb
+     for you. Big Blue and Yoga Flame are optional.
+  *  The menu no longer contains artwork; pictures are yours.
+  *  This new menu has not been run on a cabinet yet. The sections
+     below describe earlier versions.
+
+
+EARLIER CHANGES
+---------------
   *  TWENTY extra games, up from fifteen.  Added MORTAL KOMBAT 1,
      II, 3 and ULTIMATE 3, and THE PUNISHER.
   *  The EXTRA GAMES screen was redrawn.  The logos now sit
@@ -80,12 +92,9 @@ WHAT YOU NEED
   3.  A MICRO-USB DATA CABLE from your PC to the cabinet's micro-USB
       port.  Charge-only cables will NOT work.  If Windows says
       "Unknown USB Device", it is the cable.
-      No internet connection is needed - the emulator cores are
-      included in this package.
-  4.  Your own ROM files - see roms/PUT-YOUR-ROMS-HERE.txt.
-      No ROMs are included in this package.
-      Run VERIFY-ROMS.bat to check them before installing - it
-      tells you exactly which files are missing or wrong.
+  4.  A PC or Mac with an internet connection, the first time.
+  5.  Your own game files. None are included. You can add them
+      before or after installing - see ADD-YOUR-OWN-GAMES.
 
 HOW TO INSTALL
 --------------

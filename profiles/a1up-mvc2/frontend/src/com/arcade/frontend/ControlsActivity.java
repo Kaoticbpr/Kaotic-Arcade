@@ -6,11 +6,12 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.KeyEvent;
+import android.view.View;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -33,7 +34,6 @@ public class ControlsActivity extends Activity {
     private static final String RETROARCH_PKG = "com.retroarch.aarch64";
     private static final String RETROARCH_ACTIVITY =
             "com.retroarch.browser.retroactivity.RetroActivityFuture";
-    private static final String ROMS_DIR = "/storage/emulated/0/roms/";
     private static final String CONFIG_FILE = "/storage/emulated/0/RetroArch/cabinet.cfg";
     private static final String SDCARD_ROOT = "/storage/emulated/0";
     /** Where INSTALL.bat puts the libretro cores; see launchGame(). */
@@ -45,31 +45,30 @@ public class ControlsActivity extends Activity {
     /** If we are still on screen this long after firing, the launch did not take. */
     private static final long RETRY_AFTER_MS = 4500;
 
-    private GameRegistry.Game game;
-
-    private int drawableId(String name) {
-        Resources r = getResources();
-        return r.getIdentifier(name, "drawable", getPackageName());
-    }
+    private Library.Game game;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         String gameId = getIntent().getStringExtra("gameId");
-        game = GameRegistry.find(gameId);
+        game = Cabinet.library().find(gameId);
 
         if (game == null) {
             finish();
             return;
         }
 
-        ImageView iv = new ImageView(this);
-        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        iv.setBackgroundColor(Color.BLACK);
-        int resId = drawableId(game.ctrl);
-        if (resId != 0) {
-            iv.setImageResource(resId);
+        Bitmap picture = Ui.load(game.controls, 1280, 960);
+        View iv;
+        if (picture != null) {
+            ImageView image = new ImageView(this);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            image.setBackgroundColor(Color.BLACK);
+            image.setImageBitmap(picture);
+            iv = image;
+        } else {
+            iv = new ControlsView(this, game);
         }
         iv.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -142,14 +141,24 @@ public class ControlsActivity extends Activity {
                 }
             }
 
-            // game.rom is normally a filename resolved against ROMS_DIR, but the Dreamcast
-            // titles live on the SD card (internal storage doesn't have room for multi-GB GDI
-            // dumps) and are given as a full path there instead -- pass those straight through.
-            String romPath = game.rom.startsWith("/") ? game.rom : (ROMS_DIR + game.rom);
+            // The card may have come out since the menu was drawn.
+            if (!new File(game.rom).isFile()) {
+                Toast.makeText(this, "That game is no longer there. Is the card in?",
+                        Toast.LENGTH_LONG).show();
+                launching = false;
+                return;
+            }
+            Cabinet.library().installBios(new File(SDCARD_ROOT, "RetroArch/system"));
+            // Player 1's button layout is a RetroArch remap file named after the ROM.
+            try {
+                Library.writeRemap(new File(SDCARD_ROOT, "RetroArch"), game);
+            } catch (Throwable t) {
+                Log.w("P2Bridge", "remap: " + t);
+            }
 
             final Intent i = new Intent();
             i.setComponent(new ComponentName(RETROARCH_PKG, RETROARCH_ACTIVITY));
-            i.putExtra("ROM", romPath);
+            i.putExtra("ROM", game.rom);
             i.putExtra("LIBRETRO", corePath);
             i.putExtra("CONFIGFILE", CONFIG_FILE);
             i.putExtra("DATADIR", dataDir);

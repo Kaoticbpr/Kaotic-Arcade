@@ -9,3 +9,8 @@ profiles/*/backups/
 profiles/*/**/roms/
 profiles/*/**/nvram/
 profiles/*/**/platform-tools/
+
+# Build output and local signing keys
+profiles/a1up-mvc2/build/
+profiles/a1up-mvc2/frontend/build/
+*.keystore

@@ -1,0 +1,1 @@
+Arcade .zip sets (FinalBurn Neo). Example: pacman.zip. Neo Geo games also need neogeo.zip here.

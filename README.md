@@ -43,7 +43,7 @@ Each setup is a separate mod with its own folder under `profiles/`:
 | [`tmnt-light-show-kicker`](profiles/tmnt-light-show-kicker/) | Optional: the light show and a softer kick into the shooter lane for the TMNT pinball machine by Wonderland. The rules stay stock |
 | [`tmnt-light-show`](profiles/tmnt-light-show/) | Optional: only the 90s-style light show for the TMNT pinball machine by Wonderland. The game itself stays stock |
 | [`iconic-sf2-pi5`](profiles/iconic-sf2-pi5/) | Iconic Street Fighter II cabinet (Raspberry Pi 5), managed over SSH |
-| [`a1up-mvc2`](profiles/a1up-mvc2/) | Arcade1Up Marvel vs Capcom 2 / X-Men '97 cabinet expansion: extra games, two players, custom menu (Android, no root) |
+| [`a1up-mvc2`](profiles/a1up-mvc2/) | Arcade1Up Marvel vs Capcom 2 / X-Men '97 cabinet: add your own games and art by microSD card, two players, custom menu (Android, no root) |
 
 Open Claude Code inside a profile folder to work on that setup; its `CLAUDE.md`
 holds the device details and rules.

@@ -4,8 +4,7 @@
 
 Read  ../INSTALL-GUIDE.txt  first.  You still have to turn on USB
 debugging on the cabinet with a USB keyboard before any of this
-works.  Everything else is included - no downloads, no Homebrew,
-no internet connection needed.
+works.  Your Mac needs an internet connection the first time.
 
 
 TO INSTALL
@@ -63,10 +62,8 @@ WHY "bash" AND NOT DOUBLE-CLICK?
 
 DO I NEED TO INSTALL ANYTHING?
 ------------------------------
-  No.  Google's "adb" is included in mac/platform-tools and runs
-  natively on both Intel and Apple Silicon Macs.  Nothing is
-  installed onto your Mac.  The two emulator cores are in this
-  package as well, so the cabinet never has to go online.
+  No.  The installer downloads Google's "adb", RetroArch and the
+  two emulator cores into this folder the first time.
 
   Unlike Windows, macOS needs no USB driver for the cabinet.  Just
   a micro-USB DATA cable - charge-only cables will NOT work.
