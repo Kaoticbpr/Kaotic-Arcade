@@ -1,5 +1,6 @@
 # Downloads the files this installer needs but is not allowed to ship, each from its official
 # source. Anything already in place is left alone, so it is safe to run again.
+param([switch]$AdbOnly)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -35,6 +36,8 @@ try {
         Copy-Item -Recurse -Force "$d\platform-tools\*" "$root\platform-tools"
         Remove-Item -Recurse -Force $d
     }
+
+    if ($AdbOnly) { exit 0 }
 
     $apk = "$root\apk\RetroArch_aarch64.apk"
     if (-not (Test-Path $apk)) {

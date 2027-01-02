@@ -140,6 +140,14 @@ findstr /C:"Success" "%TEMP%\kaotic-menu.txt" >nul
 if errorlevel 1 goto ENDFAIL
 echo(
 
+REM Any other app you put in the apk folder is installed too.
+for %%F in ("%~dp0apk\*.apk") do (
+    if /I not "%%~nxF"=="BigBlue.apk" if /I not "%%~nxF"=="YogaFlame.apk" if /I not "%%~nxF"=="RetroArch_aarch64.apk" if /I not "%%~nxF"=="Frontend.apk" (
+        echo        extra app: %%~nxF
+        %ADBX% install -r "%%F"
+    )
+)
+
 echo  [5/8] Permissions
 for %%P in (READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE) do (
     %ADBX% shell pm grant com.arcade.bigblue      android.permission.%%P >nul 2>&1
@@ -176,6 +184,9 @@ rem digital level rather than the amp (raising the amp instead just adds speaker
 %ADBX% shell mkdir -p /sdcard/RetroArch/config/Flycast >nul 2>&1
 %ADBX% push "%~dp0config\Flycast.cfg" /sdcard/RetroArch/config/Flycast/Flycast.cfg >nul 2>&1
 
+rem Dreamcast and NAOMI settings tuned on the author's cabinet.
+%ADBX% push "%~dp0config\Flycast.opt" /sdcard/RetroArch/config/Flycast/Flycast.opt >nul 2>&1
+
 rem Per-game button remaps for the 3- and 4-button games, so their buttons read left-to-right
 rem across the top row instead of starting on the bottom row. These cover PLAYER 1 only;
 rem player 2 is remapped inside the menu app, because RetroArch does not apply remap files to
@@ -197,9 +208,9 @@ echo(
 
 echo  [7/8] Checking and copying your ROMs
 echo(
-if not exist "%~dp0roms\ROM-MANIFEST.txt" goto ROMCOPY
+if not exist "%~dp0roms\*.zip" goto ROMCOPY
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\verify-roms.ps1"
-REM exit 2 = no ROMs present at all; exit 1 = at least one set did not match.
+REM exit 2 = none of the listed sets are there; exit 1 = at least one did not match.
 if errorlevel 2 goto ROMCOPY
 if errorlevel 1 (
     echo(
@@ -207,32 +218,12 @@ if errorlevel 1 (
     echo   set sometimes works anyway - but if a game refuses to load later,
     echo   this is why.
     echo(
-    set /p "RC=Continue? (Y/N): "
-    if /I not "!RC!"=="Y" goto ENDFAIL
 )
 
 :ROMCOPY
 echo(
-set "ROMCOUNT=0"
-for %%F in ("%~dp0roms\*.zip") do (
-    set /a ROMCOUNT+=1
-    echo        %%~nxF
-    if /I "%%~nxF"=="naomi.zip" (
-        rem naomi.zip must go in BOTH places. Flycast resolves the NAOMI BIOS relative to
-        rem the CONTENT directory, so with it only in system\ every NAOMI game fails with
-        rem "cannot load BIOS naomi" even though the file is present and correct.
-        %ADBX% push "%%F" /sdcard/RetroArch/system/ >nul 2>&1
-        %ADBX% push "%%F" /sdcard/roms/ >nul 2>&1
-    ) else if /I "%%~nxF"=="neogeo.zip" (
-        %ADBX% push "%%F" /sdcard/RetroArch/system/ >nul 2>&1
-    ) else (
-        %ADBX% push "%%F" /sdcard/roms/ >nul 2>&1
-    )
-)
-if "!ROMCOUNT!"=="0" (
-    echo        No ROMs in the roms folder - that is fine.
-    echo        Add games any time: see ADD-YOUR-OWN-GAMES
-)
+REM A full cabinet is reported by the copy step; it does not undo the install.
+call "%~dp0tools\copy-content.bat" !SERIAL!
 echo(
 
 echo  [8/8] Making the menu the boot screen and arming the LIVE button

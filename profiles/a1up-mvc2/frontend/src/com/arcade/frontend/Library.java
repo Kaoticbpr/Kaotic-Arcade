@@ -557,6 +557,44 @@ final class Library {
         }
     }
 
+    // ---------------------------------------------------------------- per-game emulator settings
+
+    private static final String MARK = "# written by the arcade menu";
+
+    /**
+     * Two Dreamcast games stutter and lose sound with the shared settings that suit the rest.
+     * For those, write a per-game options file: the shared file with three lines changed.
+     */
+    static void writeOptions(File retroarch, Game g) throws IOException {
+        if (!g.core.equals("flycast")) {
+            return;
+        }
+        File dir = new File(retroarch, "config/Flycast");
+        File own = new File(dir, stem(new File(g.rom).getName()) + ".opt");
+        String name = (g.title + " " + g.key).toLowerCase(Locale.US).replaceAll("[^a-z]", "");
+        boolean fix = name.contains("soulcalibur") || name.contains("projectjustice");
+        if (own.isFile() && !read(own).startsWith(MARK)) {
+            return;     // somebody's own settings
+        }
+        File shared = new File(dir, "Flycast.opt");
+        if (!fix || !shared.isFile()) {
+            own.delete();
+            return;
+        }
+        String text = read(shared)
+                .replaceAll("(?m)^reicast_enable_dsp = .*$", "reicast_enable_dsp = \"enabled\"")
+                .replaceAll("(?m)^reicast_auto_skip_frame = .*$",
+                        "reicast_auto_skip_frame = \"disabled\"")
+                .replaceAll("(?m)^reicast_volume_modifier_enable = .*$",
+                        "reicast_volume_modifier_enable = \"enabled\"");
+        OutputStream out = new FileOutputStream(own);
+        try {
+            out.write((MARK + "\n" + text).getBytes("UTF-8"));
+        } finally {
+            out.close();
+        }
+    }
+
     static String remap(int profile) {
         // RetroPad ids for the buttons y, x, l, b, a, r.
         int[] to = profile == Catalog.PROFILE_MK

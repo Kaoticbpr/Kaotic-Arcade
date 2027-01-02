@@ -1,11 +1,12 @@
-# Builds the Arcade1Up cabinet package, so nobody needs Android tools to change the menu.
+# Builds the Arcade1Up cabinet package and tests it, so nobody needs Android tools or a cabinet
+# to change the mod.
 name: Build cabinet package
 
 on:
   workflow_dispatch:
   push:
     branches: ['**']
-    tags: ['a1up-v*']   # pushing a tag like a1up-v2.0 publishes a release
+    tags: ['a1up-v*']   # pushing a tag like a1up-v2.1 publishes a release
     paths: ['profiles/a1up-mvc2/**', '.github/workflows/build-cabinet.yml']
   pull_request:
     paths: ['profiles/a1up-mvc2/**']
@@ -15,12 +16,13 @@ on:
 permissions:
   contents: write   # only used to attach the zip to a release
 
+defaults:
+  run:
+    working-directory: profiles/a1up-mvc2
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: profiles/a1up-mvc2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -37,6 +39,72 @@ jobs:
         with:
           name: KaoticArcade-Cabinet
           path: profiles/a1up-mvc2/build/KaoticArcade-Cabinet.zip
+
+  installer-windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KaoticArcade-Cabinet
+          path: profiles/a1up-mvc2/build
+      - name: Run the installer against a stand-in cabinet
+        shell: powershell
+        run: .\tests\installer-windows.ps1
+
+  installer-mac:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KaoticArcade-Cabinet
+          path: profiles/a1up-mvc2/build
+      - name: Run the installer against a stand-in cabinet
+        run: bash tests/installer-mac.sh
+
+  menu-android:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KaoticArcade-Cabinet
+          path: profiles/a1up-mvc2/build
+      - name: Unpack the menu app
+        run: unzip -o -j build/KaoticArcade-Cabinet.zip '*/mod-v2-mvc2/apk/Frontend.apk' -d build
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Drive the menu on Android 7.1 with an SD card
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 25
+          arch: x86_64
+          sdcard-path-or-size: 512M
+          working-directory: profiles/a1up-mvc2
+          script: bash tests/menu-android.sh build/Frontend.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-screenshots
+          path: profiles/a1up-mvc2/build/screens
+
+  release:
+    needs: [build, installer-windows, installer-mac, menu-android]
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/a1up-v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KaoticArcade-Cabinet
+          path: profiles/a1up-mvc2/build
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
@@ -44,7 +112,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" build/KaoticArcade-Cabinet.zip --clobber
       - name: Publish a release for a version tag
-        if: startsWith(github.ref, 'refs/tags/a1up-v')
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

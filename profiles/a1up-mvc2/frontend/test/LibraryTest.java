@@ -153,6 +153,31 @@ public class LibraryTest {
                 && new File(system, "neogeo.zip").isFile()
                 && !new File(system, "notes.txt").exists());
 
+        check("shipped button names", game(lib, "Mortal Kombat").labels[5].equals("Block")
+                && game(lib, "Street Fighter Alpha 2").labels[0].equals("Light Punch")
+                && game(lib, "Pac-Man").labels[0].length() == 0);
+        for (Library.Game g : lib.games) {
+            check("six labels for " + g.title, g.labels == null || g.key.equals("My Homebrew_v2")
+                    || g.labels.length == 6);
+        }
+
+        file(card, ka + "games/dreamcast/Soul Calibur (USA).chd", "sc");
+        Library dc = Library.scan(internal, volumes, cores);
+        Library.Game sc = game(dc, "Soul Calibur");
+        File ra = new File(tmp, "ra");
+        file(ra, "config/Flycast/Flycast.opt", "reicast_enable_dsp = \"disabled\"\n"
+                + "reicast_auto_skip_frame = \"some\"\nreicast_fog = \"enabled\"\n");
+        Library.writeOptions(ra, sc);
+        File opt = new File(ra, "config/Flycast/Soul Calibur (USA).opt");
+        String written = new String(Files.readAllBytes(opt.toPath()), StandardCharsets.UTF_8);
+        check("Soul Calibur gets sound and smooth frames",
+                written.contains("reicast_enable_dsp = \"enabled\"")
+                && written.contains("reicast_auto_skip_frame = \"disabled\"")
+                && written.contains("reicast_fog = \"enabled\""));
+        Library.writeOptions(ra, game(dc, "Capcom vs. SNK"));
+        check("other games keep the shared settings",
+                ra.toPath().resolve("config/Flycast").toFile().list().length == 2);
+
         System.out.println(failures == 0 ? "all library tests passed" : failures + " FAILED");
         System.exit(failures == 0 ? 0 : 1);
     }

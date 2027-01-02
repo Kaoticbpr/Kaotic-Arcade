@@ -8,11 +8,16 @@ No games, BIOS files or artwork are included. Use files you are allowed to use.
 
 The short version
 -----------------
-1. Copy the folder `sd-card/KaoticArcade` to the top of a microSD card. (A USB stick may also work; not tested.)
-2. Put your games in `KaoticArcade/games/...`
-3. Put the card in the cabinet and open **EXTRA GAMES**.
+Two ways. Use either, or both.
 
-That is all. A game with no picture shows its name, and a game with no control screen gets one drawn for it.
+**With a computer:** in the installer folder, put your files in `KaoticArcade` (and arcade `.zip` files can also
+go in `roms`). Run `INSTALL.bat` the first time, or `ADD-GAMES.bat` any time after.
+On a Mac, use `mac/INSTALL.command` and `mac/ADD-GAMES.command`.
+
+**With a microSD card:** copy the `KaoticArcade` folder to the top of the card, put your files in it, put the card
+in the cabinet and open **EXTRA GAMES**. (A USB stick may also work; not tested.)
+
+A game with no picture shows its name, and a game with no control screen gets one drawn for it.
 
 
 Which folder do my games go in?
@@ -38,7 +43,7 @@ Pictures
 |---|---|---|
 | `art/` | like the game file: `pacman.zip` -> `art/pacman.png` | a logo on a see-through background, about 500 x 380 |
 | `controls/` | like the game file | 1280 x 960 |
-| `art/home/` | `mvc2.png`, `bigblue.png`, `yoga.png`, `extra.png` | 400 x 640 |
+| `art/home/` | `mvc2.png`, `bigblue.png`, `yoga.png`, `extra.png` | 400 x 640 |\n| `art/home/logo.png` | replaces the Kaotic Arcade logo at the top | about 900 x 330 |
 | `background.png` (top of `KaoticArcade`) | | 1280 x 960 |
 
 `png`, `jpg` and `webp` all work. Very large pictures are shrunk automatically.
@@ -76,9 +81,7 @@ Two ways:
 
 * **From the cabinet:** put a card or USB stick in, open EXTRA GAMES, choose **ADD GAMES** (the last item),
   then **COPY CARD TO CABINET**. When it finishes you can take the card out.
-* **From a computer:** copy the `KaoticArcade` folder to the cabinet's storage with `adb`:
-
-      adb push KaoticArcade /sdcard/
+* **From a computer:** put files in the installer's `KaoticArcade` folder and run `ADD-GAMES.bat`.
 
 The cabinet has only a few gigabytes free. Dreamcast games are best left on the card.
 

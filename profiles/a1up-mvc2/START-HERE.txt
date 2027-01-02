@@ -1,0 +1,39 @@
+START HERE
+==========
+
+Which cabinet do you have?
+    Marvel vs Capcom 2 ........  open the folder  mod-v2-mvc2
+    X-Men '97 .................  open the folder  mod-v2-xmen97
+
+1. PUT YOUR FILES IN  (you can also do this later)
+       roms\           arcade .zip games, Dreamcast .chd / .cdi
+       KaoticArcade\   logos (art), control screens, music, background,
+                       and games sorted by system
+       apk\            optional: BigBlue.apk, YogaFlame.apk
+
+2. TURN ON USB DEBUGGING on the cabinet, once.
+       Plug in a USB keyboard, press WINDOWS + N, open Settings,
+       tap "Build number" 7 times, then turn on USB debugging.
+       (INSTALL-GUIDE.txt shows every step.)
+
+3. CONNECT a micro-USB DATA cable from the computer to the cabinet.
+
+4. RUN THE INSTALLER
+       Windows:  double-click INSTALL.bat
+                 If Windows says it "protected your PC", choose
+                 More info, then Run anyway.
+       Mac:      open the mac folder and read HOW-TO-RUN.txt
+   The first run needs the internet.
+
+ADDING MORE GAMES LATER
+   Put them in the same folders and double-click ADD-GAMES.bat
+   (Mac: mac/ADD-GAMES.command). Or copy the KaoticArcade folder
+   onto a microSD card and put the card in the cabinet.
+
+More detail: ADD-YOUR-OWN-GAMES.txt
+Put everything back to stock: UNINSTALL.bat
+Scanline filter: the crt-filter folder
+
+No games, BIOS files or game artwork are included.
+This version has not been tried on a cabinet yet. Please report what
+works: https://github.com/Kaoticbpr/Kaotic-Arcade/issues

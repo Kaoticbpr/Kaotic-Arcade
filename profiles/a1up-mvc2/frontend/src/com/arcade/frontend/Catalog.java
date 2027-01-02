@@ -46,51 +46,68 @@ final class Catalog {
         SETS.put(set, new Entry(title, core, profile, coins, labels, SETS.size()));
     }
 
+    private static final String CAPCOM_SIX =
+            "Light Punch,Medium Punch,Heavy Punch,Light Kick,Medium Kick,Heavy Kick";
+    private static final String NEO_GEO_FIGHTER = "A,B,C,D,A+B,C+D";
+    private static final String MK_NO_RUN = "Low Punch,High Punch,Block,Low Kick,High Kick,Block";
+    private static final String MK_RUN = "Low Punch,High Punch,Block,Low Kick,High Kick,Run";
+
+    /** Six-button game. */
     private static void cps(String set, String title) {
         add(set, title, "fbneo", PROFILE_CPS, 1, null);
     }
 
-    private static void row4(String set, String title) {
-        add(set, title, "fbneo", PROFILE_ROW4, 1, null);
+    private static void cps(String set, String title, String labels) {
+        add(set, title, "fbneo", PROFILE_CPS, 1, labels);
     }
 
-    private static void mk(String set, String title) {
-        add(set, title, "fbneo", PROFILE_MK, 2, null);
+    /** One to four buttons: 1 2 3 across the top, 4 bottom-left. */
+    private static void row4(String set, String title) {
+        add(set, title, "fbneo", PROFILE_ROW4, 1, "A,B,C,D,,");
+    }
+
+    private static void row4(String set, String title, String labels) {
+        add(set, title, "fbneo", PROFILE_ROW4, 1, labels);
+    }
+
+    private static void mk(String set, String title, String labels) {
+        add(set, title, "fbneo", PROFILE_MK, 2, labels);
     }
 
     static {
         // The order here is the order these appear in the menu.
-        cps("sfa", "Street Fighter Alpha");
-        cps("sfa2u", "Street Fighter Alpha 2");
-        cps("sfa2", "Street Fighter Alpha 2");
-        cps("sfa3u", "Street Fighter Alpha 3");
-        cps("sfa3", "Street Fighter Alpha 3");
-        cps("sfiii", "Street Fighter III: New Generation");
-        cps("sfiii2", "Street Fighter III: 2nd Impact");
-        cps("sfiii3", "Street Fighter III: 3rd Strike");
-        cps("redearth", "Red Earth");
-        row4("cybots", "Cyberbots: Fullmetal Madness");
-        row4("punisher", "The Punisher");
-        add("pstone", "Power Stone", "flycast", PROFILE_ROW4, 1, null);
-        add("ggx", "Guilty Gear X", "flycast", PROFILE_ROW4, 1, null);
-        row4("kof98", "The King of Fighters '98");
-        row4("garou", "Garou: Mark of the Wolves");
-        row4("rbffspec", "Real Bout Fatal Fury Special");
-        row4("samsh5sp", "Samurai Shodown V Special");
-        row4("svc", "SVC Chaos: SNK vs. Capcom");
-        mk("mk", "Mortal Kombat");
-        mk("mk2", "Mortal Kombat II");
-        mk("mk3", "Mortal Kombat 3");
-        mk("umk3", "Ultimate Mortal Kombat 3");
-        cps("avsp", "Alien vs. Predator");
-        cps("ghouls", "Ghouls'n Ghosts");
-        cps("gng", "Ghosts'n Goblins");
-        cps("megaman", "Mega Man: The Power Battle");
-        cps("megaman2", "Mega Man 2: The Power Fighters");
-        add("primrage", "Primal Rage", "mamearcade", PROFILE_CPS, 1, null);
-        add("pacman", "Pac-Man", "fbneo", PROFILE_ROW4, 1, ",,,,,");
-        add("galaga", "Galaga", "fbneo", PROFILE_ROW4, 1, "Fire,,,,,");
-        add("digdug", "Dig Dug", "fbneo", PROFILE_ROW4, 1, "Pump,,,,,");
+        cps("sfa", "Street Fighter Alpha", CAPCOM_SIX);
+        cps("sfa2u", "Street Fighter Alpha 2", CAPCOM_SIX);
+        cps("sfa2", "Street Fighter Alpha 2", CAPCOM_SIX);
+        cps("sfa3u", "Street Fighter Alpha 3", CAPCOM_SIX);
+        cps("sfa3", "Street Fighter Alpha 3", CAPCOM_SIX);
+        cps("sfiii", "Street Fighter III: New Generation", CAPCOM_SIX);
+        cps("sfiii2", "Street Fighter III: 2nd Impact", CAPCOM_SIX);
+        cps("sfiii3", "Street Fighter III: 3rd Strike", CAPCOM_SIX);
+        cps("redearth", "Red Earth", CAPCOM_SIX);
+        row4("cybots", "Cyberbots: Fullmetal Madness", "Low Attack,High Attack,Boost,Weapon,,");
+        row4("punisher", "The Punisher", "Attack,Jump,,,,");
+        add("pstone", "Power Stone", "flycast", PROFILE_ROW4, 1, "Punch,Kick,Jump,,,");
+        add("ggx", "Guilty Gear X", "flycast", PROFILE_ROW4, 1, "Punch,Kick,Slash,H-Slash,,");
+        row4("kof98", "The King of Fighters '98", NEO_GEO_FIGHTER);
+        row4("garou", "Garou: Mark of the Wolves", NEO_GEO_FIGHTER);
+        row4("rbffspec", "Real Bout Fatal Fury Special", NEO_GEO_FIGHTER);
+        row4("samsh5sp", "Samurai Shodown V Special", NEO_GEO_FIGHTER);
+        row4("svc", "SVC Chaos: SNK vs. Capcom", NEO_GEO_FIGHTER);
+        mk("mk", "Mortal Kombat", MK_NO_RUN);
+        mk("mk2", "Mortal Kombat II", MK_NO_RUN);
+        mk("mk3", "Mortal Kombat 3", MK_RUN);
+        mk("umk3", "Ultimate Mortal Kombat 3", MK_RUN);
+        cps("avsp", "Alien vs. Predator", "Attack,,,Jump,Shot,");
+        cps("ghouls", "Ghouls'n Ghosts", ",,,Fire,Jump,");
+        cps("gng", "Ghosts'n Goblins", ",,,Fire 1,Fire 2,");
+        cps("megaman", "Mega Man: The Power Battle", "Select,,,Fire,Jump,");
+        cps("megaman2", "Mega Man 2: The Power Fighters", "Select,,,Attack,Jump,");
+        add("primrage", "Primal Rage", "mamearcade", PROFILE_CPS, 1,
+                "Button 3,,,Button 1,Button 2,");
+        row4("pacman", "Pac-Man", ",,,,,");
+        row4("galaga", "Galaga", "Fire,,,,,");
+        row4("digdug", "Dig Dug", "Pump,,,,,");
 
         // Neo Geo titles need the four-button layout.
         row4("kof94", "The King of Fighters '94");

@@ -135,7 +135,10 @@ public class ExtraGamesActivity extends Activity {
             }
         }
 
-        setContentView(root);
+        FrameLayout screen = new FrameLayout(this);
+        screen.addView(root);
+        Ui.addLogo(this, screen, lib, 125);
+        setContentView(screen);
         if (firstCell != null) {
             firstCell.requestFocus();
         }

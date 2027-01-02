@@ -19,7 +19,7 @@ import android.widget.LinearLayout;
  *
  * Pictures, all optional, from the KaoticArcade folder:
  *   background.png                 behind everything
- *   art/home/mvc2.png  bigblue.png  yoga.png  extra.png
+ *   art/home/mvc2.png  bigblue.png  yoga.png  extra.png  logo.png
  */
 public class MainActivity extends Activity {
 
@@ -55,6 +55,8 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         root.setBackground(Ui.background(this, lib.picture("", "background")));
 
+        Ui.addLogo(this, root, lib, 330);
+
         row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER);
@@ -74,6 +76,16 @@ public class MainActivity extends Activity {
         if (installed("com.arcade.yoga")) {
             appCard(lib, "yoga", "Street Fighter II\nHyper Fighting",
                     "com.arcade.yoga", ENTRY);
+        }
+        // Anything else built for this menu: any other app named com.arcade.something.
+        for (android.content.pm.PackageInfo p : getPackageManager().getInstalledPackages(0)) {
+            String name = p.packageName;
+            if (name.startsWith("com.arcade.") && !name.equals(getPackageName())
+                    && !name.equals("com.arcade.bigblue") && !name.equals("com.arcade.yoga")) {
+                appCard(lib, name.substring("com.arcade.".length()),
+                        String.valueOf(p.applicationInfo.loadLabel(getPackageManager())),
+                        name, ENTRY);
+            }
         }
         card(lib, "extra", "EXTRA\nGAMES", new View.OnClickListener() {
             @Override

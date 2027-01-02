@@ -60,6 +60,30 @@ final class Ui {
         }
     }
 
+    /**
+     * The header logo: art/home/logo.png if the player has one, else the Kaotic Arcade mark.
+     * A player who brings a background but no logo gets their background left alone.
+     */
+    static void addLogo(Context c, FrameLayout root, Library lib, int height) {
+        Bitmap own = load(lib.picture("art/home", "logo"), 900, height);
+        if (own == null && lib.picture("", "background") != null) {
+            return;
+        }
+        ImageView logo = new ImageView(c);
+        if (own != null) {
+            logo.setImageBitmap(own);
+        } else {
+            int id = c.getResources()
+                    .getIdentifier("kaotic_logo", "drawable", c.getPackageName());
+            logo.setImageResource(id);
+        }
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, px(c, height), Gravity.TOP);
+        lp.topMargin = px(c, 10);
+        root.addView(logo, lp);
+    }
+
     static Drawable background(Context c, File picture) {
         Bitmap b = load(picture, 1280, 960);
         if (b != null) {

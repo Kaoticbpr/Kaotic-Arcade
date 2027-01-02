@@ -15,6 +15,10 @@ REM     CRT-FILTER.bat light ^| medium ^| heavy    - on, at that strength
 REM ===================================================================
 
 set "ADB=%~dp0platform-tools\adb.exe"
+REM In the download, adb is the one the installer fetched.
+for %%M in (mod-v2-mvc2 mod-v2-xmen97) do (
+    if not exist "%~dp0platform-tools\adb.exe" if exist "%~dp0..\%%M\platform-tools\adb.exe" set "ADB=%~dp0..\%%M\platform-tools\adb.exe"
+)
 set "RADIR=/storage/emulated/0/RetroArch"
 set "SHDIR=%RADIR%/shaders"
 set "CFGDIR=%RADIR%/config"
@@ -49,8 +53,8 @@ echo  ------------------------------------------------------------------
 echo(
 
 if not exist "%ADB%" (
-    echo   ERROR: platform-tools\adb.exe is missing.
-    echo   Unzip the WHOLE folder and run this from inside it.
+    echo   ERROR: adb is missing. Run INSTALL.bat first, which downloads it.
+    echo   Keep this folder next to the installer folder.
     goto ENDFAIL
 )
 

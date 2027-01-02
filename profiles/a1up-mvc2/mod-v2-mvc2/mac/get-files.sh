@@ -29,6 +29,8 @@ if [ ! -f "$MAC/platform-tools/adb" ]; then
   rm -rf "$TMP"
 fi
 
+[ "$1" = adb ] && exit 0
+
 APK="$ROOT/apk/RetroArch_aarch64.apk"
 if [ ! -f "$APK" ]; then
   echo "       RetroArch is about 180 MB, this takes a while."

@@ -26,6 +26,12 @@ final class ControlsView extends View {
             return new String[]{"Low Punch", "High Punch", "Block",
                     "Low Kick", "High Kick", "Run"};
         }
+        String rom = game.rom.toLowerCase(java.util.Locale.US);
+        if (rom.endsWith(".chd") || rom.endsWith(".cdi") || rom.endsWith(".gdi")
+                || rom.endsWith(".cue") || rom.endsWith(".m3u")) {
+            // A Dreamcast disc: the pad's own names. Its triggers are not on the panel.
+            return new String[]{"X", "Y", "", "A", "B", ""};
+        }
         return new String[]{"1", "2", "3", "4", "5", "6"};
     }
 
@@ -61,8 +67,15 @@ final class ControlsView extends View {
                 paint.setColor(used ? color : 0xFF2B303A);
                 c.drawCircle(x, y, 42, paint);
                 if (used) {
-                    text(c, label, x, i < 3 ? y - 58 : y + 74, label.length() > 7 ? 17 : 24,
-                            0xFFFFFFFF);
+                    // Two words go on two lines, or neighbours run into each other.
+                    int space = label.indexOf(' ');
+                    if (space < 0) {
+                        text(c, label, x, i < 3 ? y - 58 : y + 74, 22, 0xFFFFFFFF);
+                    } else {
+                        int top = i < 3 ? y - 78 : y + 70;
+                        text(c, label.substring(0, space), x, top, 22, 0xFFFFFFFF);
+                        text(c, label.substring(space + 1), x, top + 24, 22, 0xFFFFFFFF);
+                    }
                 }
             }
         }

@@ -10,6 +10,10 @@
 cd "$(dirname "$0")" || exit 1
 ROOT="$(cd .. && pwd)"
 ADB="$(pwd)/platform-tools/adb"
+# In the download, adb is the one the installer fetched.
+for M in mod-v2-mvc2 mod-v2-xmen97; do
+  [ -f "$ADB" ] || { [ -f "$ROOT/../$M/mac/platform-tools/adb" ] && ADB="$ROOT/../$M/mac/platform-tools/adb"; }
+done
 chmod +x "$ADB" 2>/dev/null
 
 RADIR="/storage/emulated/0/RetroArch"

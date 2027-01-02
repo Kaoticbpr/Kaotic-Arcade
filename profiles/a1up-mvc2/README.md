@@ -7,7 +7,7 @@ two-player support**. The original MvC2 is not modified, and nothing needs root.
 | I want to... | Read |
 |---|---|
 | **install it** | download `KaoticArcade-Cabinet.zip` from [Releases](https://github.com/Kaoticbpr/Kaotic-Arcade/releases), open `mod-v2-mvc2` (or `mod-v2-xmen97`) and follow `INSTALL-GUIDE.txt` |
-| **add games, pictures or music** | [ADD-YOUR-OWN-GAMES](ADD-YOUR-OWN-GAMES.md): copy files, no programming |
+| **add games, pictures or music** | [ADD-YOUR-OWN-GAMES](ADD-YOUR-OWN-GAMES.md): put files in a folder and run `ADD-GAMES.bat`, or use a microSD card |
 | **change the mod or carry it on** | [CONTRIBUTING](CONTRIBUTING.md): edit on GitHub and it builds for you |
 
 > The new menu (your own games from a card) is built and tested on a computer but **has not been run on a cabinet**.

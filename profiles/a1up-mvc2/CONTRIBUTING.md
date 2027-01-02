@@ -87,3 +87,15 @@ Things to check first:
 * player 2, coin/start, and holding LIVE to quit
 * COPY CARD TO CABINET, then the same game with the card out
 * `installer/tools/get-files.ps1` on a clean computer
+
+## What GitHub checks for you
+
+Every push runs, without a cabinet:
+
+* the card-reading tests (`frontend/test.sh`)
+* both installers, with the real downloads and a stand-in `adb` (`tests/installer-*`)
+* the menu on an emulated Android 7.1 with an SD card (`tests/menu-android.sh`). Open the run and download
+  `menu-screenshots` to see your change.
+
+What it cannot check is anything that needs the real cabinet: the control panel, player 2, sound and how well a
+game runs.

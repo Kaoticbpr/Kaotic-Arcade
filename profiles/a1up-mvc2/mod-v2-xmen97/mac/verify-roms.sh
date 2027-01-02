@@ -3,7 +3,7 @@
 # Uses unzip -v, which prints each entry's uncompressed size and CRC32 without extracting.
 # Exit: 0 all good, 1 at least one mismatch, 2 no ROMs present.
 cd "$(dirname "$0")" || exit 2
-ROMS="../roms"; MAN="../roms/ROM-MANIFEST.txt"
+ROMS="../roms"; MAN="../tools/ROM-MANIFEST.txt"
 [ -f "$MAN" ] || { echo "  ROM-MANIFEST.txt missing - skipping check."; exit 0; }
 
 present=0; good=0; problems=()
@@ -42,8 +42,8 @@ done
 
 echo
 if [ "$present" -eq 0 ]; then
-  echo "  No ROM zips found in the roms folder."
-  echo "  See roms/PUT-YOUR-ROMS-HERE.txt for the exact filenames needed."
+  echo "  None of the tested sets are in the roms folder, so there is nothing to check."
+  echo "  Other games are fine: they are copied as they are."
   exit 2
 fi
 echo "  $good of $present set(s) present matched the known-good versions."

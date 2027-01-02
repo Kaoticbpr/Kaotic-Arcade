@@ -152,6 +152,7 @@ public class ControlsActivity extends Activity {
             // Player 1's button layout is a RetroArch remap file named after the ROM.
             try {
                 Library.writeRemap(new File(SDCARD_ROOT, "RetroArch"), game);
+                Library.writeOptions(new File(SDCARD_ROOT, "RetroArch"), game);
             } catch (Throwable t) {
                 Log.w("P2Bridge", "remap: " + t);
             }

@@ -14,7 +14,7 @@ param(
 # scope exists, so $PSScriptRoot is still empty at that point and Join-Path throws.
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 if ([string]::IsNullOrEmpty($RomDir))   { $RomDir   = Join-Path $here '..\roms' }
-if ([string]::IsNullOrEmpty($Manifest)) { $Manifest = Join-Path $here '..\roms\ROM-MANIFEST.txt' }
+if ([string]::IsNullOrEmpty($Manifest)) { $Manifest = Join-Path $here 'ROM-MANIFEST.txt' }
 
 function Get-ZipEntries {
     param([string]$Path)
@@ -104,8 +104,8 @@ foreach ($zipName in ($want.Keys | Sort-Object)) {
 
 Write-Host ""
 if ($present -eq 0) {
-    Write-Host "  No ROM zips found in the roms folder."
-    Write-Host "  See roms\PUT-YOUR-ROMS-HERE.txt for the exact filenames needed."
+    Write-Host "  None of the tested sets are in the roms folder, so there is nothing to check."
+    Write-Host "  Other games are fine: they are copied as they are."
     exit 2
 }
 

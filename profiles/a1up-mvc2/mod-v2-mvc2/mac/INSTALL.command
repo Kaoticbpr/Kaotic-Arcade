@@ -93,6 +93,14 @@ case "$OUT" in *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
 esac
 case "$OUT" in *Success*) ;; *) exit 1 ;; esac
 
+# Any other app you put in the apk folder is installed too.
+for F in "$ROOT"/apk/*.apk; do
+  case "$(basename "$F")" in
+    BigBlue.apk|YogaFlame.apk|RetroArch_aarch64.apk|Frontend.apk|'*.apk') ;;
+    *) echo "        extra app: $(basename "$F")"; "${A[@]}" install -r "$F" ;;
+  esac
+done
+
 echo "  [5/8] Permissions"
 for P in READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE; do
   for PKG in com.arcade.bigblue com.arcade.yoga com.retroarch.aarch64; do
@@ -128,6 +136,9 @@ done
 "${A[@]}" shell mkdir -p /sdcard/RetroArch/config/Flycast >/dev/null 2>&1
 "${A[@]}" push "$ROOT/config/Flycast.cfg" /sdcard/RetroArch/config/Flycast/Flycast.cfg >/dev/null 2>&1
 
+# Dreamcast and NAOMI settings tuned on the author's cabinet.
+"${A[@]}" push "$ROOT/config/Flycast.opt" /sdcard/RetroArch/config/Flycast/Flycast.opt >/dev/null 2>&1
+
 # Per-game button remaps for the 3- and 4-button games, so their buttons read left-to-right
 # across the top row instead of starting on the bottom row. PLAYER 1 only; player 2 is
 # remapped inside the menu app, because RetroArch does not apply remaps to network-gamepad input.
@@ -150,29 +161,15 @@ done
 echo "  [7/8] Checking and copying your ROMs"
 echo
 RC=0
-[ -f "$ROOT/roms/ROM-MANIFEST.txt" ] && { bash "$(pwd)/verify-roms.sh"; RC=$?; }
+if ls "$ROOT"/roms/*.zip >/dev/null 2>&1; then bash "$(pwd)/verify-roms.sh"; RC=$?; fi
 if [ "$RC" = "1" ]; then
   echo
-  read -r -p "  Some sets did not match. Copy them anyway? (y/N): " GOR
-  case "$GOR" in y|Y) ;; *) echo "  Stopped."; exit 1 ;; esac
+  echo "  Some sets did not match. They are still copied - a mismatched set often"
+  echo "  works anyway - but if a game refuses to load later, this is why."
 fi
 echo
-N=0
-for F in "$ROOT"/roms/*.zip; do
-  [ -f "$F" ] || continue
-  N=$((N+1)); B="$(basename "$F")"
-  echo "        $B"
-  case "$B" in
-    # naomi.zip must go in BOTH places: Flycast resolves the NAOMI BIOS relative to the
-    # CONTENT directory, so with it only in system/ every NAOMI game fails with
-    # "cannot load BIOS naomi" even though the file is present and correct.
-    naomi.zip) "${A[@]}" push "$F" /sdcard/RetroArch/system/ >/dev/null 2>&1
-               "${A[@]}" push "$F" /sdcard/roms/ >/dev/null 2>&1 ;;
-    neogeo.zip) "${A[@]}" push "$F" /sdcard/RetroArch/system/ >/dev/null 2>&1 ;;
-    *)                    "${A[@]}" push "$F" /sdcard/roms/ >/dev/null 2>&1 ;;
-  esac
-done
-[ "$N" -eq 0 ] && echo "        No ROMs in the roms folder - fine. See ADD-YOUR-OWN-GAMES"
+# A full cabinet is reported by the copy step; it does not undo the install.
+bash "$(pwd)/copy-content.sh" "$SERIAL"
 
 echo "  [8/8] Boot screen and LIVE button"
 "${A[@]}" shell cmd package set-home-activity com.arcade.frontend/com.arcade.frontend.MainActivity >/dev/null 2>&1
